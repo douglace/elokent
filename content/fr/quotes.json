@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "boileau-ce-qui-se-concoit-bien",
+    "language": "fr",
+    "text": "Ce que l'on conçoit bien s'énonce clairement, et les mots pour le dire arrivent aisément.",
+    "author": "Nicolas Boileau",
+    "theme": "Parole & Clarté",
+    "default_tone": "Posé et limpide"
+  },
+  {
+    "slug": "ciceron-on-nait-poete",
+    "language": "fr",
+    "text": "On naît poète, on devient orateur.",
+    "author": "Cicéron",
+    "theme": "Persévérance",
+    "default_tone": "Assuré et inspirant"
+  },
+  {
+    "slug": "montaigne-la-parole-est-moitie",
+    "language": "fr",
+    "text": "La parole est moitié à celui qui parle, moitié à celui qui écoute.",
+    "author": "Michel de Montaigne",
+    "theme": "Écoute & Présence",
+    "default_tone": "Chaleureux et complice"
+  },
+  {
+    "slug": "pascal-leloquence-continue",
+    "language": "fr",
+    "text": "L'éloquence continue ennuie.",
+    "author": "Blaise Pascal",
+    "theme": "Rythme & Silence",
+    "default_tone": "Malicieux et bref"
+  },
+  {
+    "slug": "senec-ce-nest-pas-parce-que",
+    "language": "fr",
+    "text": "Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.",
+    "author": "Sénèque",
+    "theme": "Courage",
+    "default_tone": "Fermement convaincant"
+  },
+  {
+    "slug": "la-bruyere-tout-est-dit",
+    "language": "fr",
+    "text": "Il y a dans quelques-uns une certaine médiocrité d'esprit qui contribue à les rendre sages.",
+    "author": "Jean de La Bruyère",
+    "theme": "Esprit & Nuance",
+    "default_tone": "Ironique et léger"
+  },
+  {
+    "slug": "aristote-lexcellence-est-une-habitude",
+    "language": "fr",
+    "text": "Nous sommes ce que nous faisons de manière répétée. L'excellence n'est donc pas un acte, mais une habitude.",
+    "author": "Aristote (attribué)",
+    "theme": "Persévérance",
+    "default_tone": "Solennel et calme"
+  },
+  {
+    "slug": "hugo-rien-nest-plus-puissant",
+    "language": "fr",
+    "text": "On résiste à l'invasion des armées ; on ne résiste pas à l'invasion des idées.",
+    "author": "Victor Hugo",
+    "theme": "Leadership",
+    "default_tone": "Ample et déterminé"
+  }
+]

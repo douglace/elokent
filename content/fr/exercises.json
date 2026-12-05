@@ -1,0 +1,108 @@
+[
+  {
+    "slug": "virelangue-chasseur",
+    "language": "fr",
+    "type": "tongue_twister",
+    "title": "Les chaussettes de l'archiduchesse",
+    "difficulty": "beginner",
+    "prompt_content": "Les chaussettes de l'archiduchesse sont-elles sèches, archi-sèches ?",
+    "config": {
+      "focus": "Sons S / Ch",
+      "repetitions": 3,
+      "tip": "Commencez lentement en exagérant l'ouverture des lèvres, puis accélérez légèrement au 3e tour."
+    }
+  },
+  {
+    "slug": "virelangue-chasseur-chien",
+    "language": "fr",
+    "type": "tongue_twister",
+    "title": "Un chasseur sachant chasser",
+    "difficulty": "intermediate",
+    "prompt_content": "Un chasseur sachant chasser sait chasser sans son chien de chasse.",
+    "config": {
+      "focus": "Enchaînements Ch / S",
+      "repetitions": 3,
+      "tip": "Gardez les épaules détendues et articulez nettement chaque syllabe sans précipiter la fin."
+    }
+  },
+  {
+    "slug": "virelangue-prunes-brunes",
+    "language": "fr",
+    "type": "tongue_twister",
+    "title": "Prunes brunes & consonnes explosives",
+    "difficulty": "advanced",
+    "prompt_content": "Trois petites truites non cuites, trois petites truites crues.",
+    "config": {
+      "focus": "Consonnes T / R / P / K",
+      "repetitions": 4,
+      "tip": "Faites rebondir le bout de la langue sur les T et gardez un rythme régulier."
+    }
+  },
+  {
+    "slug": "respiration-anti-trac-446",
+    "language": "fr",
+    "type": "breathing",
+    "title": "Calmer le trac (4-4-6)",
+    "difficulty": "beginner",
+    "prompt_content": "Inspirez lentement par le nez pendant 4 secondes, retenez 4 secondes sans tension, puis expirez doucement pendant 6 secondes.",
+    "config": {
+      "inhale_seconds": 4,
+      "hold_seconds": 4,
+      "exhale_seconds": 6,
+      "cycles": 5
+    }
+  },
+  {
+    "slug": "respiration-soutien-vocal-428",
+    "language": "fr",
+    "type": "breathing",
+    "title": "Soutien de la voix (4-2-8)",
+    "difficulty": "intermediate",
+    "prompt_content": "Inspirez profondément dans le ventre (4 s), stabilisez (2 s), puis relâchez un filet d'air régulier sur un « sssss » continu (8 s).",
+    "config": {
+      "inhale_seconds": 4,
+      "hold_seconds": 2,
+      "exhale_seconds": 8,
+      "cycles": 5
+    }
+  },
+  {
+    "slug": "impro-objet-du-quotidien",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Défendre un objet ordinaire",
+    "difficulty": "beginner",
+    "prompt_content": "Choisissez le premier objet que vous voyez autour de vous et expliquez en 60 secondes pourquoi il mérite d'entrer au musée.",
+    "config": {
+      "prep_seconds": 15,
+      "speak_seconds": 60,
+      "structure_hint": "1. Accroche surprenante • 2. Trois qualités concrètes • 3. Chute mémorable"
+    }
+  },
+  {
+    "slug": "impro-le-silence-ou-la-parole",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Convaincre en 90 secondes",
+    "difficulty": "intermediate",
+    "prompt_content": "Défendez cette idée : « Savoir écouter est plus difficile — et plus précieux — que savoir parler. »",
+    "config": {
+      "prep_seconds": 20,
+      "speak_seconds": 90,
+      "structure_hint": "1. Constat vécu • 2. Argument + exemple • 3. Ouverture forte"
+    }
+  },
+  {
+    "slug": "impro-trois-mots-imposes",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Histoire à trois mots imposés",
+    "difficulty": "advanced",
+    "prompt_content": "Construisez un mini-discours inspirant de 2 minutes intégrant naturellement ces trois mots : « boussole », « audace » et « horizon ».",
+    "config": {
+      "prep_seconds": 20,
+      "speak_seconds": 120,
+      "structure_hint": "Placez un silence volontaire juste avant votre phrase de conclusion."
+    }
+  }
+]

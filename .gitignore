@@ -1,0 +1,16 @@
+# Environnement & secrets
+.env
+.env.*
+!.env.example
+
+# Fichiers générés
+supabase/seed/seed.sql
+__pycache__/
+*.pyc
+
+# OS / Éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,40 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Elokent",
+  "appTagline": "L'éloquence se cultive une voix à la fois.",
+  "navHome": "Accueil",
+  "navSpeeches": "Discours",
+  "navExercises": "S'entraîner",
+  "navCulture": "Culture",
+  "navProfile": "Profil",
+  "levelBeginner": "Débutant",
+  "levelIntermediate": "Intermédiaire",
+  "levelAdvanced": "Avancé",
+  "levelExpert": "Expert",
+  "homeDailyRoutineTitle": "Routine 5 minutes",
+  "homeDailyRoutineSubtitle": "1 échauffement · 1 citation · 1 discours",
+  "homeQuoteOfTheDay": "Citation du jour",
+  "homeStartDemoTeleprompter": "Tester le téléprompteur",
+  "speechesTitle": "Bibliothèque de discours",
+  "speechesMySpeeches": "Mes discours",
+  "exercisesTitle": "S'entraîner",
+  "exercisesTongueTwisters": "Virelangues & Diction",
+  "exercisesBreathing": "Respiration & Souffle",
+  "exercisesImprovisation": "Improvisation chronométrée",
+  "cultureTitle": "Citations & Astuces",
+  "cultureQuotes": "Citations",
+  "cultureTips": "Astuces d'éloquence",
+  "profileTitle": "Profil & Progrès",
+  "teleprompterPlay": "Lecture",
+  "teleprompterPause": "Pause",
+  "teleprompterReset": "Recommencer",
+  "teleprompterMarkers": "Balises",
+  "teleprompterWpmLabel": "{wpm} MPM",
+  "@teleprompterWpmLabel": {
+    "placeholders": {
+      "wpm": {
+        "type": "int"
+      }
+    }
+  }
+}

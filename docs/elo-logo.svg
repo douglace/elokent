@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Élo, mascotte Elokent">
+  <path d="M39 37Q79 8 121 37Q147 55 144 91Q142 120 113 135Q81 150 47 132Q21 117 20 84Q20 55 39 37Z" fill="#1679D5" stroke="#0752A4" stroke-width="3"/>
+  <path d="M51 38Q32 14 23 31Q16 45 32 53M110 38Q130 14 139 31Q146 45 128 53" fill="#1679D5" stroke="#0752A4" stroke-width="3"/>
+  <ellipse cx="61" cy="77" rx="11" ry="15" fill="white"/><ellipse cx="100" cy="77" rx="11" ry="15" fill="white"/>
+  <circle cx="63" cy="79" r="5" fill="#26253b"/><circle cx="98" cy="79" r="5" fill="#26253b"/>
+  <path d="M63 105Q80 121 97 105" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="48" cy="99" rx="8" ry="4" fill="#FF9855"/><ellipse cx="113" cy="99" rx="8" ry="4" fill="#FF9855"/>
+  <path d="M32 131L24 148L52 141" fill="#1679D5" stroke="#0752A4" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "remplacer-les-euh-par-un-silence",
+    "language": "fr",
+    "title": "Remplacer les « euh » par un silence",
+    "pillar": "rythme_silences",
+    "summary": "Un silence d'une seconde paraît naturel et assuré pour le public, là où un mot parasite trahit l'hésitation.",
+    "body_markdown": "### L'erreur classique\nDès que nous cherchons le mot suivant, nous laissons notre voix tourner à vide (« euh… », « du coup… », « en fait… ») de peur qu'un blanc soit gênant.\n\n### Le bon réflexe\nFermez légèrement la bouche, inspirez tranquillement par le nez, puis reprenez. Ce qui vous paraît durer une éternité ne dure en réalité **qu'une seconde** pour votre auditoire — et vous donne instantanément de la stature.\n\n### Astuce d'entraînement\nEnregistrez-vous 60 secondes sur un discours d'Elokent et comptez vos tics de langage à la réécoute. Recommencez immédiatement en marquant chaque `[pause]` par un vrai silence.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["le-pouvoir-du-silence", "oser-poser-sa-voix"]
+  },
+  {
+    "slug": "respiration-abdominale-avant-de-parler",
+    "language": "fr",
+    "title": "Ancrer son souffle avant le premier mot",
+    "pillar": "voix_souffle",
+    "summary": "Une voix posée ne vient pas de la gorge : elle repose sur une respiration basse et calme qui stabilise le timbre.",
+    "body_markdown": "### L'erreur classique\nSous l'effet du trac, nous respirons uniquement par le haut du thorax. La gorge se serre, la voix devient plus aiguë et le souffle coupe en milieu de phrase.\n\n### Le bon réflexe\nAvant de démarrer, relâchez vos épaules, posez une main sur votre ventre et inspirez doucement sur **4 secondes** en laissant le ventre se gonfler, puis expirez sur **6 secondes**.\n\n### Pendant le discours\nUtilisez les balises `[respire]` dans le téléprompteur comme des points de recharge réguliers : n'attendez jamais d'être à bout de souffle pour inspirer.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["oser-poser-sa-voix", "victor-hugo-detruire-la-misere"]
+  },
+  {
+    "slug": "articuler-les-fins-de-phrases",
+    "language": "fr",
+    "title": "Ne jamais avaler la fin de ses phrases",
+    "pillar": "diction",
+    "summary": "La crédibilité d'une idée se joue souvent sur les trois derniers mots d'une phrase, là où beaucoup relâchent leur énergie.",
+    "body_markdown": "### L'erreur classique\nOn commence une phrase avec entrain, puis le volume baisse et les dernières syllabes deviennent inaudibles.\n\n### Le bon réflexe\nImaginez que vous lancez la fin de votre phrase jusqu'au fond de la salle. Maintenez votre souffle jusqu'au point final et prononcez nettement les consonnes finales.\n\n### Exercice express\nAvant votre discours, faites 30 secondes de virelangues en ouvrant franchement la mâchoire : votre articulation gagnera immédiatement en netteté.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["trois-minutes-pour-se-presenter", "convaincre-sans-imposer"]
+  },
+  {
+    "slug": "maitriser-la-regle-de-trois",
+    "language": "fr",
+    "title": "La règle de trois : le rythme que le cerveau adore",
+    "pillar": "rhetorique",
+    "summary": "Grouper ses arguments ou ses mots clés par trois rend un discours immédiatement plus fluide, musical et mémorable.",
+    "body_markdown": "### Pourquoi ça fonctionne ?\nDeux éléments donnent l'impression d'une simple comparaison. Quatre commencent à ressembler à une liste. **Trois** crée un rythme complet : élan, confirmation, chute.\n\n### Exemple concret\n> *« Apprendre, construire et transmettre. »*\n> *« Liberté, Égalité, Fraternité. »*\n\n### Comment l'appliquer\nStructurez vos prises de parole improvisées autour de 3 idées maximum et marquez une micro-pause entre chaque élément pour laisser la cadence opérer.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["trois-minutes-pour-se-presenter", "plaidoyer-pour-la-curiosite"]
+  },
+  {
+    "slug": "transformer-le-trac-en-presence",
+    "language": "fr",
+    "title": "Transformer le trac en énergie de présence",
+    "pillar": "posture_trac",
+    "summary": "Le trac n'est pas un défaut à supprimer, mais un surplus d'adrénaline qu'il suffit de canaliser par l'ancrage et le regard.",
+    "body_markdown": "### L'erreur classique\nLutter contre ses mains qui tremblent ou se dire « il ne faut surtout pas que je stresse » amplifie la tension.\n\n### Le bon réflexe\n1. **Ancrez vos deux pieds** au sol, largeur d'épaules.\n2. **Regardez une personne bienveillante** pendant une phrase entière avant de changer de regard.\n3. **Acceptez l'imperfection** : une voix humaine et sincère touche infiniment plus qu'une récitation robotique.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["le-jour-ou-jai-rate-ma-premiere-scene", "olympe-de-gouges-declaration-preambule"]
+  }
+]
