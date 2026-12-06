@@ -1,9 +1,11 @@
 # Cahier des charges — Elokent
 
-> **Version :** 2.0 — 5 décembre 2026  
+> **Version :** 2.1 — 6 décembre 2026
 > **Statut :** vision produit validée ; spécifications cibles à implémenter progressivement  
 > **Licences :** MIT (code), CC BY-SA 4.0 (contenus originaux), domaine public (œuvres classiques vérifiées)  
 > **Historique :** [CDC V1](CDC_V1.md)
+
+> **Périmètre de lancement validé :** [MVP 1.0](MVP.md). L'expérience principale est le « Duolingo de l'éloquence », avec parcours hybride, 30 leçons sur deux niveaux, gamification équilibrée, évaluation hybride, studio intermédiaire et compte facultatif. Le MVP prévaut sur les spécifications cibles en cas de divergence. L'application est gratuite et open source ; les futurs services hébergés pourront être payants.
 
 ## 1. Vision et positionnement
 
@@ -76,7 +78,7 @@ L'accueil met en avant une action principale : commencer sa séance. Toutes les 
 
 ## 5. Exigences fonctionnelles
 
-Les identifiants servent au suivi du développement. P1 = MVP ; P2 = apprentissage ; P3 = coaching avancé ; P4 = simulations avancées ; P5 = communauté.
+Les identifiants servent au suivi du développement. P1 = MVP ; P2 = enrichissement ; P3 = coaching avancé ; P4 = simulations avancées ; P5 = communauté. Les exigences P1 sont complétées par les règles de parcours, contenu et récompenses de [MVP.md](MVP.md). Les exigences mixtes P1/P2 précisent leur découpage.
 
 ### 5.1 Compte et onboarding — ACC
 
@@ -89,7 +91,7 @@ Les identifiants servent au suivi du développement. P1 = MVP ; P2 = apprentissa
 ### 5.2 Coach personnel et Aujourd'hui — COA
 
 - **COA-01 (P1)** : accès rapide à la pratique et reprise du dernier discours.
-- **COA-02 (P2)** : routine quotidienne configurable. Exemple 5 min : 1 min d'échauffement, 30 s de citation, 2 min de discours, 1 min d'improvisation, 30 s de bilan (transitions incluses dans le budget indicatif).
+- **COA-02 (P1/P2)** : P1, leçon quotidienne guidée d'environ 5 min et reprise ; P2, composition de routines adaptatives multi-exercices.
 - **COA-03 (P2)** : diagnostic facultatif : auto-évaluation, lecture courte et improvisation optionnelle. Recommandations par compétence, remplacement ou passage libre d'un exercice.
 - **COA-04 (P2)** : programme hebdomadaire, rappel local facultatif, reprise d'une routine interrompue, bilan hebdomadaire.
 - **COA-05 (P3)** : recommandations enrichies à partir des observations vocales consenties, sans dépendance obligatoire à un service externe.
@@ -97,9 +99,9 @@ Les identifiants servent au suivi du développement. P1 = MVP ; P2 = apprentissa
 ### 5.3 Académie et bibliothèque — ACA
 
 - **ACA-01 (P1)** : catalogue réel, recherche et filtres par niveau, catégorie (inspiration, plaidoyer, storytelling, classique, professionnel, esprit), durée, compétence, favoris et statut. Fiche avec contexte, auteur, source, objectif et durée. Ouvrir le texte sélectionné dans le téléprompteur.
-- **ACA-02 (P2)** : dix modules : fondamentaux, voix, silences, construction du discours, figures rhétoriques, storytelling, persuasion, gestion du trac, improvisation, débat. Chaque leçon combine explication, exemple et exercice.
-- **ACA-03 (P2)** : citations filtrables par thème/auteur, citation du jour hors ligne, favoris et mode Déclamer (15–30 s avec intention proposée : solennelle, chaleureuse, convaincante, intime ou ironique).
-- **ACA-04 (P2)** : fiches pratiques : erreur classique, bon réflexe, explication Markdown et liens vers exercices et discours.
+- **ACA-02 (P1/P2)** : P1, 30 leçons en 10 chapitres débutant/intermédiaire selon MVP.md ; P2, niveaux avancé/expert et enrichissement. Chaque leçon combine explication, exemple et pratique orale ; quiz objectifs corrigés, parole libre auto-évaluée.
+- **ACA-03 (P1)** : citations filtrables par thème/auteur, citation du jour hors ligne, favoris et mode Déclamer (15–30 s avec intention proposée : solennelle, chaleureuse, convaincante, intime ou ironique).
+- **ACA-04 (P1)** : fiches pratiques : erreur classique, bon réflexe, explication Markdown et liens vers exercices et discours.
 - **ACA-05 (P2)** : exemples audio facultatifs avec transcription et provenance/licence, pour écouter puis reproduire une intention.
 
 ### 5.4 Studio de discours — STD
@@ -129,11 +131,11 @@ Les identifiants servent au suivi du développement. P1 = MVP ; P2 = apprentissa
 
 ### 5.7 Exercices interactifs — EXE
 
-- **EXE-01 (P2)** : virelangues par difficulté et phonème, consignes, répétitions, chronomètre, audio facultatif.
-- **EXE-02 (P2)** : respiration et échauffement guidés, animations optionnelles, arrêt à tout moment, rappel de respirer naturellement en cas d'inconfort.
-- **EXE-03 (P2)** : improvisation avec sujet choisi ou aléatoire, préparation 15 s, guide Accroche → points clés → conclusion, prise de parole 60 s ou 2 min.
-- **EXE-04 (P2)** : reformulation, description, récit, argumentation, concision, gestion des silences et variations d'intention.
-- **EXE-05 (P2)** : chaque exercice définit une compétence, un niveau, une durée, une consigne, un objectif concret et un débrief adapté.
+- **EXE-01 (P1)** : virelangues par difficulté et phonème, consignes, répétitions, chronomètre, audio facultatif.
+- **EXE-02 (P1)** : respiration et échauffement guidés, animations optionnelles, arrêt à tout moment, rappel de respirer naturellement en cas d'inconfort.
+- **EXE-03 (P1)** : improvisation avec sujet choisi ou aléatoire, préparation 15 s, guide Accroche → points clés → conclusion, prise de parole 60 s ou 2 min.
+- **EXE-04 (P1/P2)** : P1, huit familles de MVP.md ; P2, variantes de description, concision et approfondissement.
+- **EXE-05 (P1)** : chaque exercice définit une compétence, un niveau, une durée, une consigne, un objectif concret et un débrief adapté.
 
 ### 5.8 Analyse vocale et coaching avancé — ANA
 
@@ -165,8 +167,8 @@ L'analyse accompagne la pratique ; elle ne prétend pas déterminer la valeur, l
 ### 5.10 Progression et motivation — PRG
 
 - **PRG-01 (P1)** : historique local, durée de pratique, sessions terminées, discours répétés et objectif quotidien. Distinguer durée écoulée, enregistrée et réellement parlée si mesurée.
-- **PRG-02 (P2)** : séries actuelle/meilleure, calendrier, statistiques par compétence/niveau et bilan hebdomadaire. Calcul des journées selon le fuseau utilisateur, réconciliation des sessions tardives, modifiées ou supprimées.
-- **PRG-03 (P2)** : jalons personnels, défis facultatifs, reprise bienveillante, aucun classement public imposé.
+- **PRG-02 (P1/P2)** : P1, séries actuelle/meilleure, statistiques par compétence/niveau et calcul des journées selon le fuseau utilisateur, réconciliation des sessions tardives, modifiées ou supprimées ; P2, calendrier détaillé et bilan hebdomadaire.
+- **PRG-03 (P1/P2)** : P1, XP, badges, jalons et reprise bienveillante selon MVP.md, aucun classement public imposé ; P2, défis facultatifs.
 - **PRG-04 (P3)** : tendances de débit, pauses et auto-évaluations ; signaler les données insuffisantes et comparer l'utilisateur à sa propre progression.
 
 ### 5.11 Communauté open source — COM
@@ -215,15 +217,15 @@ Chaque discours possède un identifiant stable, langue, titre, auteur, contexte,
 
 Les ressources couvrent différents contextes francophones, notamment africains, sans imposer un accent normatif. Préserver le format de balisage existant et harmoniser les calculs de durée Python/Dart.
 
-Objectifs indicatifs : P1, 24 discours (6 par niveau) couvrant les six compétences ; P2, 10 modules, 30 exercices, 30 citations et 20 fiches au minimum, avec revue éditoriale.
+Objectifs P1 : 30 leçons, 10 chapitres, 24 discours (6 par niveau du catalogue, distinct du parcours de cours), 30 exercices, 30 citations et 20 fiches, avec revue éditoriale. P2 enrichit ce fonds et ajoute les cours avancé/expert.
 
 ## 10. Feuille de route et critères de sortie
 
 | Phase | Périmètre | Critère de sortie |
 | --- | --- | --- |
 | P0 — Fondations existantes | Flutter, thème, navigation, parser, schéma Supabase, contenus et CI | Build reproductible, tests et validation de contenu exécutables |
-| P1 — MVP Studio | Invité offline, bibliothèque, éditeur, prompteur, audio, débrief, historique, compte optionnel | Choisir/importer un texte, le répéter et retrouver une session après redémarrage sans réseau ni compte |
-| P2 — Académie et habitude | Leçons, routine, coach déterministe, exercices, citations, progression, simulations statiques, vidéo | Routine complète offline et suivi des compétences sans doublons |
+| P1 — MVP apprentissage + studio | Parcours hybride 30 leçons, exercices libres, académie, gamification, invité offline, studio audio et compte optionnel | Leçon complète et discours répété hors réseau ; progression et sessions persistantes sans doublons |
+| P2 — Enrichissement | Cours avancé/expert, routine adaptative, diagnostic, simulations statiques, vidéo | Routine adaptative complète offline et suivi des compétences sans doublons |
 | P3 — Coaching avancé | Analyse locale, défilement vocal, comparaison et recommandations | Résultats vérifiables et mode manuel indépendant de l'IA |
 | P4 — Simulation | Interlocuteurs et relances adaptatives | Scénario terminable avec alternative texte et débrief explicable |
 | P5 — Communauté | Packs, contributions et multilingue | Pack valide importable/exportable, attribution visible, progression préservée |
@@ -255,13 +257,6 @@ Indicateur principal : nombre de jours de pratique orale volontaire par semaine.
 
 Le dépôt actuel contient cinq onglets, un prompteur de démonstration, un parser de balises, un thème, un schéma Supabase/RLS, une CI et 29 contenus (8 discours, 8 citations, 5 astuces, 8 exercices). Il ne s'agit pas encore des modules complets décrits ici ; toutes les entrées de niveau renvoient au même discours de démonstration.
 
-Ordre de réalisation recommandé pour P1 :
-
-1. Rendre le build et les tests reproductibles.
-2. Embarquer les contenus et polices, introduire les repositories locaux et préférences.
-3. Relier le catalogue au vrai discours sélectionné et corriger le calcul MPM.
-4. Achever le téléprompteur, l'éditeur et la persistance des textes.
-5. Livrer l'enregistrement, le débrief et l'historique local.
-6. Ajouter l'authentification et la synchronisation facultatives, vérifier les critères de recette.
+Ordre de réalisation P1 : stockage local/onboarding, contenu et moteur pédagogique, exercices interactifs, studio et audio, académie, gamification, compte/synchronisation, recette. Voir le [plan technique détaillé](superpowers/plans/2026-12-06-mvp.md) pour les dépendances et critères de chaque lot.
 
 Mettre à jour `docs/ARCHITECTURE.md`, `docs/CONTENT_FORMAT.md` et le README au rythme de l'implémentation ; toutes les fonctionnalités nouvelles restent des objectifs jusqu'à leur validation.
