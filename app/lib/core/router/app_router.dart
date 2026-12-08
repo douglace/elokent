@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/presentation/onboarding_screen.dart';
 import '../../features/exercises/presentation/exercises_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/progress/presentation/profile_screen.dart';
@@ -9,6 +10,7 @@ import '../../features/speeches/presentation/speeches_screen.dart';
 import '../../features/speeches/presentation/studio_screen.dart';
 import '../../features/teleprompter/presentation/teleprompter_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../data/local_providers.dart';
 
 const String _demoSpeechContent = '''
 > [Ton : calme, posé et bienveillant]
@@ -22,9 +24,39 @@ Beaucoup pensent qu'il faut parler vite pour paraître sûr de soi. [pause] C'es
 ''';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
-  return GoRouter(
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(preferencesProvider, (_, _) => refresh.value++);
+  final router = GoRouter(
     initialLocation: '/today',
+    refreshListenable: refresh,
+    redirect: (_, state) {
+      final preferences = ref.read(preferencesProvider);
+      final onboarding = state.matchedLocation == '/onboarding';
+      final destination = state.uri.queryParameters['next'];
+      if (preferences.isLoading || preferences.hasError) {
+        return onboarding
+            ? null
+            : Uri(
+                path: '/onboarding',
+                queryParameters: {'next': state.uri.toString()},
+              ).toString();
+      }
+      if (preferences.valueOrNull == null) {
+        return onboarding && destination == null ? null : '/onboarding';
+      }
+      if (!onboarding) return null;
+      final next = Uri.tryParse(destination ?? '');
+      if (next != null &&
+          !next.hasScheme &&
+          !next.hasAuthority &&
+          next.path.startsWith('/') &&
+          next.path != '/onboarding') {
+        return next.toString();
+      }
+      return '/today';
+    },
     routes: [
+      GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return _AppShellScaffold(navigationShell: navigationShell);
@@ -84,6 +116,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  ref.onDispose(router.dispose);
+  ref.onDispose(refresh.dispose);
+  return router;
 });
 
 class _AppShellScaffold extends StatelessWidget {

@@ -1,24 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/data/local_providers.dart';
 import '../../../core/theme/elokent_theme.dart';
 import '../../../core/widgets/elo_mascot.dart';
 import '../../../core/widgets/elokent_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final minutes =
+        ref.watch(preferencesProvider).valueOrNull?.dailyMinutes ?? 5;
     final theme = Theme.of(context);
     final palette = context.elokentColors;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const ElokentLogoLockup(symbolSize: 36),
-      ),
+      appBar: AppBar(title: const ElokentLogoLockup(symbolSize: 36)),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -49,7 +51,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            l10n.homeDailyRoutineSubtitle,
+                            l10n.homeDailyRoutineSubtitle(minutes),
                             style: theme.textTheme.bodySmall,
                           ),
                         ],

@@ -12,7 +12,7 @@
   "levelAdvanced": "Avancé",
   "levelExpert": "Expert",
   "homeDailyRoutineTitle": "Routine 5 minutes",
-  "homeDailyRoutineSubtitle": "1 échauffement · 1 citation · 1 discours",
+  "homeDailyRoutineSubtitle": "Ton objectif quotidien : {minutes} min de pratique orale.",
   "homeQuoteOfTheDay": "Citation du jour",
   "homeStartSession": "Commencer ma séance",
   "academyTitle": "Académie",
@@ -37,5 +37,37 @@
         "type": "int"
       }
     }
-  }
+  },
+  "onboardingTitle": "Bienvenue dans Elokent",
+  "onboardingIntro": "Choisis comment tu veux t’entraîner à prendre la parole.",
+  "onboardingGoal": "Ton objectif",
+  "onboardingGoalGeneral": "Mieux m’exprimer",
+  "onboardingGoalConfidence": "Parler avec confiance",
+  "onboardingGoalDiction": "Améliorer ma diction",
+  "onboardingGoalSpeech": "Préparer une prise de parole",
+  "onboardingLevel": "Ton niveau",
+  "onboardingBeginner": "Débutant",
+  "onboardingIntermediate": "Intermédiaire",
+  "onboardingDuration": "Ton objectif quotidien",
+  "onboardingGuest": "Continuer sans compte",
+  "onboardingLocalNote": "Tes préférences sont enregistrées sur cet appareil.",
+  "onboardingStorageError": "Impossible d’accéder à tes préférences locales.",
+  "onboardingSaveError": "Impossible d’enregistrer tes préférences. Réessaie.",
+  "onboardingRetry": "Réessayer",
+  "onboardingMinutes": "{minutes} min",
+  "@onboardingMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@homeDailyRoutineSubtitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingStorageInUse": "Elokent est ouvert dans un autre onglet. Ferme cet onglet, puis réessaie."
 }

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elokent · Deux écrans de lancement</title>
+  <style>
+    @font-face {
+      font-family: Fredoka;
+      src: url("data:font/woff2;base64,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") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Nunito;
+      src: url("data:font/woff2;base64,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") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --azur: #1679d5;
+      --bleu: #0752a4;
+      --pastel: #e1f2ff;
+      --orange: #ff9855;
+      --encre: #172b40;
+      --secondaire: #536779;
+      --bordure: #d8e5ef;
+      --titre: Fredoka, "Arial Rounded MT Bold", sans-serif;
+      font-family: Nunito, system-ui, sans-serif;
+      font-weight: 600;
+      color: var(--encre);
+      background: #f6fafd;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 32px, 776px); margin: auto; padding: 38px 0; }
+    h1, h2, p, figure { margin: 0; }
+    .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h1 { font: 700 clamp(1.9rem, 5vw, 2.6rem)/1.1 var(--titre); letter-spacing: -.035em; }
+    .intro p { color: var(--secondaire); margin-top: 6px; }
+    .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    figure { min-width: 0; }
+    figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+    figcaption h2 { font: 700 1.25rem/1.2 var(--titre); }
+    button {
+      min-height: 44px;
+      padding: 8px 15px;
+      border: 1px solid var(--bordure);
+      border-radius: 12px;
+      background: white;
+      color: var(--bleu);
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { background: var(--pastel); }
+    button:focus-visible { outline: 3px solid var(--azur); outline-offset: 3px; }
+    .screen {
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 5 / 8;
+      border-radius: 28px;
+      border: 1px solid var(--bordure);
+    }
+    .day {
+      color: var(--bleu);
+      background: radial-gradient(ellipse at 50% 39%, white 4%, #f6fafd 40%, var(--pastel) 100%);
+    }
+    .night {
+      color: #f4f8ff;
+      background: radial-gradient(ellipse at 50% 34%, #203d58, #111f2d 69%);
+      border-color: #354b61;
+    }
+    .brand { display: grid; justify-items: center; text-align: center; padding: 16px; }
+    .emblem {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(142px, 44cqw, 196px);
+      aspect-ratio: 1;
+      margin-bottom: 12px;
+    }
+    .screen { container-type: inline-size; }
+    .emblem img { display: block; width: 72%; height: auto; z-index: 1; }
+    .day .emblem::before {
+      content: "";
+      position: absolute;
+      inset: 4%;
+      border-radius: 50%;
+      background: var(--pastel);
+      box-shadow: 0 0 0 12px rgb(225 242 255 / .45);
+    }
+    .night .emblem::before, .night .emblem::after {
+      content: "";
+      position: absolute;
+      inset: 1%;
+      border-radius: 50%;
+      border: 1px solid rgb(100 181 255 / .30);
+    }
+    .night .emblem::after {
+      inset: -10%;
+      border-color: rgb(100 181 255 / .15);
+    }
+    .wordmark { font: 700 clamp(48px, 18cqw, 74px)/.94 var(--titre); letter-spacing: -.045em; }
+    .signature { margin-top: 13px; font-size: clamp(13px, 4.2cqw, 18px); }
+    .day .signature { color: var(--secondaire); }
+    .night .signature { color: #b6c6d8; }
+    .waves {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      width: min(91cqw, 360px);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 22%;
+    }
+    .waves span {
+      width: 4px;
+      height: var(--height);
+      flex: 0 0 4px;
+      border-radius: 4px;
+      background: #64b5ff;
+      opacity: .30;
+    }
+    .waves .wave { display: flex; align-items: center; gap: clamp(3px, 1.5cqw, 6px); }
+    .loader {
+      position: absolute;
+      bottom: 9%;
+      left: 50%;
+      translate: -50%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 16px;
+    }
+    .loader span { width: 6px; height: 6px; border-radius: 99px; background: var(--azur); }
+    .day .loader span:nth-child(2) { background: var(--bleu); }
+    .night .loader span { width: 4px; height: 13px; background: #64b5ff; }
+    .night .loader span:nth-child(2) { height: 19px; background: var(--orange); }
+    .previewing .wordmark { animation: reveal 480ms 160ms ease-out both; }
+    .previewing .signature { animation: reveal 480ms 310ms ease-out both; }
+    .day.previewing .emblem img { animation: bounce 1.9s ease-in-out infinite; }
+    .day.previewing .emblem::before { animation: halo 1.9s ease-in-out infinite; }
+    .day.previewing .loader span { animation: dot-hop 1.25s ease-in-out infinite; }
+    .night.previewing .emblem img { animation: float 2.4s ease-in-out infinite; }
+    .night.previewing .emblem::before,
+    .night.previewing .emblem::after { animation: ripple 2s ease-out infinite; }
+    .night.previewing .emblem::after { animation-delay: -1s; }
+    .night.previewing .wave span,
+    .night.previewing .loader span { animation: equalize 850ms ease-in-out infinite; }
+    .previewing .loader span:nth-child(2),
+    .previewing .wave span:nth-child(3n + 2) { animation-delay: -140ms; }
+    .previewing .loader span:nth-child(3),
+    .previewing .wave span:nth-child(3n) { animation-delay: -350ms; }
+    .night.previewing .wave:nth-child(2) span { animation-duration: 1.05s; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1.04, .96); }
+      24% { transform: translateY(-20px) rotate(-6deg) scale(.98, 1.04); }
+      40% { transform: translateY(0) rotate(3deg) scale(1.09, .92); }
+      53% { transform: translateY(-7px) scale(.98, 1.02); }
+      70%, 90% { transform: none; }
+    }
+    @keyframes halo {
+      0%, 100% { transform: scale(.98); }
+      24% { transform: scale(1.12); }
+      40% { transform: scale(.94); }
+      62% { transform: scale(1.04); }
+    }
+    @keyframes dot-hop {
+      0%, 55%, 100% { transform: translateY(0); }
+      25% { transform: translateY(-7px) scale(1.25); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(3px) rotate(-3deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+    @keyframes ripple {
+      from { transform: scale(.73); opacity: 1; }
+      to { transform: scale(1.3); opacity: 0; }
+    }
+    @keyframes equalize {
+      0%, 100% { transform: scaleY(.45); opacity: .45; }
+      35% { transform: scaleY(1.55); opacity: 1; }
+      65% { transform: scaleY(.75); opacity: .66; }
+    }
+    dialog {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    dialog .screen { height: 100%; border-radius: 0; border: none; }
+    .close { position: absolute; z-index: 2; right: 16px; top: 16px; }
+    @media (max-width: 610px) {
+      main { padding-top: 24px; }
+      .comparison { grid-template-columns: minmax(0, 380px); justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div>
+        <h1>Écrans de lancement</h1>
+        <p>Deux propositions pour Elokent</p>
+      </div>
+      <button type="button" id="replay">Rejouer l’animation</button>
+    </header>
+    <div class="comparison">
+      <figure>
+        <figcaption>
+          <h2>1. Élo en lumière</h2>
+          <button type="button" data-preview aria-label="Voir Élo en lumière en plein écran">Plein écran</button>
+        </figcaption>
+        <div class="screen day previewing">
+          <div class="brand">
+            <div class="emblem"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IsOJbG8sIG1hc2NvdHRlIEVsb2tlbnQiPgogIDxwYXRoIGQ9Ik0zOSAzN1E3OSA4IDEyMSAzN1ExNDcgNTUgMTQ0IDkxUTE0MiAxMjAgMTEzIDEzNVE4MSAxNTAgNDcgMTMyUTIxIDExNyAyMCA4NFEyMCA1NSAzOSAzN1oiIGZpbGw9IiMxNjc5RDUiIHN0cm9rZT0iIzA3NTJBNCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTUxIDM4UTMyIDE0IDIzIDMxUTE2IDQ1IDMyIDUzTTExMCAzOFExMzAgMTQgMTM5IDMxUTE0NiA0NSAxMjggNTMiIGZpbGw9IiMxNjc5RDUiIHN0cm9rZT0iIzA3NTJBNCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGVsbGlwc2UgY3g9IjYxIiBjeT0iNzciIHJ4PSIxMSIgcnk9IjE1IiBmaWxsPSJ3aGl0ZSIvPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI3NyIgcng9IjExIiByeT0iMTUiIGZpbGw9IndoaXRlIi8+CiAgPGNpcmNsZSBjeD0iNjMiIGN5PSI3OSIgcj0iNSIgZmlsbD0iIzI2MjUzYiIvPjxjaXJjbGUgY3g9Ijk4IiBjeT0iNzkiIHI9IjUiIGZpbGw9IiMyNjI1M2IiLz4KICA8cGF0aCBkPSJNNjMgMTA1UTgwIDEyMSA5NyAxMDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGVsbGlwc2UgY3g9IjQ4IiBjeT0iOTkiIHJ4PSI4IiByeT0iNCIgZmlsbD0iI0ZGOTg1NSIvPjxlbGxpcHNlIGN4PSIxMTMiIGN5PSI5OSIgcng9IjgiIHJ5PSI0IiBmaWxsPSIjRkY5ODU1Ii8+CiAgPHBhdGggZD0iTTMyIDEzMUwyNCAxNDhMNTIgMTQxIiBmaWxsPSIjMTY3OUQ1IiBzdHJva2U9IiMwNzUyQTQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="Élo, la mascotte"></div>
+            <p class="wordmark">elokent</p>
+            <p class="signature">Parle. Ose. Progresse.</p>
+          </div>
+          <div class="loader" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>
+          <h2>2. La voix sur scène</h2>
+          <button type="button" data-preview aria-label="Voir La voix sur scène en plein écran">Plein écran</button>
+        </figcaption>
+        <div class="screen night previewing">
+          <div class="brand">
+            <div class="emblem">
+              <div class="waves" aria-hidden="true">
+                <div class="wave">
+                  <span style="--height: 8px"></span><span style="--height: 19px"></span><span style="--height: 32px"></span>
+                  <span style="--height: 45px"></span><span style="--height: 27px"></span><span style="--height: 13px"></span>
+                </div>
+                <div class="wave">
+                  <span style="--height: 13px"></span><span style="--height: 27px"></span><span style="--height: 45px"></span>
+                  <span style="--height: 32px"></span><span style="--height: 19px"></span><span style="--height: 8px"></span>
+                </div>
+              </div>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IsOJbG8sIG1hc2NvdHRlIEVsb2tlbnQiPgogIDxwYXRoIGQ9Ik0zOSAzN1E3OSA4IDEyMSAzN1ExNDcgNTUgMTQ0IDkxUTE0MiAxMjAgMTEzIDEzNVE4MSAxNTAgNDcgMTMyUTIxIDExNyAyMCA4NFEyMCA1NSAzOSAzN1oiIGZpbGw9IiMxNjc5RDUiIHN0cm9rZT0iIzA3NTJBNCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTUxIDM4UTMyIDE0IDIzIDMxUTE2IDQ1IDMyIDUzTTExMCAzOFExMzAgMTQgMTM5IDMxUTE0NiA0NSAxMjggNTMiIGZpbGw9IiMxNjc5RDUiIHN0cm9rZT0iIzA3NTJBNCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGVsbGlwc2UgY3g9IjYxIiBjeT0iNzciIHJ4PSIxMSIgcnk9IjE1IiBmaWxsPSJ3aGl0ZSIvPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI3NyIgcng9IjExIiByeT0iMTUiIGZpbGw9IndoaXRlIi8+CiAgPGNpcmNsZSBjeD0iNjMiIGN5PSI3OSIgcj0iNSIgZmlsbD0iIzI2MjUzYiIvPjxjaXJjbGUgY3g9Ijk4IiBjeT0iNzkiIHI9IjUiIGZpbGw9IiMyNjI1M2IiLz4KICA8cGF0aCBkPSJNNjMgMTA1UTgwIDEyMSA5NyAxMDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGVsbGlwc2UgY3g9IjQ4IiBjeT0iOTkiIHJ4PSI4IiByeT0iNCIgZmlsbD0iI0ZGOTg1NSIvPjxlbGxpcHNlIGN4PSIxMTMiIGN5PSI5OSIgcng9IjgiIHJ5PSI0IiBmaWxsPSIjRkY5ODU1Ii8+CiAgPHBhdGggZD0iTTMyIDEzMUwyNCAxNDhMNTIgMTQxIiBmaWxsPSIjMTY3OUQ1IiBzdHJva2U9IiMwNzUyQTQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="Élo, la mascotte"></div>
+            <p class="wordmark">elokent</p>
+            <p class="signature">Parle. Ose. Progresse.</p>
+          </div>
+          <div class="loader" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </figure>
+    </div>
+  </main>
+  <dialog aria-label="Écran de lancement en plein écran">
+    <form method="dialog"><button class="close" autofocus>Fermer</button></form>
+  </dialog>
+  <script type="module">
+    const dialog = document.querySelector('dialog');
+    const previews = document.querySelectorAll('figure .screen');
+
+    document.querySelector('#replay').addEventListener('click', () => {
+      previews.forEach((screen) => screen.classList.remove('previewing'));
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        previews.forEach((screen) => screen.classList.add('previewing'));
+      }));
+    });
+
+    document.querySelectorAll('[data-preview]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const screen = button.closest('figure').querySelector('.screen');
+        dialog.append(screen.cloneNode(true));
+        dialog.showModal();
+      });
+    });
+
+    dialog.addEventListener('close', () => dialog.querySelector('.screen')?.remove());
+  </script>
+<!-- Embedded font licenses
+Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</body>
+</html>

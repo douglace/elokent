@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/elokent_theme.dart';
+import 'core/widgets/launch_splash.dart';
 import 'l10n/generated/app_localizations.dart';
 
 class ElokentApp extends ConsumerWidget {
@@ -28,6 +29,7 @@ class ElokentApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
+      builder: (context, child) => LaunchSplash(child: child!),
     );
   }
 }

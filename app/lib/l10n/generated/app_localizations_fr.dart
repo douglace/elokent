@@ -45,8 +45,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeDailyRoutineTitle => 'Routine 5 minutes';
 
   @override
-  String get homeDailyRoutineSubtitle =>
-      '1 échauffement · 1 citation · 1 discours';
+  String homeDailyRoutineSubtitle(int minutes) {
+    return 'Ton objectif quotidien : $minutes min de pratique orale.';
+  }
 
   @override
   String get homeQuoteOfTheDay => 'Citation du jour';
@@ -104,4 +105,65 @@ class AppLocalizationsFr extends AppLocalizations {
   String teleprompterWpmLabel(int wpm) {
     return '$wpm MPM';
   }
+
+  @override
+  String get onboardingTitle => 'Bienvenue dans Elokent';
+
+  @override
+  String get onboardingIntro =>
+      'Choisis comment tu veux t’entraîner à prendre la parole.';
+
+  @override
+  String get onboardingGoal => 'Ton objectif';
+
+  @override
+  String get onboardingGoalGeneral => 'Mieux m’exprimer';
+
+  @override
+  String get onboardingGoalConfidence => 'Parler avec confiance';
+
+  @override
+  String get onboardingGoalDiction => 'Améliorer ma diction';
+
+  @override
+  String get onboardingGoalSpeech => 'Préparer une prise de parole';
+
+  @override
+  String get onboardingLevel => 'Ton niveau';
+
+  @override
+  String get onboardingBeginner => 'Débutant';
+
+  @override
+  String get onboardingIntermediate => 'Intermédiaire';
+
+  @override
+  String get onboardingDuration => 'Ton objectif quotidien';
+
+  @override
+  String get onboardingGuest => 'Continuer sans compte';
+
+  @override
+  String get onboardingLocalNote =>
+      'Tes préférences sont enregistrées sur cet appareil.';
+
+  @override
+  String get onboardingStorageError =>
+      'Impossible d’accéder à tes préférences locales.';
+
+  @override
+  String get onboardingSaveError =>
+      'Impossible d’enregistrer tes préférences. Réessaie.';
+
+  @override
+  String get onboardingRetry => 'Réessayer';
+
+  @override
+  String onboardingMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onboardingStorageInUse =>
+      'Elokent est ouvert dans un autre onglet. Ferme cet onglet, puis réessaie.';
 }

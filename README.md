@@ -80,6 +80,21 @@ flutter run \
 
 ---
 
+### Tester le premier lancement dans Chrome
+
+Depuis la racine du dépôt, lancez l’application en mode invité :
+
+```bash
+cd app
+flutter pub get
+flutter run -d chrome --no-web-resources-cdn
+```
+
+Choisissez un objectif, un niveau et une durée, puis sélectionnez **Continuer sans compte**.
+Rechargez la page à la même adresse pour vérifier que l’application rouvre **Aujourd’hui** avec la durée enregistrée.
+Les données web sont stockées dans SQLite via IndexedDB, par origine. Gardez un seul onglet Elokent ouvert par origine.
+Le module `app/web/sqlite3.wasm` provient du bundle DevTools de Drift 2.28.2 et fonctionne avec `sqlite3` 2.9.4.
+
 ## Contribuer
 
 Les contributions sont les bienvenues — aussi bien en **code** (Flutter, Supabase, tests) qu'en **contenu éditorial** (discours du domaine public ou originaux, citations, astuces, virelangues, traductions).

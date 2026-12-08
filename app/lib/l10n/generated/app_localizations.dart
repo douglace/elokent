@@ -169,8 +169,8 @@ abstract class AppLocalizations {
   /// No description provided for @homeDailyRoutineSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'1 échauffement · 1 citation · 1 discours'**
-  String get homeDailyRoutineSubtitle;
+  /// **'Ton objectif quotidien : {minutes} min de pratique orale.'**
+  String homeDailyRoutineSubtitle(int minutes);
 
   /// No description provided for @homeQuoteOfTheDay.
   ///
@@ -279,6 +279,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{wpm} MPM'**
   String teleprompterWpmLabel(int wpm);
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue dans Elokent'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis comment tu veux t’entraîner à prendre la parole.'**
+  String get onboardingIntro;
+
+  /// No description provided for @onboardingGoal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton objectif'**
+  String get onboardingGoal;
+
+  /// No description provided for @onboardingGoalGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mieux m’exprimer'**
+  String get onboardingGoalGeneral;
+
+  /// No description provided for @onboardingGoalConfidence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parler avec confiance'**
+  String get onboardingGoalConfidence;
+
+  /// No description provided for @onboardingGoalDiction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Améliorer ma diction'**
+  String get onboardingGoalDiction;
+
+  /// No description provided for @onboardingGoalSpeech.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparer une prise de parole'**
+  String get onboardingGoalSpeech;
+
+  /// No description provided for @onboardingLevel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton niveau'**
+  String get onboardingLevel;
+
+  /// No description provided for @onboardingBeginner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Débutant'**
+  String get onboardingBeginner;
+
+  /// No description provided for @onboardingIntermediate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Intermédiaire'**
+  String get onboardingIntermediate;
+
+  /// No description provided for @onboardingDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton objectif quotidien'**
+  String get onboardingDuration;
+
+  /// No description provided for @onboardingGuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer sans compte'**
+  String get onboardingGuest;
+
+  /// No description provided for @onboardingLocalNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes préférences sont enregistrées sur cet appareil.'**
+  String get onboardingLocalNote;
+
+  /// No description provided for @onboardingStorageError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d’accéder à tes préférences locales.'**
+  String get onboardingStorageError;
+
+  /// No description provided for @onboardingSaveError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d’enregistrer tes préférences. Réessaie.'**
+  String get onboardingSaveError;
+
+  /// No description provided for @onboardingRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get onboardingRetry;
+
+  /// No description provided for @onboardingMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes} min'**
+  String onboardingMinutes(int minutes);
+
+  /// No description provided for @onboardingStorageInUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elokent est ouvert dans un autre onglet. Ferme cet onglet, puis réessaie.'**
+  String get onboardingStorageInUse;
 }
 
 class _AppLocalizationsDelegate
