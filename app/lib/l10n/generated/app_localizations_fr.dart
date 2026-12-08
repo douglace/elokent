@@ -12,22 +12,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appTitle => 'Elokent';
 
   @override
-  String get appTagline => 'L\'éloquence se cultive une voix à la fois.';
+  String get appTagline => 'Parle. Ose. Progresse.';
 
   @override
-  String get navHome => 'Accueil';
+  String get navToday => 'Aujourd\'hui';
 
   @override
-  String get navSpeeches => 'Discours';
+  String get navAcademy => 'Académie';
 
   @override
-  String get navExercises => 'S\'entraîner';
+  String get navStudio => 'Studio';
 
   @override
-  String get navCulture => 'Culture';
+  String get navTraining => 'Entraînement';
 
   @override
-  String get navProfile => 'Profil';
+  String get navProgress => 'Progression';
 
   @override
   String get levelBeginner => 'Débutant';
@@ -52,16 +52,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeQuoteOfTheDay => 'Citation du jour';
 
   @override
-  String get homeStartDemoTeleprompter => 'Tester le téléprompteur';
+  String get homeStartSession => 'Commencer ma séance';
 
   @override
-  String get speechesTitle => 'Bibliothèque de discours';
+  String get academyTitle => 'Académie';
 
   @override
-  String get speechesMySpeeches => 'Mes discours';
+  String get academySpeechesTab => 'Discours';
 
   @override
-  String get exercisesTitle => 'S\'entraîner';
+  String get academyCultureTab => 'Citations & Astuces';
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSubtitle =>
+      'Rédige, importe et répète tes propres discours au téléprompteur.';
+
+  @override
+  String get studioOpenTeleprompter => 'Ouvrir le téléprompteur';
+
+  @override
+  String get trainingTitle => 'Entraînement';
 
   @override
   String get exercisesTongueTwisters => 'Virelangues & Diction';
@@ -73,16 +86,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exercisesImprovisation => 'Improvisation chronométrée';
 
   @override
-  String get cultureTitle => 'Citations & Astuces';
-
-  @override
-  String get cultureQuotes => 'Citations';
-
-  @override
-  String get cultureTips => 'Astuces d\'éloquence';
-
-  @override
-  String get profileTitle => 'Profil & Progrès';
+  String get progressTitle => 'Progression';
 
   @override
   String get teleprompterPlay => 'Lecture';
@@ -94,7 +98,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get teleprompterReset => 'Recommencer';
 
   @override
-  String get teleprompterMarkers => 'Balises';
+  String get teleprompterMarkers => 'Repères';
 
   @override
   String teleprompterWpmLabel(int wpm) {

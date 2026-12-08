@@ -103,38 +103,38 @@ abstract class AppLocalizations {
   /// No description provided for @appTagline.
   ///
   /// In fr, this message translates to:
-  /// **'L\'éloquence se cultive une voix à la fois.'**
+  /// **'Parle. Ose. Progresse.'**
   String get appTagline;
 
-  /// No description provided for @navHome.
+  /// No description provided for @navToday.
   ///
   /// In fr, this message translates to:
-  /// **'Accueil'**
-  String get navHome;
+  /// **'Aujourd\'hui'**
+  String get navToday;
 
-  /// No description provided for @navSpeeches.
+  /// No description provided for @navAcademy.
   ///
   /// In fr, this message translates to:
-  /// **'Discours'**
-  String get navSpeeches;
+  /// **'Académie'**
+  String get navAcademy;
 
-  /// No description provided for @navExercises.
+  /// No description provided for @navStudio.
   ///
   /// In fr, this message translates to:
-  /// **'S\'entraîner'**
-  String get navExercises;
+  /// **'Studio'**
+  String get navStudio;
 
-  /// No description provided for @navCulture.
+  /// No description provided for @navTraining.
   ///
   /// In fr, this message translates to:
-  /// **'Culture'**
-  String get navCulture;
+  /// **'Entraînement'**
+  String get navTraining;
 
-  /// No description provided for @navProfile.
+  /// No description provided for @navProgress.
   ///
   /// In fr, this message translates to:
-  /// **'Profil'**
-  String get navProfile;
+  /// **'Progression'**
+  String get navProgress;
 
   /// No description provided for @levelBeginner.
   ///
@@ -178,29 +178,53 @@ abstract class AppLocalizations {
   /// **'Citation du jour'**
   String get homeQuoteOfTheDay;
 
-  /// No description provided for @homeStartDemoTeleprompter.
+  /// No description provided for @homeStartSession.
   ///
   /// In fr, this message translates to:
-  /// **'Tester le téléprompteur'**
-  String get homeStartDemoTeleprompter;
+  /// **'Commencer ma séance'**
+  String get homeStartSession;
 
-  /// No description provided for @speechesTitle.
+  /// No description provided for @academyTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Bibliothèque de discours'**
-  String get speechesTitle;
+  /// **'Académie'**
+  String get academyTitle;
 
-  /// No description provided for @speechesMySpeeches.
+  /// No description provided for @academySpeechesTab.
   ///
   /// In fr, this message translates to:
-  /// **'Mes discours'**
-  String get speechesMySpeeches;
+  /// **'Discours'**
+  String get academySpeechesTab;
 
-  /// No description provided for @exercisesTitle.
+  /// No description provided for @academyCultureTab.
   ///
   /// In fr, this message translates to:
-  /// **'S\'entraîner'**
-  String get exercisesTitle;
+  /// **'Citations & Astuces'**
+  String get academyCultureTab;
+
+  /// No description provided for @studioTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Studio'**
+  String get studioTitle;
+
+  /// No description provided for @studioSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rédige, importe et répète tes propres discours au téléprompteur.'**
+  String get studioSubtitle;
+
+  /// No description provided for @studioOpenTeleprompter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le téléprompteur'**
+  String get studioOpenTeleprompter;
+
+  /// No description provided for @trainingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entraînement'**
+  String get trainingTitle;
 
   /// No description provided for @exercisesTongueTwisters.
   ///
@@ -220,29 +244,11 @@ abstract class AppLocalizations {
   /// **'Improvisation chronométrée'**
   String get exercisesImprovisation;
 
-  /// No description provided for @cultureTitle.
+  /// No description provided for @progressTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Citations & Astuces'**
-  String get cultureTitle;
-
-  /// No description provided for @cultureQuotes.
-  ///
-  /// In fr, this message translates to:
-  /// **'Citations'**
-  String get cultureQuotes;
-
-  /// No description provided for @cultureTips.
-  ///
-  /// In fr, this message translates to:
-  /// **'Astuces d\'éloquence'**
-  String get cultureTips;
-
-  /// No description provided for @profileTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Profil & Progrès'**
-  String get profileTitle;
+  /// **'Progression'**
+  String get progressTitle;
 
   /// No description provided for @teleprompterPlay.
   ///
@@ -265,7 +271,7 @@ abstract class AppLocalizations {
   /// No description provided for @teleprompterMarkers.
   ///
   /// In fr, this message translates to:
-  /// **'Balises'**
+  /// **'Repères'**
   String get teleprompterMarkers;
 
   /// No description provided for @teleprompterWpmLabel.

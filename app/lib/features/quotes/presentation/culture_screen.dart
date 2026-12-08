@@ -1,32 +1,50 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/generated/app_localizations.dart';
+import '../../../core/theme/elokent_theme.dart';
 
-class CultureScreen extends StatelessWidget {
-  const CultureScreen({super.key});
+/// Vue Citations & Astuces intégrée dans l'onglet Académie (`CDC.md` §4).
+class CultureOverviewView extends StatelessWidget {
+  const CultureOverviewView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.cultureTitle),
-          bottom: TabBar(
-            tabs: [
-              Tab(text: l10n.cultureQuotes),
-              Tab(text: l10n.cultureTips),
-            ],
-          ),
-        ),
-        body: const TabBarView(
-          children: [
-            Center(child: Text('Catalogue de citations & mode Déclamer (Phase 2)')),
-            Center(child: Text('Fiches d\'astuces reliées aux discours (Phase 2)')),
-          ],
-        ),
+    final palette = context.elokentColors;
+    final items = [
+      (
+        Icons.format_quote_rounded,
+        'Citations & mode Déclamer',
+        'Travaille ton intention et ta musicalité en 15 à 30 secondes (Phase 2).',
       ),
+      (
+        Icons.lightbulb_outline_rounded,
+        'Fiches pratiques d\'éloquence',
+        'Erreurs fréquentes, bons réflexes et discours d\'application (Phase 2).',
+      ),
+    ];
+
+    return ListView.separated(
+      padding: const EdgeInsets.all(20),
+      itemCount: items.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      itemBuilder: (context, index) {
+        final (icon, title, subtitle) = items[index];
+        return Card(
+          child: ListTile(
+            contentPadding: const EdgeInsets.all(16),
+            leading: Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: palette.brandSoft,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, color: palette.brandStrong),
+            ),
+            title: Text(title),
+            subtitle: Text(subtitle),
+          ),
+        );
+      },
     );
   }
 }

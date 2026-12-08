@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../core/theme/elokent_theme.dart';
+import '../../../core/widgets/elokent_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/eloquence_markup_parser.dart';
 
-/// Aperçu fonctionnel du téléprompteur (socle Phase 0, enrichi en Phase 1).
+/// Aperçu fonctionnel du téléprompteur (thème sombre dédié selon la charte officielle).
 class TeleprompterScreen extends StatefulWidget {
   const TeleprompterScreen({
     super.key,
@@ -32,7 +32,7 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
 
   bool _isPlaying = false;
   bool _showMarkers = true;
-  bool _useSerif = true;
+  bool _useSerif = false;
   int _wpm = 135;
   double _fontSize = 28;
   Duration? _lastTick;
@@ -99,160 +99,178 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-    final baseTextStyle = (_useSerif
-            ? GoogleFonts.newsreader()
-            : GoogleFonts.plusJakartaSans())
-        .copyWith(
-      fontSize: _fontSize,
-      height: 1.55,
-      color: colorScheme.onSurface,
-    );
+    // Le téléprompteur privilégie toujours le thème sombre officiel pour le confort de lecture.
+    return Theme(
+      data: ElokentTheme.dark(),
+      child: Builder(
+        builder: (darkContext) {
+          final l10n = AppLocalizations.of(darkContext)!;
+          final palette = darkContext.elokentColors;
+          final baseTextStyle = TextStyle(
+            fontFamily: _useSerif ? 'serif' : ElokentTheme.bodyFontFamily,
+            fontWeight: FontWeight.w600,
+            fontSize: _fontSize,
+            height: 40 / 28,
+            color: palette.text,
+          );
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              widget.title,
-              style: Theme.of(context).textTheme.titleMedium,
-              overflow: TextOverflow.ellipsis,
+          return Scaffold(
+            appBar: AppBar(
+              title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.title,
+                    style: Theme.of(darkContext).textTheme.titleMedium,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    widget.author,
+                    style: Theme.of(darkContext).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+              actions: [
+                IconButton(
+                  tooltip: l10n.teleprompterMarkers,
+                  onPressed: () =>
+                      setState(() => _showMarkers = !_showMarkers),
+                  icon: Icon(
+                    _showMarkers
+                        ? Icons.visibility_rounded
+                        : Icons.visibility_off_outlined,
+                    color: _showMarkers ? palette.brand : null,
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Nunito / Serif',
+                  onPressed: () => setState(() => _useSerif = !_useSerif),
+                  icon: const Icon(Icons.font_download_outlined),
+                ),
+              ],
             ),
-            Text(
-              widget.author,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            tooltip: l10n.teleprompterMarkers,
-            onPressed: () => setState(() => _showMarkers = !_showMarkers),
-            icon: Icon(
-              _showMarkers ? Icons.visibility : Icons.visibility_off_outlined,
-              color: _showMarkers ? colorScheme.secondary : null,
-            ),
-          ),
-          IconButton(
-            tooltip: 'Serif / Sans',
-            onPressed: () => setState(() => _useSerif = !_useSerif),
-            icon: const Icon(Icons.font_download_outlined),
-          ),
-        ],
-      ),
-      body: Stack(
-        children: [
-          // Zone de focus visuelle dans le tiers supérieur
-          Positioned(
-            top: MediaQuery.sizeOf(context).height * 0.20,
-            left: 16,
-            right: 16,
-            child: IgnorePointer(
-              child: Container(
-                height: _fontSize * 2.4,
-                decoration: BoxDecoration(
-                  border: Border.symmetric(
-                    horizontal: BorderSide(
-                      color: colorScheme.primary.withValues(alpha: 0.22),
+            body: Stack(
+              children: [
+                // Zone de focus visuelle dans le tiers supérieur (sans mascotte)
+                Positioned(
+                  top: MediaQuery.sizeOf(darkContext).height * 0.20,
+                  left: 16,
+                  right: 16,
+                  child: IgnorePointer(
+                    child: Container(
+                      height: _fontSize * 2.4,
+                      decoration: BoxDecoration(
+                        border: Border.symmetric(
+                          horizontal: BorderSide(
+                            color: palette.brand.withValues(alpha: 0.35),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-          ),
-          GestureDetector(
-            onTap: _togglePlay,
-            child: ListView(
-              controller: _scrollController,
-              padding: EdgeInsets.fromLTRB(
-                24,
-                MediaQuery.sizeOf(context).height * 0.22,
-                24,
-                MediaQuery.sizeOf(context).height * 0.55,
-              ),
-              children: _blocks
-                  .map(
-                    (block) => _buildBlock(
-                      context,
-                      block,
-                      baseTextStyle,
+                GestureDetector(
+                  onTap: _togglePlay,
+                  child: ListView(
+                    controller: _scrollController,
+                    padding: EdgeInsets.fromLTRB(
+                      24,
+                      MediaQuery.sizeOf(darkContext).height * 0.22,
+                      24,
+                      MediaQuery.sizeOf(darkContext).height * 0.55,
                     ),
-                  )
-                  .toList(),
+                    children: _blocks
+                        .map(
+                          (block) => _buildBlock(
+                            darkContext,
+                            block,
+                            baseTextStyle,
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-          decoration: BoxDecoration(
-            color: colorScheme.surface,
-            border: Border(
-              top: BorderSide(color: colorScheme.outline),
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    l10n.teleprompterWpmLabel(_wpm),
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: colorScheme.primary,
+            bottomNavigationBar: SafeArea(
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                decoration: BoxDecoration(
+                  color: palette.surface,
+                  border: Border(
+                    top: BorderSide(color: palette.border),
+                  ),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          l10n.teleprompterWpmLabel(_wpm),
+                          style: Theme.of(darkContext)
+                              .textTheme
+                              .labelLarge
+                              ?.copyWith(
+                                color: palette.brand,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
                         ),
-                  ),
-                  Expanded(
-                    child: Slider(
-                      value: _wpm.toDouble(),
-                      min: 80,
-                      max: 200,
-                      divisions: 24,
-                      onChanged: (value) =>
-                          setState(() => _wpm = value.round()),
+                        Expanded(
+                          child: Slider(
+                            value: _wpm.toDouble(),
+                            min: 80,
+                            max: 200,
+                            divisions: 24,
+                            onChanged: (value) =>
+                                setState(() => _wpm = value.round()),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Réduire la taille',
+                          onPressed: () => setState(
+                            () => _fontSize = (_fontSize - 2).clamp(20, 48),
+                          ),
+                          icon: const Icon(Icons.text_decrease_rounded),
+                        ),
+                        IconButton(
+                          tooltip: 'Augmenter la taille',
+                          onPressed: () => setState(
+                            () => _fontSize = (_fontSize + 2).clamp(20, 48),
+                          ),
+                          icon: const Icon(Icons.text_increase_rounded),
+                        ),
+                      ],
                     ),
-                  ),
-                  IconButton(
-                    onPressed: () => setState(
-                      () => _fontSize = (_fontSize - 2).clamp(20, 40),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: _reset,
+                          icon: const Icon(Icons.replay_rounded),
+                          label: Text(l10n.teleprompterReset),
+                        ),
+                        const SizedBox(width: 16),
+                        ElokentPrimaryButton(
+                          onPressed: _togglePlay,
+                          icon: _isPlaying
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                          label: _isPlaying
+                              ? l10n.teleprompterPause
+                              : l10n.teleprompterPlay,
+                        ),
+                      ],
                     ),
-                    icon: const Icon(Icons.text_decrease),
-                  ),
-                  IconButton(
-                    onPressed: () => setState(
-                      () => _fontSize = (_fontSize + 2).clamp(20, 40),
-                    ),
-                    icon: const Icon(Icons.text_increase),
-                  ),
-                ],
+                  ],
+                ),
               ),
-              const SizedBox(height: 8),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  OutlinedButton.icon(
-                    onPressed: _reset,
-                    icon: const Icon(Icons.replay),
-                    label: Text(l10n.teleprompterReset),
-                  ),
-                  const SizedBox(width: 16),
-                  FilledButton.icon(
-                    onPressed: _togglePlay,
-                    icon: Icon(_isPlaying ? Icons.pause : Icons.play_arrow),
-                    label: Text(
-                      _isPlaying
-                          ? l10n.teleprompterPause
-                          : l10n.teleprompterPlay,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -262,7 +280,7 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
     EloquenceBlock block,
     TextStyle baseTextStyle,
   ) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final palette = context.elokentColors;
     if (block is ToneNoteBlock) {
       if (!_showMarkers) return const SizedBox.shrink();
       return Padding(
@@ -270,9 +288,8 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
         child: Text(
           'Ton : ${block.note}',
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: colorScheme.secondary,
+                color: palette.brand,
                 fontStyle: FontStyle.italic,
-                letterSpacing: 0.3,
               ),
         ),
       );
@@ -291,23 +308,23 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
               text: token.text,
               style: _showMarkers
                   ? TextStyle(
-                      color: colorScheme.primary,
-                      fontWeight: FontWeight.w600,
+                      color: palette.accent,
+                      fontWeight: FontWeight.w800,
                     )
                   : null,
             ),
           );
         case EloquenceTokenType.pause:
           if (_showMarkers) {
-            spans.add(_markerSpan(' · pause ', colorScheme.secondary));
+            spans.add(_markerSpan('Pause', palette.brand));
           }
         case EloquenceTokenType.silence:
           if (_showMarkers) {
-            spans.add(_markerSpan(' — silence ', colorScheme.secondary));
+            spans.add(_markerSpan('Silence', palette.brand));
           }
         case EloquenceTokenType.breath:
           if (_showMarkers) {
-            spans.add(_markerSpan(' ○ respire ', ElokentColors.darkAccentBreath));
+            spans.add(_markerSpan('Respire', palette.success));
           }
       }
     }
@@ -324,18 +341,19 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
     return WidgetSpan(
       alignment: PlaceholderAlignment.middle,
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        margin: const EdgeInsets.symmetric(horizontal: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.14),
+          color: color.withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: color.withValues(alpha: 0.35)),
+          border: Border.all(color: color.withValues(alpha: 0.45)),
         ),
         child: Text(
-          label.trim(),
+          label,
           style: TextStyle(
+            fontFamily: ElokentTheme.bodyFontFamily,
             fontSize: 12,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w700,
             color: color,
           ),
         ),

@@ -24,7 +24,7 @@ Entraînez-vous au quotidien grâce à un téléprompteur pédagogique, des disc
 - **Mobile** : Flutter (Dart) — iOS & Android
 - **Backend & Auth** : Supabase (PostgreSQL + Auth + RLS)
 - **Internationalisation** : Français en V1 (`app_fr.arb`), architecture prête pour d'autres langues
-- **Direction visuelle** : *Scène & Édition* (mode sombre confortable par défaut, mode clair papier crème)
+- **Direction visuelle** : Charte officielle *Élo / Fredoka & Nunito / Bleu azur* (mode clair par défaut, téléprompteur en mode sombre confortable — voir [CHARTE_GRAPHIQUE.md](docs/CHARTE_GRAPHIQUE.md))
 
 ---
 
@@ -39,7 +39,10 @@ elokent/
 ```
 
 Documentation détaillée :
+- [Périmètre MVP validé](docs/MVP.md)
+- [Plan technique du MVP](docs/superpowers/plans/2026-12-06-mvp.md)
 - [Cahier des Charges complet](docs/CDC.md)
+- [Charte graphique officielle](docs/CHARTE_GRAPHIQUE.md) ([planche interactive](docs/elokent-charte-officielle.html))
 - [Architecture technique](docs/ARCHITECTURE.md)
 - [Format des contenus & balises d'éloquence](docs/CONTENT_FORMAT.md)
 - [Guide de contribution](CONTRIBUTING.md)

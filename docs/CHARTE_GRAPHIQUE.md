@@ -87,6 +87,6 @@ Les écrans illustrés sont des maquettes de référence et non des fonctionnali
 
 ## 8. Livrables et gouvernance
 
-Le fichier `elokent-charte-officielle.html` illustre l'identité et propose le téléchargement des symboles SVG. Le symbole master est `docs/elo-logo.svg`. Le logotype reste typographique dans la planche ; pour un export d'impression, convertir Fredoka 700 en tracés après vérification de la police et de sa licence. Le kit de production devra inclure les masters SVG, exports PNG adaptés aux stores, polices et licences, tokens Flutter et variantes de mascotte.
+Le fichier `docs/elokent-charte-officielle.html` illustre l'identité et propose le téléchargement des symboles SVG. Le symbole master est `docs/elo-logo.svg`. Le logotype reste typographique dans la planche ; pour un export d'impression, convertir Fredoka 700 en tracés après vérification de la police et de sa licence. Le kit de production devra inclure les masters SVG, exports PNG adaptés aux stores, polices et licences, tokens Flutter et variantes de mascotte.
 
-La présente charte remplace la direction artistique Scène & Édition du CDC V2. Cette décision n'implémente pas à elle seule le nouveau thème dans Flutter. Les évolutions de marque doivent être validées et versionnées avant intégration.
+La présente charte remplace la direction artistique Scène & Édition du CDC V2 et est intégrée dans le thème Flutter (`app/lib/core/theme/elokent_theme.dart`). Les évolutions de marque doivent être validées et versionnées avant intégration.

@@ -16,7 +16,7 @@ class ElokentApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Elokent',
       debugShowCheckedModeBanner: false,
-      themeMode: ThemeMode.dark,
+      themeMode: ThemeMode.light,
       theme: ElokentTheme.light(),
       darkTheme: ElokentTheme.dark(),
       locale: const Locale('fr'),

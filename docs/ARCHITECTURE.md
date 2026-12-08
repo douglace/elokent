@@ -14,13 +14,13 @@ Elokent repose sur une séparation claire entre :
 ```text
 app/lib/
 ├── main.dart                      # Point d'entrée, initialisation Supabase & ProviderScope
-├── app.dart                       # MaterialApp.router, thème Scène & Édition, i18n
+├── app.dart                       # MaterialApp.router, thème officiel Élo (clair/sombre), i18n
 ├── l10n/                          # Fichiers ARB (app_fr.arb, prêt pour app_en.arb...)
 ├── core/
 │   ├── config/                    # Variables d'environnement Supabase (via --dart-define)
 │   ├── router/                    # GoRouter avec navigation par onglets (StatefulShellRoute)
-│   ├── theme/                     # Palette Scène & Édition (sombre/clair), typographies
-│   └── widgets/                   # Composants UI réutilisables (cartes, badges de niveau...)
+│   ├── theme/                     # Palette officielle Bleu azur / Élo (clair/sombre), polices Fredoka & Nunito embarquées
+│   └── widgets/                   # Composants UI réutilisables (Élo, bouton en relief, cartes...)
 └── features/
     ├── auth/                      # Connexion, inscription, onboarding
     ├── home/                      # Accueil, routine 5 min/jour, citation du jour
