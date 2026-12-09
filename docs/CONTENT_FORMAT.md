@@ -99,5 +99,5 @@ Un tableau JSON d'objets respectant les champs suivants :
 Avant d'ouvrir une Pull Request, exécutez le script de validation :
 
 ```bash
-python3 supabase/seed/validate_and_seed.py --validate-only
+python3 scripts/content/validate_content.py
 ```

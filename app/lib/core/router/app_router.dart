@@ -11,6 +11,7 @@ import '../../features/speeches/presentation/studio_screen.dart';
 import '../../features/teleprompter/presentation/teleprompter_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../data/local_providers.dart';
+import '../widgets/elokent_bottom_nav.dart';
 
 const String _demoSpeechContent = '''
 > [Ton : calme, posé et bienveillant]
@@ -132,38 +133,38 @@ class _AppShellScaffold extends StatelessWidget {
 
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: ElokentBottomNavBar(
         selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (index) {
+        onSelected: (index) {
           navigationShell.goBranch(
             index,
             initialLocation: index == navigationShell.currentIndex,
           );
         },
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.wb_sunny_outlined),
-            selectedIcon: const Icon(Icons.wb_sunny_rounded),
+        items: [
+          ElokentNavItem(
+            icon: Icons.wb_sunny_outlined,
+            selectedIcon: Icons.wb_sunny_rounded,
             label: l10n.navToday,
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.school_outlined),
-            selectedIcon: const Icon(Icons.school_rounded),
+          ElokentNavItem(
+            icon: Icons.school_outlined,
+            selectedIcon: Icons.school_rounded,
             label: l10n.navAcademy,
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.mic_none_rounded),
-            selectedIcon: const Icon(Icons.mic_rounded),
+          ElokentNavItem(
+            icon: Icons.mic_none_rounded,
+            selectedIcon: Icons.mic_rounded,
             label: l10n.navStudio,
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.graphic_eq_outlined),
-            selectedIcon: const Icon(Icons.graphic_eq_rounded),
+          ElokentNavItem(
+            icon: Icons.graphic_eq_outlined,
+            selectedIcon: Icons.graphic_eq_rounded,
             label: l10n.navTraining,
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.insights_outlined),
-            selectedIcon: const Icon(Icons.insights_rounded),
+          ElokentNavItem(
+            icon: Icons.insights_outlined,
+            selectedIcon: Icons.insights_rounded,
             label: l10n.navProgress,
           ),
         ],

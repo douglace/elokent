@@ -10,7 +10,7 @@ Merci de votre intérêt pour **Elokent** ! Ce projet open source est conçu pou
    - Proposer un discours libre de droits (domaine public) ou une création originale annotée.
    - Ajouter des citations vérifiées, des fiches d'astuces, des virelangues ou des sujets d'improvisation.
    - Relire et améliorer les balises `[pause]`, `[silence]`, `[respire]` et `**emphase**`.
-2. **Développer l'application (`app/` & `supabase/`)**
+2. **Développer l'application (`app/`)**
    - Corriger un bug, améliorer le téléprompteur, ajouter des tests ou travailler sur un jalon de la roadmap.
 3. **Traduire l'application**
    - Ajouter un nouveau fichier `app/lib/l10n/app_<lang>.arb` et un dossier `content/<lang>/`.
@@ -25,7 +25,7 @@ Merci de votre intérêt pour **Elokent** ! Ce projet open source est conçu pou
    - `content/nom-du-discours`
    - `docs/sujet`
 2. Vérifiez vos modifications localement :
-   - Pour le contenu : `python3 supabase/seed/validate_and_seed.py --validate-only`
+   - Pour le contenu : `python3 scripts/content/validate_content.py`
    - Pour l'application Flutter :
      ```bash
      cd app

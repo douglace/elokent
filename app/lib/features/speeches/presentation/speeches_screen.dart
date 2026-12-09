@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/elokent_theme.dart';
+import '../../../core/widgets/elokent_surface_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../quotes/presentation/culture_screen.dart';
 
@@ -11,6 +12,7 @@ class SpeechesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     final palette = context.elokentColors;
     final levels = [
       (
@@ -49,33 +51,54 @@ class SpeechesScreen extends StatelessWidget {
         ),
         body: TabBarView(
           children: [
-            ListView.separated(
-              padding: const EdgeInsets.all(20),
-              itemCount: levels.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final (title, subtitle, accentColor) = levels[index];
-                return Card(
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 10,
-                    ),
-                    leading: Container(
-                      width: 12,
-                      height: 12,
-                      decoration: BoxDecoration(
-                        color: accentColor,
-                        shape: BoxShape.circle,
+            Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 600),
+                child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+                  itemCount: levels.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) {
+                    final (title, subtitle, accentColor) = levels[index];
+                    return ElokentSurfaceCard(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 18,
+                        vertical: 16,
                       ),
-                    ),
-                    title: Text(title),
-                    subtitle: Text(subtitle),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => context.push('/teleprompter/demo'),
-                  ),
-                );
-              },
+                      onTap: () => context.push('/teleprompter/demo'),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 12,
+                            height: 12,
+                            decoration: BoxDecoration(
+                              color: accentColor,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(title, style: theme.textTheme.titleMedium),
+                                const SizedBox(height: 2),
+                                Text(subtitle, style: theme.textTheme.bodySmall),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            color: palette.textSecondary,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
             ),
             const CultureOverviewView(),
           ],

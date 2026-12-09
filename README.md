@@ -22,7 +22,8 @@ Entraînez-vous au quotidien grâce à un téléprompteur pédagogique, des disc
 ## Stack technique
 
 - **Mobile** : Flutter (Dart) — iOS & Android
-- **Backend & Auth** : Supabase (PostgreSQL + Auth + RLS)
+- **Données** : local-first (SQLite sur l'appareil), aucun compte requis
+- **Backend (après le MVP)** : Laravel + PostgreSQL pour le compte facultatif, la synchronisation et les services hébergés — voir la [décision backend](docs/superpowers/specs/2026-12-09-backend-laravel-design.md)
 - **Internationalisation** : Français en V1 (`app_fr.arb`), architecture prête pour d'autres langues
 - **Direction visuelle** : Charte officielle *Élo / Fredoka & Nunito / Bleu azur* (mode clair par défaut, téléprompteur en mode sombre confortable — voir [CHARTE_GRAPHIQUE.md](docs/CHARTE_GRAPHIQUE.md))
 
@@ -35,7 +36,7 @@ elokent/
 ├── app/                # Application mobile Flutter
 ├── content/fr/         # Discours, citations, astuces et exercices (JSON)
 ├── docs/               # Cahier des Charges (CDC), architecture et format de contenu
-└── supabase/           # Migrations SQL + scripts de validation et de seed
+└── scripts/content/    # Validation des contenus éditoriaux
 ```
 
 Documentation détaillée :
@@ -44,6 +45,7 @@ Documentation détaillée :
 - [Cahier des Charges complet](docs/CDC.md)
 - [Charte graphique officielle](docs/CHARTE_GRAPHIQUE.md) ([planche interactive](docs/elokent-charte-officielle.html))
 - [Architecture technique](docs/ARCHITECTURE.md)
+- [Décision backend (Laravel)](docs/superpowers/specs/2026-12-09-backend-laravel-design.md)
 - [Format des contenus & balises d'éloquence](docs/CONTENT_FORMAT.md)
 - [Guide de contribution](CONTRIBUTING.md)
 
@@ -53,30 +55,22 @@ Documentation détaillée :
 
 ### Prérequis
 - Flutter 3.38+ / Dart 3.10+
-- Un projet [Supabase](https://supabase.com/) (cloud ou local via Docker)
-- Python 3 (pour la validation et génération du SQL de seed)
+- Python 3 (pour la validation des contenus)
 
-### 1. Base de données Supabase
-Appliquez la migration initiale dans votre projet Supabase :
-- `supabase/migrations/0001_initial_schema.sql`
+Aucun serveur n'est nécessaire : l'application fonctionne entièrement en local.
 
-Validez les contenus éditoriaux et générez le fichier de seed SQL :
+### 1. Valider les contenus éditoriaux
 ```bash
-python3 supabase/seed/validate_and_seed.py --output supabase/seed/seed.sql
+python3 scripts/content/validate_content.py
 ```
-Exécutez ensuite `supabase/seed/seed.sql` dans l'éditeur SQL Supabase.
 
 ### 2. Lancer l'application Flutter
 ```bash
 cd app
 flutter pub get
 flutter gen-l10n
-flutter run \
-  --dart-define=SUPABASE_URL=https://VOTRE-PROJET.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=VOTRE_CLE_ANON
+flutter run
 ```
-
-> Sans variables `SUPABASE_URL` / `SUPABASE_ANON_KEY`, l'application démarre en mode démonstration local afin de faciliter le développement UI et les contributions.
 
 ---
 
@@ -97,7 +91,7 @@ Le module `app/web/sqlite3.wasm` provient du bundle DevTools de Drift 2.28.2 et 
 
 ## Contribuer
 
-Les contributions sont les bienvenues — aussi bien en **code** (Flutter, Supabase, tests) qu'en **contenu éditorial** (discours du domaine public ou originaux, citations, astuces, virelangues, traductions).
+Les contributions sont les bienvenues — aussi bien en **code** (Flutter, tests, puis backend Laravel) qu'en **contenu éditorial** (discours du domaine public ou originaux, citations, astuces, virelangues, traductions).
 
 Consultez [CONTRIBUTING.md](CONTRIBUTING.md) pour commencer.
 

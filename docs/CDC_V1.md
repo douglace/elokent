@@ -1,5 +1,7 @@
 # Cahier des Charges (CDC) — Elokent (archive V1)
 
+> **Note (9 décembre 2026)** : le backend cible n'est plus Supabase mais Laravel + PostgreSQL, construit après le MVP local-first. Voir la [décision backend](superpowers/specs/2026-12-09-backend-laravel-design.md). Les mentions de Supabase ci-dessous sont historiques.
+
 > **Version** : 1.0  
 > **Statut** : Validé — Phase 0 (Fondations)  
 > **Licence** : MIT (Code source) / CC BY-SA 4.0 (Contenus éditoriaux originaux)

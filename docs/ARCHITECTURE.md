@@ -4,8 +4,9 @@
 
 Elokent repose sur une séparation claire entre :
 1. **L'application mobile (`app/`)** développée en **Flutter** avec une organisation **feature-first**.
-2. **Le backend open source (`supabase/`)** basé sur **Supabase** (PostgreSQL + Auth + Row Level Security).
-3. **Le patrimoine éditorial (`content/`)** versionné en JSON et importable de façon idempotente dans Supabase.
+2. **Le stockage local** (SQLite sur l'appareil) : source de vérité, l'application fonctionne entièrement hors ligne et sans compte.
+3. **Le patrimoine éditorial (`content/`)** versionné en JSON, validé par `scripts/content/validate_content.py`.
+4. **Le backend (après le MVP)** : **Laravel + PostgreSQL** (dossier `backend/` à venir) pour le compte facultatif, la synchronisation et les services hébergés. Voir la [décision backend](superpowers/specs/2026-12-09-backend-laravel-design.md).
 
 ---
 
@@ -13,11 +14,11 @@ Elokent repose sur une séparation claire entre :
 
 ```text
 app/lib/
-├── main.dart                      # Point d'entrée, initialisation Supabase & ProviderScope
+├── main.dart                      # Point d'entrée, ProviderScope
 ├── app.dart                       # MaterialApp.router, thème officiel Élo (clair/sombre), i18n
 ├── l10n/                          # Fichiers ARB (app_fr.arb, prêt pour app_en.arb...)
 ├── core/
-│   ├── config/                    # Variables d'environnement Supabase (via --dart-define)
+│   ├── data/                      # Stockage local SQLite (natif + web), providers
 │   ├── router/                    # GoRouter avec navigation par onglets (StatefulShellRoute)
 │   ├── theme/                     # Palette officielle Bleu azur / Élo (clair/sombre), polices Fredoka & Nunito embarquées
 │   └── widgets/                   # Composants UI réutilisables (Élo, bouton en relief, cartes...)
@@ -40,9 +41,13 @@ app/lib/
 
 ---
 
-## 2. Sécurité & Modèle de données Supabase
+## 2. Backend Laravel (cible post-MVP)
 
-- **Row Level Security (RLS)** activée sur **toutes** les tables (`supabase/migrations/0001_initial_schema.sql`).
-- Création automatique du profil (`profiles`) lors de l'inscription via trigger PostgreSQL `on_auth_user_created`.
-- Mise à jour atomique du `streak` lors de l'enregistrement d'une session de pratique.
-- Clés Supabase injectées au build via `--dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...` (aucun secret commité dans Git).
+- **Instance officielle unique** sur VPS (Docker compose) : nginx + PHP-FPM (Laravel), PostgreSQL, Redis + Horizon.
+- **Authentification** : Laravel Sanctum (tokens d'API pour l'app mobile). Le compte reste facultatif.
+- **Synchronisation** : endpoint `/api/sync` push/pull idempotent ; chaque enregistrement porte un UUID généré sur l'appareil, ce qui empêche toute double récompense.
+- **Autorisation** : Policies Laravel ; droits d'accès aux services payants dans une table `entitlements`, indépendante du moyen de paiement.
+- **Back-office éditorial** : Filament ; les contenus de `content/` sont importés par un seeder.
+- **Audio** : jamais envoyé implicitement. Le coaching IA traite uniquement les enregistrements que l'utilisateur choisit d'envoyer, puis les supprime.
+
+Détails, approches écartées (Supabase, hybride, Firebase) et points ouverts : [décision backend](superpowers/specs/2026-12-09-backend-laravel-design.md).

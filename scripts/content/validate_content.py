@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
-Valide les contenus éditoriaux de content/<lang>/ et génère un fichier SQL
-idempotent pour Supabase.
+Valide les contenus éditoriaux de content/<lang>/ (discours, citations,
+astuces, exercices). Utilisé par la CI ; l'import en base sera assuré par un
+seeder Laravel (voir docs/superpowers/specs/2026-12-09-backend-laravel-design.md).
 
 Usage :
-  python3 supabase/seed/validate_and_seed.py --validate-only
-  python3 supabase/seed/validate_and_seed.py --output supabase/seed/seed.sql
+  python3 scripts/content/validate_content.py
 """
 
 from __future__ import annotations
 
-import argparse
 import json
 import re
 import sys
@@ -55,21 +54,6 @@ def count_spoken_words(content: str) -> int:
     cleaned = cleaned.replace("**", "")
     words = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]+(?:['’][A-Za-zÀ-ÖØ-öø-ÿ0-9]+)?", cleaned)
     return len(words)
-
-
-def sql_str(value: str) -> str:
-    return "'" + value.replace("'", "''") + "'"
-
-
-def sql_text_array(values: list[str]) -> str:
-    if not values:
-        return "'{}'::text[]"
-    escaped = ", ".join(sql_str(v) for v in values)
-    return f"ARRAY[{escaped}]::text[]"
-
-
-def sql_jsonb(value: dict[str, Any]) -> str:
-    return sql_str(json.dumps(value, ensure_ascii=False)) + "::jsonb"
 
 
 def validate_language_dir(lang_dir: Path) -> tuple[list[str], dict[str, list[dict[str, Any]]]]:
@@ -197,106 +181,7 @@ def validate_language_dir(lang_dir: Path) -> tuple[list[str], dict[str, list[dic
     return errors, data
 
 
-def generate_seed_sql(all_data: dict[str, dict[str, list[dict[str, Any]]]]) -> str:
-    lines: list[str] = [
-        "-- Fichier généré automatiquement par supabase/seed/validate_and_seed.py",
-        "-- Ne pas éditer manuellement : modifiez content/<lang>/*.json puis régénérez.",
-        "",
-        "begin;",
-        "",
-    ]
-
-    for lang, dataset in sorted(all_data.items()):
-        lines.append(f"-- ==================== LANGUE : {lang} ====================")
-
-        for s in dataset["speeches"]:
-            lines.append(
-                "insert into public.speeches "
-                "(slug, language, title, author, context, level, category, content, word_count, estimated_seconds, focus_skills, license, is_published)\n"
-                f"values ({sql_str(s['slug'])}, {sql_str(s['language'])}, {sql_str(s['title'])}, "
-                f"{sql_str(s['author'])}, {sql_str(s['context'])}, {sql_str(s['level'])}, "
-                f"{sql_str(s['category'])}, {sql_str(s['content'])}, {s['_word_count']}, "
-                f"{s['_estimated_seconds']}, {sql_text_array(s['focus_skills'])}, "
-                f"{sql_str(s['license'])}, true)\n"
-                "on conflict (language, slug) do update set\n"
-                "  title = excluded.title,\n"
-                "  author = excluded.author,\n"
-                "  context = excluded.context,\n"
-                "  level = excluded.level,\n"
-                "  category = excluded.category,\n"
-                "  content = excluded.content,\n"
-                "  word_count = excluded.word_count,\n"
-                "  estimated_seconds = excluded.estimated_seconds,\n"
-                "  focus_skills = excluded.focus_skills,\n"
-                "  license = excluded.license,\n"
-                "  is_published = true;\n"
-            )
-
-        for q in dataset["quotes"]:
-            lines.append(
-                "insert into public.quotes (slug, language, text, author, theme, default_tone, is_published)\n"
-                f"values ({sql_str(q['slug'])}, {sql_str(q['language'])}, {sql_str(q['text'])}, "
-                f"{sql_str(q['author'])}, {sql_str(q['theme'])}, {sql_str(q['default_tone'])}, true)\n"
-                "on conflict (language, slug) do update set\n"
-                "  text = excluded.text,\n"
-                "  author = excluded.author,\n"
-                "  theme = excluded.theme,\n"
-                "  default_tone = excluded.default_tone,\n"
-                "  is_published = true;\n"
-            )
-
-        for t in dataset["tips"]:
-            lines.append(
-                "insert into public.tips "
-                "(slug, language, title, pillar, summary, body_markdown, read_minutes, related_speech_slugs, is_published)\n"
-                f"values ({sql_str(t['slug'])}, {sql_str(t['language'])}, {sql_str(t['title'])}, "
-                f"{sql_str(t['pillar'])}, {sql_str(t['summary'])}, {sql_str(t['body_markdown'])}, "
-                f"{t['read_minutes']}, {sql_text_array(t.get('related_speech_slugs', []))}, true)\n"
-                "on conflict (language, slug) do update set\n"
-                "  title = excluded.title,\n"
-                "  pillar = excluded.pillar,\n"
-                "  summary = excluded.summary,\n"
-                "  body_markdown = excluded.body_markdown,\n"
-                "  read_minutes = excluded.read_minutes,\n"
-                "  related_speech_slugs = excluded.related_speech_slugs,\n"
-                "  is_published = true;\n"
-            )
-
-        for e in dataset["exercises"]:
-            lines.append(
-                "insert into public.exercises "
-                "(slug, language, type, title, difficulty, prompt_content, config, is_published)\n"
-                f"values ({sql_str(e['slug'])}, {sql_str(e['language'])}, {sql_str(e['type'])}, "
-                f"{sql_str(e['title'])}, {sql_str(e['difficulty'])}, {sql_str(e['prompt_content'])}, "
-                f"{sql_jsonb(e['config'])}, true)\n"
-                "on conflict (language, slug) do update set\n"
-                "  type = excluded.type,\n"
-                "  title = excluded.title,\n"
-                "  difficulty = excluded.difficulty,\n"
-                "  prompt_content = excluded.prompt_content,\n"
-                "  config = excluded.config,\n"
-                "  is_published = true;\n"
-            )
-
-    lines.append("commit;")
-    return "\n".join(lines) + "\n"
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Valide et génère le seed SQL d'Elokent.")
-    parser.add_argument(
-        "--validate-only",
-        action="store_true",
-        help="Valide uniquement les fichiers JSON sans générer de SQL.",
-    )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=ROOT_DIR / "supabase" / "seed" / "seed.sql",
-        help="Chemin de sortie du fichier SQL généré.",
-    )
-    args = parser.parse_args()
-
     lang_dirs = sorted(p for p in CONTENT_DIR.iterdir() if p.is_dir())
     if not lang_dirs:
         print("Erreur : aucun dossier de langue trouvé dans content/", file=sys.stderr)
@@ -325,12 +210,6 @@ def main() -> int:
         f"{total_speeches} discours, {total_quotes} citations, "
         f"{total_tips} astuces, {total_exercises} exercices."
     )
-
-    if not args.validate_only:
-        sql = generate_seed_sql(all_data)
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(sql, encoding="utf-8")
-        print(f"Fichier SQL généré : {args.output}")
 
     return 0
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// Tokens chromatiques de la charte graphique officielle — Elokent
 /// (`docs/CHARTE_GRAPHIQUE.md` — identité Élo / Fredoka & Nunito / Bleu azur).
@@ -301,17 +302,36 @@ abstract final class ElokentTheme {
       appBarTheme: AppBarTheme(
         backgroundColor: palette.background,
         foregroundColor: palette.text,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleSpacing: 20,
+        toolbarHeight: 60,
+        systemOverlayStyle: isDark
+            ? SystemUiOverlayStyle.light.copyWith(
+                statusBarColor: Colors.transparent,
+                systemNavigationBarColor: palette.surface,
+                systemNavigationBarIconBrightness: Brightness.light,
+              )
+            : SystemUiOverlayStyle.dark.copyWith(
+                statusBarColor: Colors.transparent,
+                systemNavigationBarColor: palette.surface,
+                systemNavigationBarIconBrightness: Brightness.dark,
+              ),
         titleTextStyle: textTheme.headlineMedium,
       ),
       cardTheme: CardThemeData(
         color: palette.surface,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: palette.border, width: 1.5),
+          side: BorderSide(
+            color: palette.border.withValues(alpha: isDark ? 0.7 : 0.9),
+            width: 1,
+          ),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -381,6 +401,8 @@ abstract final class ElokentTheme {
         labelColor: isDark ? palette.brand : palette.brandStrong,
         unselectedLabelColor: palette.textSecondary,
         indicatorColor: isDark ? palette.brand : palette.brandStrong,
+        indicatorSize: TabBarIndicatorSize.label,
+        dividerColor: palette.border.withValues(alpha: 0.65),
         labelStyle: textTheme.titleSmall,
         unselectedLabelStyle: textTheme.bodySmall,
       ),

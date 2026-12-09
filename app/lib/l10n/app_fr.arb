@@ -38,19 +38,14 @@
       }
     }
   },
-  "onboardingTitle": "Bienvenue dans Elokent",
-  "onboardingIntro": "Choisis comment tu veux t’entraîner à prendre la parole.",
   "onboardingGoal": "Ton objectif",
   "onboardingGoalGeneral": "Mieux m’exprimer",
-  "onboardingGoalConfidence": "Parler avec confiance",
+  "onboardingGoalConfidence": "Gagner en confiance",
   "onboardingGoalDiction": "Améliorer ma diction",
-  "onboardingGoalSpeech": "Préparer une prise de parole",
+  "onboardingGoalSpeech": "Préparer un discours",
   "onboardingLevel": "Ton niveau",
   "onboardingBeginner": "Débutant",
   "onboardingIntermediate": "Intermédiaire",
-  "onboardingDuration": "Ton objectif quotidien",
-  "onboardingGuest": "Continuer sans compte",
-  "onboardingLocalNote": "Tes préférences sont enregistrées sur cet appareil.",
   "onboardingStorageError": "Impossible d’accéder à tes préférences locales.",
   "onboardingSaveError": "Impossible d’enregistrer tes préférences. Réessaie.",
   "onboardingRetry": "Réessayer",
@@ -69,5 +64,97 @@
       }
     }
   },
-  "onboardingStorageInUse": "Elokent est ouvert dans un autre onglet. Ferme cet onglet, puis réessaie."
+  "onboardingStorageInUse": "Elokent est ouvert dans un autre onglet. Ferme cet onglet, puis réessaie.",
+  "onboardingGoalQuestion": "Qu’aimerais-tu améliorer ?",
+  "onboardingGoalHint": "Choisis ce que tu veux travailler en premier.",
+  "onboardingLevelQuestion": "Tu pars d’où ?",
+  "onboardingLevelHint": "Choisis le niveau qui décrit le mieux ton expérience.",
+  "onboardingBeginnerHint": "Je veux apprendre les bases.",
+  "onboardingIntermediateHint": "J’ai déjà pratiqué et je veux progresser.",
+  "onboardingPaceQuestion": "Quel rythme te convient ?",
+  "onboardingPaceHint": "Combien de temps peux-tu consacrer à la pratique chaque jour ?",
+  "onboardingFiveMinutes": "Pour commencer en douceur.",
+  "onboardingTenMinutes": "Pour pratiquer un peu plus.",
+  "onboardingFifteenMinutes": "Pour prendre le temps d’approfondir.",
+  "onboardingBack": "Étape précédente",
+  "onboardingLight": "Activer le thème clair",
+  "onboardingDark": "Activer le thème sombre",
+  "onboardingContinue": "Continuer",
+  "onboardingReview": "Voir mon plan",
+  "onboardingStart": "Commencer mon entraînement",
+  "onboardingGuestNote": "Aucun compte requis.",
+  "onboardingReady": "Ton plan est prêt !",
+  "onboardingReadyHint": "Voici tes choix pour commencer.",
+  "onboardingPerDay": "Chaque jour",
+  "onboardingStep": "Étape {step} sur {total}",
+  "@onboardingStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingGoalGeneralHint": "Trouver tes mots avec fluidité au quotidien.",
+  "onboardingGoalConfidenceHint": "Apprivoiser le trac et poser ta présence.",
+  "onboardingGoalDictionHint": "Articuler nettement et maîtriser ton débit.",
+  "onboardingGoalSpeechHint": "Répéter un oral, un pitch ou un exposé.",
+  "onboardingEloGoalGeneral": "Super choix ! On va fluidifier ton expression pas à pas.",
+  "onboardingEloGoalConfidence": "On apprivoise le trac ensemble, sans jamais te juger.",
+  "onboardingEloGoalDiction": "Chouette ! Virelangues et exercices vocaux t’attendent.",
+  "onboardingEloGoalSpeech": "Top ! Le prompteur va t’aider à arriver prêt le jour J.",
+  "onboardingEloLevelBeginner": "Parfait pour démarrer : des exercices courts et guidés.",
+  "onboardingEloLevelIntermediate": "Super base ! On va affiner ton rythme et ton impact.",
+  "onboardingEloPace": "La régularité compte plus que la durée. Modifiable à tout moment.",
+  "onboardingEloReady": "Bravo ! Tout est calé pour ta première séance.",
+  "onboardingRecommended": "Conseillé",
+  "onboardingPaceExpress": "Express",
+  "onboardingPaceRegular": "Régulier",
+  "onboardingPaceIntensive": "Intensif",
+  "onboardingWeeklyMinutes": "~{minutes} min / sem.",
+  "@onboardingWeeklyMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingFirstSessionTitle": "Ta première séance",
+  "onboardingFirstSessionGeneral": "Respiration calme + lecture fluide au prompteur ({minutes} min).",
+  "@onboardingFirstSessionGeneral": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingFirstSessionConfidence": "Ancrage du souffle + prise de parole posée ({minutes} min).",
+  "@onboardingFirstSessionConfidence": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingFirstSessionDiction": "Échauffement articulation + virelangues ciblés ({minutes} min).",
+  "@onboardingFirstSessionDiction": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingFirstSessionSpeech": "Découverte des repères + répétition guidée ({minutes} min).",
+  "@onboardingFirstSessionSpeech": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingEditChoice": "Modifier",
+  "profileGuestModeTitle": "Mode invité hors ligne",
+  "profileGuestModeBody": "Tout fonctionne sur ton téléphone. Le compte et la synchronisation facultatifs arrivent bientôt."
 }

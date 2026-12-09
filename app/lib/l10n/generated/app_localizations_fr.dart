@@ -107,26 +107,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get onboardingTitle => 'Bienvenue dans Elokent';
-
-  @override
-  String get onboardingIntro =>
-      'Choisis comment tu veux t’entraîner à prendre la parole.';
-
-  @override
   String get onboardingGoal => 'Ton objectif';
 
   @override
   String get onboardingGoalGeneral => 'Mieux m’exprimer';
 
   @override
-  String get onboardingGoalConfidence => 'Parler avec confiance';
+  String get onboardingGoalConfidence => 'Gagner en confiance';
 
   @override
   String get onboardingGoalDiction => 'Améliorer ma diction';
 
   @override
-  String get onboardingGoalSpeech => 'Préparer une prise de parole';
+  String get onboardingGoalSpeech => 'Préparer un discours';
 
   @override
   String get onboardingLevel => 'Ton niveau';
@@ -136,16 +129,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onboardingIntermediate => 'Intermédiaire';
-
-  @override
-  String get onboardingDuration => 'Ton objectif quotidien';
-
-  @override
-  String get onboardingGuest => 'Continuer sans compte';
-
-  @override
-  String get onboardingLocalNote =>
-      'Tes préférences sont enregistrées sur cet appareil.';
 
   @override
   String get onboardingStorageError =>
@@ -166,4 +149,174 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get onboardingStorageInUse =>
       'Elokent est ouvert dans un autre onglet. Ferme cet onglet, puis réessaie.';
+
+  @override
+  String get onboardingGoalQuestion => 'Qu’aimerais-tu améliorer ?';
+
+  @override
+  String get onboardingGoalHint =>
+      'Choisis ce que tu veux travailler en premier.';
+
+  @override
+  String get onboardingLevelQuestion => 'Tu pars d’où ?';
+
+  @override
+  String get onboardingLevelHint =>
+      'Choisis le niveau qui décrit le mieux ton expérience.';
+
+  @override
+  String get onboardingBeginnerHint => 'Je veux apprendre les bases.';
+
+  @override
+  String get onboardingIntermediateHint =>
+      'J’ai déjà pratiqué et je veux progresser.';
+
+  @override
+  String get onboardingPaceQuestion => 'Quel rythme te convient ?';
+
+  @override
+  String get onboardingPaceHint =>
+      'Combien de temps peux-tu consacrer à la pratique chaque jour ?';
+
+  @override
+  String get onboardingFiveMinutes => 'Pour commencer en douceur.';
+
+  @override
+  String get onboardingTenMinutes => 'Pour pratiquer un peu plus.';
+
+  @override
+  String get onboardingFifteenMinutes => 'Pour prendre le temps d’approfondir.';
+
+  @override
+  String get onboardingBack => 'Étape précédente';
+
+  @override
+  String get onboardingLight => 'Activer le thème clair';
+
+  @override
+  String get onboardingDark => 'Activer le thème sombre';
+
+  @override
+  String get onboardingContinue => 'Continuer';
+
+  @override
+  String get onboardingReview => 'Voir mon plan';
+
+  @override
+  String get onboardingStart => 'Commencer mon entraînement';
+
+  @override
+  String get onboardingGuestNote => 'Aucun compte requis.';
+
+  @override
+  String get onboardingReady => 'Ton plan est prêt !';
+
+  @override
+  String get onboardingReadyHint => 'Voici tes choix pour commencer.';
+
+  @override
+  String get onboardingPerDay => 'Chaque jour';
+
+  @override
+  String onboardingStep(int step, int total) {
+    return 'Étape $step sur $total';
+  }
+
+  @override
+  String get onboardingGoalGeneralHint =>
+      'Trouver tes mots avec fluidité au quotidien.';
+
+  @override
+  String get onboardingGoalConfidenceHint =>
+      'Apprivoiser le trac et poser ta présence.';
+
+  @override
+  String get onboardingGoalDictionHint =>
+      'Articuler nettement et maîtriser ton débit.';
+
+  @override
+  String get onboardingGoalSpeechHint =>
+      'Répéter un oral, un pitch ou un exposé.';
+
+  @override
+  String get onboardingEloGoalGeneral =>
+      'Super choix ! On va fluidifier ton expression pas à pas.';
+
+  @override
+  String get onboardingEloGoalConfidence =>
+      'On apprivoise le trac ensemble, sans jamais te juger.';
+
+  @override
+  String get onboardingEloGoalDiction =>
+      'Chouette ! Virelangues et exercices vocaux t’attendent.';
+
+  @override
+  String get onboardingEloGoalSpeech =>
+      'Top ! Le prompteur va t’aider à arriver prêt le jour J.';
+
+  @override
+  String get onboardingEloLevelBeginner =>
+      'Parfait pour démarrer : des exercices courts et guidés.';
+
+  @override
+  String get onboardingEloLevelIntermediate =>
+      'Super base ! On va affiner ton rythme et ton impact.';
+
+  @override
+  String get onboardingEloPace =>
+      'La régularité compte plus que la durée. Modifiable à tout moment.';
+
+  @override
+  String get onboardingEloReady =>
+      'Bravo ! Tout est calé pour ta première séance.';
+
+  @override
+  String get onboardingRecommended => 'Conseillé';
+
+  @override
+  String get onboardingPaceExpress => 'Express';
+
+  @override
+  String get onboardingPaceRegular => 'Régulier';
+
+  @override
+  String get onboardingPaceIntensive => 'Intensif';
+
+  @override
+  String onboardingWeeklyMinutes(int minutes) {
+    return '~$minutes min / sem.';
+  }
+
+  @override
+  String get onboardingFirstSessionTitle => 'Ta première séance';
+
+  @override
+  String onboardingFirstSessionGeneral(int minutes) {
+    return 'Respiration calme + lecture fluide au prompteur ($minutes min).';
+  }
+
+  @override
+  String onboardingFirstSessionConfidence(int minutes) {
+    return 'Ancrage du souffle + prise de parole posée ($minutes min).';
+  }
+
+  @override
+  String onboardingFirstSessionDiction(int minutes) {
+    return 'Échauffement articulation + virelangues ciblés ($minutes min).';
+  }
+
+  @override
+  String onboardingFirstSessionSpeech(int minutes) {
+    return 'Découverte des repères + répétition guidée ($minutes min).';
+  }
+
+  @override
+  String get onboardingEditChoice => 'Modifier';
+
+  @override
+  String get profileGuestModeTitle => 'Mode invité hors ligne';
+
+  @override
+  String get profileGuestModeBody =>
+      'Tout fonctionne sur ton téléphone. Le compte et la synchronisation facultatifs arrivent bientôt.';
 }

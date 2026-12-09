@@ -62,9 +62,9 @@ Barème initial proposé : 20 XP par leçon, 10 par exercice libre, 15 par rép�
 
 ## Studio et données
 
-Studio intermédiaire : éditeur avec sauvegarde automatique, duplication, suppression, import copier-coller/.txt/.md, export texte/Markdown, annotations de pause/silence/souffle/emphase/ton, estimation MPM, téléprompteur ajustable de 80 à 200 MPM, décompte, navigation manuelle, pause/reprise, miroir, plein écran et écran éveillé. Enregistrement audio local facultatif, réécoute, notes, export/suppression et historique lié au texte. Aucun audio ni vidéo envoyé au serveur.
+Studio intermédiaire : éditeur avec sauvegarde automatique, duplication, suppression, import copier-coller/.txt/.md, export texte/Markdown, annotations de pause/silence/souffle/emphase/ton, estimation MPM, téléprompteur ajustable de 80 à 200 MPM, décompte, navigation manuelle, pause/reprise, miroir, plein écran et écran éveillé. Enregistrement audio local facultatif, réécoute, notes, export/suppression et historique lié au texte. Aucun audio ni vidéo envoyé au serveur. Le futur coaching IA ne transmettra un enregistrement qu'à la demande explicite de l'utilisateur, enregistrement par enregistrement, et le supprimera après analyse.
 
-Mode invité dès installation, toutes les leçons utilisables en mode avion ; persistance locale des textes, sessions, préférences et progression. Compte facultatif Supabase avec synchronisation explicite des métadonnées et textes autorisés, fusion sans doublon ni écrasement silencieux, export et suppression du compte séparés des données locales.
+Mode invité dès installation, toutes les leçons utilisables en mode avion ; persistance locale des textes, sessions, préférences et progression. Compte facultatif (backend Laravel, livré après le MVP — voir la [décision backend](superpowers/specs/2026-12-09-backend-laravel-design.md)) avec synchronisation explicite des métadonnées et textes autorisés, fusion sans doublon ni écrasement silencieux, export et suppression du compte séparés des données locales.
 
 ## Hors périmètre MVP
 

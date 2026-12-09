@@ -1,5 +1,7 @@
 # Cahier des charges — Elokent
 
+> **Note (9 décembre 2026)** : le backend cible n'est plus Supabase mais Laravel + PostgreSQL, construit après le MVP local-first. Voir la [décision backend](superpowers/specs/2026-12-09-backend-laravel-design.md). Les mentions de Supabase ci-dessous sont historiques.
+
 > **Version :** 2.1 — 6 décembre 2026
 > **Statut :** vision produit validée ; spécifications cibles à implémenter progressivement  
 > **Licences :** MIT (code), CC BY-SA 4.0 (contenus originaux), domaine public (œuvres classiques vérifiées)  

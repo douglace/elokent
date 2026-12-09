@@ -280,18 +280,6 @@ abstract class AppLocalizations {
   /// **'{wpm} MPM'**
   String teleprompterWpmLabel(int wpm);
 
-  /// No description provided for @onboardingTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Bienvenue dans Elokent'**
-  String get onboardingTitle;
-
-  /// No description provided for @onboardingIntro.
-  ///
-  /// In fr, this message translates to:
-  /// **'Choisis comment tu veux t’entraîner à prendre la parole.'**
-  String get onboardingIntro;
-
   /// No description provided for @onboardingGoal.
   ///
   /// In fr, this message translates to:
@@ -307,7 +295,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingGoalConfidence.
   ///
   /// In fr, this message translates to:
-  /// **'Parler avec confiance'**
+  /// **'Gagner en confiance'**
   String get onboardingGoalConfidence;
 
   /// No description provided for @onboardingGoalDiction.
@@ -319,7 +307,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingGoalSpeech.
   ///
   /// In fr, this message translates to:
-  /// **'Préparer une prise de parole'**
+  /// **'Préparer un discours'**
   String get onboardingGoalSpeech;
 
   /// No description provided for @onboardingLevel.
@@ -339,24 +327,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Intermédiaire'**
   String get onboardingIntermediate;
-
-  /// No description provided for @onboardingDuration.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ton objectif quotidien'**
-  String get onboardingDuration;
-
-  /// No description provided for @onboardingGuest.
-  ///
-  /// In fr, this message translates to:
-  /// **'Continuer sans compte'**
-  String get onboardingGuest;
-
-  /// No description provided for @onboardingLocalNote.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tes préférences sont enregistrées sur cet appareil.'**
-  String get onboardingLocalNote;
 
   /// No description provided for @onboardingStorageError.
   ///
@@ -387,6 +357,288 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Elokent est ouvert dans un autre onglet. Ferme cet onglet, puis réessaie.'**
   String get onboardingStorageInUse;
+
+  /// No description provided for @onboardingGoalQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qu’aimerais-tu améliorer ?'**
+  String get onboardingGoalQuestion;
+
+  /// No description provided for @onboardingGoalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis ce que tu veux travailler en premier.'**
+  String get onboardingGoalHint;
+
+  /// No description provided for @onboardingLevelQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu pars d’où ?'**
+  String get onboardingLevelQuestion;
+
+  /// No description provided for @onboardingLevelHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis le niveau qui décrit le mieux ton expérience.'**
+  String get onboardingLevelHint;
+
+  /// No description provided for @onboardingBeginnerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je veux apprendre les bases.'**
+  String get onboardingBeginnerHint;
+
+  /// No description provided for @onboardingIntermediateHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai déjà pratiqué et je veux progresser.'**
+  String get onboardingIntermediateHint;
+
+  /// No description provided for @onboardingPaceQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel rythme te convient ?'**
+  String get onboardingPaceQuestion;
+
+  /// No description provided for @onboardingPaceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combien de temps peux-tu consacrer à la pratique chaque jour ?'**
+  String get onboardingPaceHint;
+
+  /// No description provided for @onboardingFiveMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour commencer en douceur.'**
+  String get onboardingFiveMinutes;
+
+  /// No description provided for @onboardingTenMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour pratiquer un peu plus.'**
+  String get onboardingTenMinutes;
+
+  /// No description provided for @onboardingFifteenMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour prendre le temps d’approfondir.'**
+  String get onboardingFifteenMinutes;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape précédente'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer le thème clair'**
+  String get onboardingLight;
+
+  /// No description provided for @onboardingDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer le thème sombre'**
+  String get onboardingDark;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get onboardingContinue;
+
+  /// No description provided for @onboardingReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mon plan'**
+  String get onboardingReview;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer mon entraînement'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingGuestNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun compte requis.'**
+  String get onboardingGuestNote;
+
+  /// No description provided for @onboardingReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton plan est prêt !'**
+  String get onboardingReady;
+
+  /// No description provided for @onboardingReadyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voici tes choix pour commencer.'**
+  String get onboardingReadyHint;
+
+  /// No description provided for @onboardingPerDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque jour'**
+  String get onboardingPerDay;
+
+  /// No description provided for @onboardingStep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {step} sur {total}'**
+  String onboardingStep(int step, int total);
+
+  /// No description provided for @onboardingGoalGeneralHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouver tes mots avec fluidité au quotidien.'**
+  String get onboardingGoalGeneralHint;
+
+  /// No description provided for @onboardingGoalConfidenceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apprivoiser le trac et poser ta présence.'**
+  String get onboardingGoalConfidenceHint;
+
+  /// No description provided for @onboardingGoalDictionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Articuler nettement et maîtriser ton débit.'**
+  String get onboardingGoalDictionHint;
+
+  /// No description provided for @onboardingGoalSpeechHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répéter un oral, un pitch ou un exposé.'**
+  String get onboardingGoalSpeechHint;
+
+  /// No description provided for @onboardingEloGoalGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Super choix ! On va fluidifier ton expression pas à pas.'**
+  String get onboardingEloGoalGeneral;
+
+  /// No description provided for @onboardingEloGoalConfidence.
+  ///
+  /// In fr, this message translates to:
+  /// **'On apprivoise le trac ensemble, sans jamais te juger.'**
+  String get onboardingEloGoalConfidence;
+
+  /// No description provided for @onboardingEloGoalDiction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chouette ! Virelangues et exercices vocaux t’attendent.'**
+  String get onboardingEloGoalDiction;
+
+  /// No description provided for @onboardingEloGoalSpeech.
+  ///
+  /// In fr, this message translates to:
+  /// **'Top ! Le prompteur va t’aider à arriver prêt le jour J.'**
+  String get onboardingEloGoalSpeech;
+
+  /// No description provided for @onboardingEloLevelBeginner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parfait pour démarrer : des exercices courts et guidés.'**
+  String get onboardingEloLevelBeginner;
+
+  /// No description provided for @onboardingEloLevelIntermediate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Super base ! On va affiner ton rythme et ton impact.'**
+  String get onboardingEloLevelIntermediate;
+
+  /// No description provided for @onboardingEloPace.
+  ///
+  /// In fr, this message translates to:
+  /// **'La régularité compte plus que la durée. Modifiable à tout moment.'**
+  String get onboardingEloPace;
+
+  /// No description provided for @onboardingEloReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bravo ! Tout est calé pour ta première séance.'**
+  String get onboardingEloReady;
+
+  /// No description provided for @onboardingRecommended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseillé'**
+  String get onboardingRecommended;
+
+  /// No description provided for @onboardingPaceExpress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Express'**
+  String get onboardingPaceExpress;
+
+  /// No description provided for @onboardingPaceRegular.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régulier'**
+  String get onboardingPaceRegular;
+
+  /// No description provided for @onboardingPaceIntensive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Intensif'**
+  String get onboardingPaceIntensive;
+
+  /// No description provided for @onboardingWeeklyMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'~{minutes} min / sem.'**
+  String onboardingWeeklyMinutes(int minutes);
+
+  /// No description provided for @onboardingFirstSessionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta première séance'**
+  String get onboardingFirstSessionTitle;
+
+  /// No description provided for @onboardingFirstSessionGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Respiration calme + lecture fluide au prompteur ({minutes} min).'**
+  String onboardingFirstSessionGeneral(int minutes);
+
+  /// No description provided for @onboardingFirstSessionConfidence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ancrage du souffle + prise de parole posée ({minutes} min).'**
+  String onboardingFirstSessionConfidence(int minutes);
+
+  /// No description provided for @onboardingFirstSessionDiction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échauffement articulation + virelangues ciblés ({minutes} min).'**
+  String onboardingFirstSessionDiction(int minutes);
+
+  /// No description provided for @onboardingFirstSessionSpeech.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découverte des repères + répétition guidée ({minutes} min).'**
+  String onboardingFirstSessionSpeech(int minutes);
+
+  /// No description provided for @onboardingEditChoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get onboardingEditChoice;
+
+  /// No description provided for @profileGuestModeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode invité hors ligne'**
+  String get profileGuestModeTitle;
+
+  /// No description provided for @profileGuestModeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout fonctionne sur ton téléphone. Le compte et la synchronisation facultatifs arrivent bientôt.'**
+  String get profileGuestModeBody;
 }
 
 class _AppLocalizationsDelegate
