@@ -46,10 +46,40 @@ Un tableau JSON d'objets respectant les champs suivants :
 | `content` | `string` | Oui | Texte du discours avec balises d'éloquence optionnelles |
 | `focus_skills` | `string[]` | Oui | 1 à 4 compétences travaillées (ex. `["Silences", "Anaphore"]`) |
 | `license` | `string` | Oui | `"Public Domain"` ou `"CC BY-SA 4.0"` |
+| `recommended_wpm` | `int` | Non | Vitesse de départ du prompteur (80 – 200). À défaut : 110 / 125 / 140 / 155 MPM selon le niveau |
 
-> Les champs `word_count` et `estimated_seconds` sont calculés automatiquement à l'import (hors balises) sur la base de 135 MPM.
+> Les champs `word_count` et `estimated_seconds` sont calculés automatiquement à l'import (hors balises) sur la base de la vitesse conseillée.
 
-### 2.2 Citations — `content/fr/quotes.json`
+### 2.2 Phrases difficiles — `content/fr/tongue_twisters.json` (MVP)
+Un tableau JSON d'objets. Les virelangues de `exercises.json` (`type: "tongue_twister"`) migrent ici.
+
+| Champ | Type | Obligatoire | Description |
+| :--- | :--- | :---: | :--- |
+| `slug` | `string` | Oui | Identifiant unique |
+| `language` | `string` | Oui | Code langue (`"fr"`) |
+| `level` | `enum` | Oui | `"beginner"` \| `"intermediate"` \| `"advanced"` \| `"expert"` |
+| `text` | `string` | Oui | La phrase telle qu'elle s'écrit |
+| `segments` | `string[]` | Oui | Découpage pour la lecture guidée (syllabes ou groupes), dans l'ordre ; leur concaténation avec espaces redonne `text` à la ponctuation près |
+| `focus` | `string` | Oui | Son travaillé (ex. `"S / CH"`, `"R"`, `"T / K"`) |
+| `tip` | `string` | Oui | Astuce de prononciation (1 à 2 phrases) |
+| `source` | `string` | Non | Origine (ex. `"Traditionnel"`) |
+
+```json
+{
+  "slug": "chaussettes-archiduchesse",
+  "language": "fr",
+  "level": "beginner",
+  "text": "Les chaussettes de l'archiduchesse sont-elles sèches, archi-sèches ?",
+  "segments": ["Les", "chau", "ssettes", "de", "l'ar", "chi", "du", "chesse", "sont", "-elles", "sè", "ches,", "ar", "chi", "-sè", "ches ?"],
+  "focus": "S / CH",
+  "tip": "Commence lentement en exagérant l'ouverture des lèvres, puis accélère au troisième tour.",
+  "source": "Traditionnel"
+}
+```
+
+> **Post-MVP** : les citations (2.3), les astuces (2.4) et les exercices (2.5) restent versionnés mais ne sont pas affichés dans l'application au lancement (voir [MVP.md](MVP.md)).
+
+### 2.3 Citations — `content/fr/quotes.json` (post-MVP)
 | Champ | Type | Obligatoire | Description |
 | :--- | :--- | :---: | :--- |
 | `slug` | `string` | Oui | Identifiant unique |
@@ -59,7 +89,7 @@ Un tableau JSON d'objets respectant les champs suivants :
 | `theme` | `string` | Oui | Ex. `"Parole & Silence"`, `"Courage"`, `"Persévérance"`, `"Sagesse"`, `"Leadership"` |
 | `default_tone` | `string` | Oui | Intention conseillée pour le mode *Déclamer* (ex. `"Solennel"`, `"Chaleureux"`, `"Convaincant"`) |
 
-### 2.3 Astuces — `content/fr/tips.json`
+### 2.4 Astuces — `content/fr/tips.json` (post-MVP)
 | Champ | Type | Obligatoire | Description |
 | :--- | :--- | :---: | :--- |
 | `slug` | `string` | Oui | Identifiant unique |
@@ -71,7 +101,7 @@ Un tableau JSON d'objets respectant les champs suivants :
 | `read_minutes` | `int` | Oui | Temps de lecture estimé (1 à 5) |
 | `related_speech_slugs` | `string[]` | Non | Liste de `slug` de discours pour pratiquer immédiatement |
 
-### 2.4 Exercices — `content/fr/exercises.json`
+### 2.5 Exercices — `content/fr/exercises.json` (post-MVP)
 | Champ | Type | Obligatoire | Description |
 | :--- | :--- | :---: | :--- |
 | `slug` | `string` | Oui | Identifiant unique |

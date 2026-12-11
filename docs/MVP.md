@@ -1,83 +1,85 @@
-# Elokent — MVP 1.0
+# Elokent — MVP 1.0 (recentré)
 
-> Décisions produit validées le 6 décembre 2026. Périmètre de lancement, non état d'avancement. Ce document prévaut pour le périmètre MVP sur la vision cible du CDC.
+> Périmètre recentré le 11 décembre 2026 : il remplace la version du 6 décembre (académie de 30 leçons, huit familles d'exercices, Studio, XP). Les fonctions retirées ne sont pas abandonnées, elles sont reportées (voir « Après le MVP »). Ce document prévaut sur la vision cible du [CDC](CDC.md) pour le lancement.
 
-## Promesse et positionnement
+## Promesse
 
-**Le Duolingo de l'éloquence : progresser à l'oral en cinq minutes par jour.**
+**Lis à voix haute, à ton rythme.**
 
-L'académie guidée constitue l'expérience principale (A), le coach personnel l'ambition à long terme (B), et le studio un outil intégré utilisable indépendamment (C). Le studio seul ne crée pas suffisamment d'habitude ; le coach IA complet retarderait la sortie et introduirait une dépendance réseau.
+Elokent fait deux choses, et les fait bien :
 
-Public initial : francophones souhaitant mieux s'exprimer, notamment débutants, étudiants, professionnels et entrepreneurs. Android/iOS, français, identité Élo et charte officielle conservées. Application gratuite, sans publicité ni abonnement obligatoire, code MIT, contenus originaux CC BY-SA 4.0, backend auto-hébergeable. Les futurs services hébergés de coaching/IA pourront être payants.
+1. **Lire des discours au prompteur** : le texte défile à la bonne vitesse pendant que tu lis à voix haute.
+2. **Prononcer des phrases difficiles** : des virelangues guidés, syllabe par syllabe, pour muscler la diction.
 
-## Navigation et parcours
+Expérience simple, épurée, sans distraction. Gratuit, sans publicité, sans compte obligatoire, utilisable hors ligne. Android/iOS, français, identité Élo et [charte officielle](CHARTE_GRAPHIQUE.md) conservées. Code MIT, contenus originaux CC BY-SA 4.0 ou domaine public.
 
-| Onglet | Fonctionnalités de lancement |
+## Principes d'expérience
+
+- **Un écran, une action.** Chaque écran a un bouton principal évident (Lire, Écouter le rythme, Suivante).
+- **Le texte d'abord.** Pendant la lecture, rien d'autre que le texte et trois commandes ; Élo n'apparaît ni au prompteur ni pendant l'enregistrement.
+- **Aucune pression.** Ni XP, ni série, ni score : on lit, on se réécoute, on recommence.
+- **Hors ligne par défaut.** Tous les contenus sont embarqués ; le micro est facultatif et l'audio ne quitte jamais l'appareil.
+
+## Navigation
+
+| Onglet | Rôle |
 | --- | --- |
-| Aujourd'hui | Parcours principal, leçon recommandée, reprise, objectif quotidien 5/10/15 min |
-| Académie | Discours, citations, fiches, recherche et favoris |
-| Studio | Création, import, édition, annotations, prompteur, audio, répétitions |
-| Entraînement | Accès libre par compétence et type d'exercice |
-| Profil | XP, badges, séries, statistiques, historique, paramètres et compte facultatif |
+| Discours | Catalogue par niveau → fiche du discours → prompteur |
+| Diction | Phrases difficiles par niveau → lecture guidée |
+| Moi | Favoris, discours lus, phrases travaillées, enregistrements, réglages |
 
-Parcours hybride : leçons ordonnées et progression guidée, avec entraînement libre sur six compétences (diction, voix, rythme, rhétorique, improvisation, présence). Les chapitres et leçons terminés restent rejouables ; aucun blocage de l'entraînement libre. L'onboarding permet de choisir niveau initial, objectif et durée quotidienne ; le niveau intermédiaire peut être choisi directement.
+**Onboarding** (premier lancement uniquement) : une seule question, « Quel lecteur es-tu ? », avec les quatre niveaux. Le choix présélectionne le niveau affiché dans Discours et Diction ; il se change à tout moment.
 
-## Contenu : 30 leçons, 10 chapitres, 2 niveaux
+## Niveaux de lecture
 
-Les titres détaillés ci-dessous sont une proposition éditoriale pour réaliser le périmètre validé.
+| Niveau | Discours | Vitesse conseillée | Phrases difficiles |
+| --- | --- | --- | --- |
+| Débutant | Textes courts (30 s – 1 min), phrases simples | 110 MPM | Un son travaillé, phrase courte |
+| Intermédiaire | 1 – 2 min, silences et variations de ton | 125 MPM | Deux sons qui alternent |
+| Avancé | 2 – 3 min, rhétorique (anaphore, crescendo) | 140 MPM | Enchaînements rapides, consonnes explosives |
+| Expert | Grands textes classiques, phrases longues | 155 MPM | Phrases longues et pièges sonores |
 
-| Niveau | Chapitre | Trois leçons |
-| --- | --- | --- |
-| Débutant | Articulation et diction | Articuler les syllabes ; consonnes et fins de mots ; virelangue progressif |
-| Débutant | Respiration et souffle | Respirer naturellement ; parler par groupes de souffle ; projection sans forcer |
-| Débutant | Débit de parole | Ralentir ; varier le débit ; lecture régulière |
-| Débutant | Intonation et voix | Accentuer un mot ; varier l'intention ; déclamer une citation |
-| Débutant | Confiance à l'oral | Préparer son entrée ; parler malgré le trac ; se présenter en 60 s |
-| Intermédiaire | L'art du silence | Pause de sens ; silence expressif ; ponctuer un discours |
-| Intermédiaire | Richesse du vocabulaire | Choisir le mot juste ; reformuler ; éviter les répétitions |
-| Intermédiaire | Structuration des idées | Accroche ; arguments et transitions ; conclusion |
-| Intermédiaire | Storytelling | Situation et enjeu ; tension et détails ; récit complet |
-| Intermédiaire | Improvisation | Organiser trois points ; sujet surprise ; répondre à une objection |
+## Discours et prompteur
 
-Structure d'une leçon : objectif → micro-explication → exemple (texte, audio facultatif) → pratique active → correction ou auto-évaluation → bilan. Budget indicatif cinq minutes, sans minuterie punitive. Chaque leçon référence des exercices réutilisables et comporte au moins une pratique orale. Catalogue éditorial : cible 24 discours (6 par niveau du catalogue, indépendamment des deux niveaux de cours), 30 citations, 20 fiches et 30 exercices réutilisables ; contenus embarqués, sources et licences vérifiées.
+**Catalogue** : filtre de niveau, cartes avec titre, auteur, durée estimée, coche « lu » et favori. Une carte « Continuer » permet de reprendre une lecture interrompue.
 
-## Exercices et évaluation
+**Fiche** : contexte, compétences travaillées, durée, vitesse conseillée, aperçu du texte annoté, un bouton **Lire**.
 
-| Type | Validation MVP |
-| --- | --- |
-| Virelangue | Répétitions, auto-évaluation |
-| Respiration guidée | Fin volontaire, arrêt possible sans sanction |
-| Lecture au prompteur | Durée et auto-évaluation |
-| Citation à déclamer | Intention, réécoute facultative |
-| Reformulation | Exemple de réponse et auto-évaluation |
-| Sujet surprise | Préparation 15 s, parole 60/120 s |
-| Discours argumentatif | Grille de structure et auto-évaluation |
-| Prise de parole enregistrée | Réécoute, articulation/rythme/présence |
+**Prompteur** :
+- Fond sombre, texte centré, bande de focus ; décompte de 3 s au lancement.
+- Barre principale : lecture/pause, retour 5 s, vitesse (80 – 200 MPM, démarre à la vitesse conseillée du niveau).
+- Panneau de réglages : taille du texte, affichage des marques (pause, silence, souffle, emphase, ton), miroir, plein écran ; écran maintenu éveillé.
+- Défilement manuel possible (glisser) quand la lecture est en pause.
+- Enregistrement facultatif pendant la lecture.
+- Fin de lecture : réécoute de l'enregistrement, **Marquer comme lu**, relire.
 
-Les quiz et remises en ordre à réponse objective sont corrigés automatiquement avec explication et possibilité de réessayer. La parole libre n'est pas notée automatiquement. Auto-évaluation facultative (1–5), microphone facultatif, aucun jugement d'accent. Sans IA, l'application reste complète.
+## Phrases difficiles (diction)
 
-## Motivation
+- Liste par niveau ; chaque phrase indique le son travaillé (S/CH, R, T/K…).
+- **Lecture guidée** : la phrase en très grand, découpée en segments (syllabes ou groupes) ; **Écouter le rythme** surligne les segments un à un à la vitesse choisie : Lent, Normal, Rapide.
+- Astuce de prononciation, enregistrement et réécoute facultatifs.
+- Précédente / Suivante, progression dans le niveau ; une phrase est « travaillée » après une lecture guidée complète ou un enregistrement.
 
-Barème initial proposé : 20 XP par leçon, 10 par exercice libre, 15 par répétition studio, 25 par objectif quotidien, 50 par chapitre terminé. Un identifiant stable empêche le double crédit d'une même session ; une leçon/un chapitre donne son bonus de première validation une seule fois, l'objectif une fois par date locale. Les étapes internes d'une leçon ne cumulent pas les XP d'exercices libres. Les XP mesurent la participation, pas la compétence. Badges de jalons, séries actuelle/meilleure, historique et encouragements Élo ; ni vies, ni sanctions, ni classement imposé.
+## Données
 
-## Studio et données
+Persistance locale uniquement : niveau choisi, favoris, discours lus, phrases travaillées, lecture en cours, préférences (taille, marques, thème) et derniers enregistrements. Export des préférences et effacement des données depuis Moi. Le compte facultatif et la synchronisation (backend Laravel, voir la [décision backend](superpowers/specs/2026-12-09-backend-laravel-design.md)) arrivent après le MVP.
 
-Studio intermédiaire : éditeur avec sauvegarde automatique, duplication, suppression, import copier-coller/.txt/.md, export texte/Markdown, annotations de pause/silence/souffle/emphase/ton, estimation MPM, téléprompteur ajustable de 80 à 200 MPM, décompte, navigation manuelle, pause/reprise, miroir, plein écran et écran éveillé. Enregistrement audio local facultatif, réécoute, notes, export/suppression et historique lié au texte. Aucun audio ni vidéo envoyé au serveur. Le futur coaching IA ne transmettra un enregistrement qu'à la demande explicite de l'utilisateur, enregistrement par enregistrement, et le supprimera après analyse.
+## Contenu de lancement
 
-Mode invité dès installation, toutes les leçons utilisables en mode avion ; persistance locale des textes, sessions, préférences et progression. Compte facultatif (backend Laravel, livré après le MVP — voir la [décision backend](superpowers/specs/2026-12-09-backend-laravel-design.md)) avec synchronisation explicite des métadonnées et textes autorisés, fusion sans doublon ni écrasement silencieux, export et suppression du compte séparés des données locales.
+- **Discours** : au moins 12 (3 par niveau). Existants : 8 dans `content/fr/speeches.json` (2 par niveau) ; 4 à rédiger ou à sourcer dans le domaine public.
+- **Phrases difficiles** : au moins 24 (6 par niveau), dans `content/fr/tongue_twisters.json` (format : [CONTENT_FORMAT.md](CONTENT_FORMAT.md)). Les 3 virelangues de `exercises.json` y migrent.
+- Sources et licences vérifiées pour chaque contenu.
 
-## Hors périmètre MVP
+## Après le MVP
 
-Cours avancés/expert, IA d'analyse vocale, transcription automatique, coaching conversationnel, vidéo, défilement vocal, assistance IA rédactionnelle, communauté, classements, packs, multilingue, synchronisation des médias et paiement. Les recommandations MVP reposent sur l'ordre des leçons et l'historique local, sans prétendre détecter les lacunes vocales.
+Reportés, dans cet ordre indicatif : Studio (textes personnels, import, annotations), Académie (citations, fiches), parcours de leçons, autres exercices (respiration, improvisation…), motivation (XP, séries, badges), compte et synchronisation, coaching IA. Hors périmètre durable : publicité, classements imposés.
 
 ## Critères de sortie
 
-- 30 leçons réelles et terminables, huit familles d'exercice, catalogue validé ; une leçon et un entraînement libre de bout en bout sans compte ni Internet.
-- Un discours importé ou choisi ouvre le bon texte ; débit chronométré ±10 % hors manipulation, défilement fluide à 60 Hz sur appareil intermédiaire ; refus micro sans blocage.
-- Historique, progression, XP et textes retrouvés après redémarrage ; aucune double récompense après reprise ou synchronisation ; fusion et suppression testées.
-- Audio privé, supprimable et exportable à la demande ; aucune transmission implicite de contenu personnel.
-- Android et iOS testés sur appareils physiques ; interface accessible, build reproductible, validation éditoriale et CI verte.
+- Un discours de chaque niveau se lit de bout en bout sans compte ni Internet ; débit chronométré ±10 % de la vitesse affichée, défilement fluide à 60 Hz sur appareil intermédiaire.
+- Une phrase de chaque niveau se travaille en lecture guidée aux trois vitesses.
+- Refus du micro sans blocage ; enregistrements privés et supprimables.
+- Favoris, lus, réglages et lecture en cours retrouvés après redémarrage.
+- Android et iOS testés sur appareils physiques ; interface accessible (tailles de texte, contrastes, lecteur d'écran), CI verte.
 
-Indicateur principal : jours de pratique orale par semaine. Mesures complémentaires : première leçon terminée, retour J7/J30 (si consentement), temps de pratique et achèvement du parcours. Seuils de rétention à fixer après bêta.
-
-Plan : [plan technique](superpowers/plans/2026-12-06-mvp.md). Vision cible : [CDC](CDC.md).
+Indicateur principal : nombre de lectures à voix haute par semaine et par utilisateur.
