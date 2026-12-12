@@ -25,12 +25,14 @@ class _OratorsScreenState extends State<OratorsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: CatalogBuilder(builder: _list),
+      body: SafeArea(
+        bottom: false,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: CatalogBuilder(builder: _list),
+          ),
         ),
       ),
     );
@@ -215,7 +217,7 @@ class _OratorsScreenState extends State<OratorsScreen> {
     );
 
     return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, floatingNavClearance),
       itemCount: rows.length + 2,
       itemBuilder: (context, index) {
         if (index == 0) return header;
@@ -249,7 +251,7 @@ class _OratorCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          OratorMonogram(orator: orator, size: 52),
+          OratorAvatar(orator: orator, size: 52),
           const SizedBox(height: 10),
           Text(
             orator.name,

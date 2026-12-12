@@ -12,10 +12,12 @@ import '../../features/speeches/presentation/orator_screen.dart';
 import '../../features/speeches/presentation/orators_screen.dart';
 import '../../features/speeches/presentation/speech_detail_screen.dart';
 import '../../features/speeches/presentation/speech_widgets.dart';
+import '../../features/teleprompter/domain/eloquence_markup_parser.dart';
 import '../../features/teleprompter/presentation/speech_prep_screen.dart';
 import '../../features/teleprompter/presentation/teleprompter_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../data/local_providers.dart';
+import '../domain/models.dart';
 import '../widgets/elokent_floating_nav.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -78,6 +80,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: '/orators',
+                builder: (context, state) => const OratorsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: '/me',
                 builder: (context, state) => const MeScreen(),
               ),
@@ -96,7 +106,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             GuidedReadingScreen(slug: state.pathParameters['slug']!),
       ),
-      GoRoute(path: '/orators', builder: (_, _) => const OratorsScreen()),
       GoRoute(
         path: '/orators/:slug',
         builder: (context, state) =>
@@ -127,10 +136,19 @@ class _SpeechTeleprompter extends ConsumerStatefulWidget {
 class _SpeechTeleprompterState extends ConsumerState<_SpeechTeleprompter> {
   /// Faux tant qu'Élo prépare la lecture.
   bool _ready = false;
+  int _lastSeconds = 0;
 
   // Lu une fois à l'ouverture : un réglage changé ailleurs ne doit pas
   // interrompre une lecture en cours.
   late final _preferences = ref.read(preferencesProvider).valueOrNull;
+
+  PromptAidLevel _parseAidLevel(Preferences? prefs) {
+    final raw = prefs?.effectiveAidLevel;
+    return PromptAidLevel.values
+            .where((value) => value.name == raw)
+            .firstOrNull ??
+        PromptAidLevel.guided;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -153,14 +171,61 @@ class _SpeechTeleprompterState extends ConsumerState<_SpeechTeleprompter> {
             onDone: () => setState(() => _ready = true),
           );
         }
+        final takeSlug = 'speech:${speech.slug}';
         return TeleprompterScreen(
           title: speech.title,
           author: speech.author,
           content: speech.content,
           initialWpm: speech.wpm,
+          recommendedWpm: speech.wpm,
           initialFontSize: _preferences?.fontSize ?? 28,
           initialShowMarkers: _preferences?.showMarks ?? true,
-          onFinished: (seconds) => markSpeechRead(ref, speech, seconds),
+          initialAidLevel: _parseAidLevel(_preferences),
+          initialUseSerif: _preferences?.useSerif ?? false,
+          initialNarrowMargins: _preferences?.narrowMargins ?? false,
+          initialCountdown: _preferences?.countdown ?? false,
+          initialMirrorMode: _preferences?.mirrorMode ?? false,
+          initialHapticCues: _preferences?.hapticCues ?? true,
+          onSettingsChanged: (settings) {
+            final current =
+                ref.read(preferencesProvider).valueOrNull ??
+                const Preferences();
+            updatePreferences(
+              ref,
+              current.copyWith(
+                fontSize: settings.fontSize,
+                showMarks: settings.aidLevel != PromptAidLevel.stage,
+                aidLevel: settings.aidLevel.name,
+                useSerif: settings.useSerif,
+                narrowMargins: settings.narrowMargins,
+                countdown: settings.countdown,
+                mirrorMode: settings.mirrorMode,
+                hapticCues: settings.hapticCues,
+              ),
+            );
+          },
+          onFinished: (seconds) {
+            _lastSeconds = seconds;
+            markSpeechRead(ref, speech, seconds);
+          },
+          onRatingSelected: (rating) {
+            markSpeechRead(ref, speech, _lastSeconds, rating: rating);
+          },
+          onRecordingSaved: (wav) async {
+            await ref.read(localStoreProvider).addTake(takeSlug, wav);
+            ref.invalidate(takesProvider);
+          },
+          onRecordingDeleted: () async {
+            final store = ref.read(localStoreProvider);
+            final takes = await store.listTakes();
+            final latest = takes
+                .where((t) => t.slug == takeSlug && t.latest)
+                .firstOrNull;
+            if (latest != null) {
+              await store.deleteTake(latest.id);
+              ref.invalidate(takesProvider);
+            }
+          },
         );
       },
     );
@@ -195,6 +260,10 @@ class _AppShellScaffold extends StatelessWidget {
           ElokentNavItem(
             icon: Icons.record_voice_over_rounded,
             label: l10n.navDiction,
+          ),
+          ElokentNavItem(
+            icon: Icons.groups_rounded,
+            label: l10n.navOrators,
           ),
           ElokentNavItem(icon: Icons.person_rounded, label: l10n.navMe),
         ],

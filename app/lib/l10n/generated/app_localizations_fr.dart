@@ -73,6 +73,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navDiction => 'Diction';
 
   @override
+  String get navOrators => 'Orateurs';
+
+  @override
   String get navMe => 'Moi';
 
   @override
@@ -83,6 +86,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get speechesHeadlineEnd => '.';
+
+  @override
+  String get speechesHeroSubtitle =>
+      'Des discours inspirants pour progresser, à ton rythme.';
+
+  @override
+  String get speechesTagline => 'Parle. Ose. Progresse.';
+
+  @override
+  String get speechesSearchTooltip => 'Rechercher';
+
+  @override
+  String get speechesSearchHint => 'Rechercher un discours ou un orateur…';
+
+  @override
+  String get speechesSearchEmpty => 'Aucun résultat pour cette recherche.';
+
+  @override
+  String get speechesFavoritesTooltip => 'Mes favoris';
+
+  @override
+  String get speechesProfileTooltip => 'Mon profil';
 
   @override
   String get speechesReadNow => 'À lire maintenant';
@@ -400,6 +425,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dictionSpeedFast => 'Rapide';
 
   @override
+  String get dictionExample => 'Écouter l’exemple';
+
+  @override
+  String get dictionVoice => 'Voix d’Élo pendant ma lecture';
+
+  @override
+  String get dictionTogether => 'Lire avec Élo';
+
+  @override
+  String get dictionAudioError =>
+      'Audio indisponible. Tu peux continuer sans la voix.';
+
+  @override
   String get dictionStart => 'Lancer le rythme';
 
   @override
@@ -526,7 +564,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meWipeBody =>
-      'Tes discours lus, tes phrases travaillées, tes favoris et tes réglages seront effacés. C\'est définitif.';
+      'Tes discours lus, tes phrases travaillées, tes enregistrements, tes favoris et tes réglages seront effacés. C\'est définitif.';
 
   @override
   String get meWipeConfirm => 'Effacer';
@@ -668,4 +706,171 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get prepSkip => 'Toucher pour passer';
+
+  @override
+  String get teleprompterResume => 'Reprendre';
+
+  @override
+  String get teleprompterRewind => '−5 s';
+
+  @override
+  String get teleprompterRewindTooltip => 'Reculer de 5 secondes';
+
+  @override
+  String get teleprompterSettings => 'Réglages';
+
+  @override
+  String get teleprompterSettingsTitle => 'Réglages du prompteur';
+
+  @override
+  String get teleprompterSpeedSection => 'Rythme de lecture';
+
+  @override
+  String get teleprompterRecommended => 'Conseillé';
+
+  @override
+  String get teleprompterAidSection => 'Accompagnement pédagogique';
+
+  @override
+  String get teleprompterAidGuided => 'Guidé';
+
+  @override
+  String get teleprompterAidMinimal => 'Épuré';
+
+  @override
+  String get teleprompterAidStage => 'Scène';
+
+  @override
+  String get teleprompterAidGuidedDesc =>
+      'Ton actif, souffle, pauses, silences et emphase';
+
+  @override
+  String get teleprompterAidMinimalDesc =>
+      'Ton actif et mots mis en valeur uniquement';
+
+  @override
+  String get teleprompterAidStageDesc =>
+      'Texte nu, conditions réelles sans repère';
+
+  @override
+  String get teleprompterTypographySection => 'Confort visuel';
+
+  @override
+  String get teleprompterFontSize => 'Taille du texte';
+
+  @override
+  String get teleprompterFontNunito => 'Nunito';
+
+  @override
+  String get teleprompterFontSerif => 'Serif';
+
+  @override
+  String get teleprompterMargins => 'Colonne concentrée';
+
+  @override
+  String get teleprompterMarginsBody =>
+      'Réduit la largeur des lignes pour limiter les mouvements oculaires';
+
+  @override
+  String get teleprompterStageSection => 'Options de scène';
+
+  @override
+  String get teleprompterCountdown => 'Décompte 3 · 2 · 1';
+
+  @override
+  String get teleprompterCountdownBody =>
+      'Laisse 3 secondes pour poser sa respiration au départ';
+
+  @override
+  String get teleprompterCountdownHint => 'Respire… toucher pour démarrer';
+
+  @override
+  String get teleprompterMirror => 'Mode miroir';
+
+  @override
+  String get teleprompterMirrorBody =>
+      'Inverse le texte horizontalement (trépied / vitre prompteur)';
+
+  @override
+  String get teleprompterHaptics => 'Repères haptiques';
+
+  @override
+  String get teleprompterHapticsBody =>
+      'Légère vibration aux changements de ton';
+
+  @override
+  String get teleprompterRecord => 'S’enregistrer';
+
+  @override
+  String get teleprompterRecordingOn => 'Micro actif';
+
+  @override
+  String get teleprompterRecordingReady => 'Micro prêt';
+
+  @override
+  String get teleprompterMicDenied =>
+      'Micro refusé : tu peux lire normalement sans enregistrement.';
+
+  @override
+  String get teleprompterMicError => 'Micro indisponible sur cet appareil.';
+
+  @override
+  String get teleprompterSlowingSilence => 'Silence';
+
+  @override
+  String get teleprompterTapToPause => 'Touchez le texte pour mettre en pause';
+
+  @override
+  String get teleprompterDebriefTitle => 'Belle lecture !';
+
+  @override
+  String get teleprompterDebriefSubtitle => 'Tu es allé au bout du discours.';
+
+  @override
+  String get teleprompterDebriefDuration => 'Temps de lecture';
+
+  @override
+  String get teleprompterDebriefPace => 'Débit moyen';
+
+  @override
+  String get teleprompterDebriefReplay => 'Réécouter ma voix';
+
+  @override
+  String get teleprompterDebriefReplayPause => 'Mettre en pause';
+
+  @override
+  String get teleprompterDebriefSaved =>
+      'Enregistrement conservé sur cet appareil';
+
+  @override
+  String get teleprompterDebriefDeleteTake => 'Supprimer l’enregistrement';
+
+  @override
+  String get teleprompterDebriefDeleted => 'Enregistrement supprimé';
+
+  @override
+  String get teleprompterDebriefFeeling => 'Comment tu t’es senti ?';
+
+  @override
+  String get teleprompterDebriefRatingLow => 'À retravailler';
+
+  @override
+  String get teleprompterDebriefRatingMid => 'En progrès';
+
+  @override
+  String get teleprompterDebriefRatingHigh => 'À l’aise';
+
+  @override
+  String get teleprompterDebriefSuggestionMinimal =>
+      'Prêt à retenter en mode Épuré ?';
+
+  @override
+  String get teleprompterDebriefSuggestionStage =>
+      'Prêt à retenter en mode Scène ?';
+
+  @override
+  String get teleprompterDebriefReplaySpeech => 'Relire';
+
+  @override
+  String get teleprompterDebriefDone => 'Terminer';
 }

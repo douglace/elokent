@@ -95,7 +95,7 @@ void main() {
     tester,
   ) async {
     await launchApp(tester);
-    await tester.tap(find.text('Lire maintenant'));
+    await tester.tap(find.bySemanticsLabel('Lire maintenant').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Lire'));
     await tester.pump();
@@ -113,7 +113,7 @@ void main() {
 
   testWidgets('un toucher passe la préparation', (tester) async {
     await launchApp(tester);
-    await tester.tap(find.text('Lire maintenant'));
+    await tester.tap(find.bySemanticsLabel('Lire maintenant').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Lire'));
     await tester.pump();
@@ -129,7 +129,7 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     await launchApp(tester);
-    await tester.tap(find.text('Lire maintenant'));
+    await tester.tap(find.bySemanticsLabel('Lire maintenant').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Lire'));
     await tester.pump();

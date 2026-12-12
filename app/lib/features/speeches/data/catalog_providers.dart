@@ -70,7 +70,12 @@ Future<void> toggleFavorite(WidgetRef ref, String slug) async {
   ref.invalidate(favoritesProvider);
 }
 
-Future<void> markSpeechRead(WidgetRef ref, Speech speech, int seconds) async {
+Future<void> markSpeechRead(
+  WidgetRef ref,
+  Speech speech,
+  int seconds, {
+  int? rating,
+}) async {
   final now = DateTime.now();
   await ref
       .read(localStoreProvider)
@@ -84,6 +89,7 @@ Future<void> markSpeechRead(WidgetRef ref, Speech speech, int seconds) async {
           completedAt: now,
           localDate: now.toIso8601String().substring(0, 10),
           activeSeconds: seconds,
+          optionalRating: rating,
         ),
       );
   ref.invalidate(sessionsProvider);

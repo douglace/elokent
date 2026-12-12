@@ -9,6 +9,7 @@ import 'memory_store.dart';
 /// Lance l'app sur un écran de téléphone, onboarding déjà passé.
 Future<MemoryStore> launchApp(
   WidgetTester tester, {
+  List<Override> extraOverrides = const [],
   Set<String> favorites = const {},
 }) async {
   tester.view.physicalSize = const Size(390, 844);
@@ -18,7 +19,10 @@ Future<MemoryStore> launchApp(
     ..favorites.addAll(favorites);
   final overrides = (await tester.runAsync(() => testOverrides(store)))!;
   await tester.pumpWidget(
-    ProviderScope(overrides: overrides, child: const ElokentApp()),
+    ProviderScope(
+      overrides: [...overrides, ...extraOverrides],
+      child: const ElokentApp(),
+    ),
   );
   await tester.pumpAndSettle();
   return store;

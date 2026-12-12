@@ -45,6 +45,8 @@ dependencies:
   sqlite3: 2.9.4
   web: ^1.1.1
   url_launcher: ^6.3.1
+  audioplayers: ^6.7.1
+  record: ^6.2.1
 
 dev_dependencies:
   flutter_test:
@@ -56,6 +58,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.3.6
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -75,6 +78,9 @@ flutter:
     - assets/content/
     - assets/content/fr/
     - assets/content/en/
+    - assets/diction/
+    - assets/images/
+    - assets/images/orators/
 
   fonts:
     - family: Fredoka

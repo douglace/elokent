@@ -46,7 +46,7 @@ class _ElokentPrimaryButtonState extends State<ElokentPrimaryButton> {
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
     final backgroundColor =
-        _showsActiveStyle ? palette.brandStrong : palette.border;
+        _showsActiveStyle ? ElokentColors.lightBrandStrong : palette.border;
     final foregroundColor =
         _showsActiveStyle ? Colors.white : palette.textSecondary;
     final shadowHeight = (!_isInteractive || _isPressed) ? 0.0 : _reliefDepth;
@@ -92,7 +92,7 @@ class _ElokentPrimaryButtonState extends State<ElokentPrimaryButton> {
     return Semantics(
       button: true,
       enabled: _isInteractive,
-      label: widget.label,
+      label: widget.isLoading ? widget.label : null,
       child: MouseRegion(
         cursor: _isInteractive
             ? SystemMouseCursors.click

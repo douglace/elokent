@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:elokent/core/data/local_providers.dart';
 import 'package:elokent/core/data/local_store.dart';
 import 'package:elokent/core/domain/models.dart';
+import 'package:elokent/core/domain/voice_take.dart';
 import 'package:elokent/features/diction/data/diction_providers.dart';
 import 'package:elokent/features/speeches/data/catalog_providers.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +14,8 @@ class MemoryStore extends LocalStore {
   MemoryStore({this.preferences});
 
   Preferences? preferences;
+  @override
+  Future<List<VoiceTake>> listTakes() async => [];
   final sessions = <String, PracticeSession>{};
   final favorites = <String>{};
 

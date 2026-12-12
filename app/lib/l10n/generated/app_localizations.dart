@@ -208,6 +208,12 @@ abstract class AppLocalizations {
   /// **'Diction'**
   String get navDiction;
 
+  /// No description provided for @navOrators.
+  ///
+  /// In fr, this message translates to:
+  /// **'Orateurs'**
+  String get navOrators;
+
   /// No description provided for @navMe.
   ///
   /// In fr, this message translates to:
@@ -231,6 +237,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'.'**
   String get speechesHeadlineEnd;
+
+  /// No description provided for @speechesHeroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des discours inspirants pour progresser, à ton rythme.'**
+  String get speechesHeroSubtitle;
+
+  /// No description provided for @speechesTagline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parle. Ose. Progresse.'**
+  String get speechesTagline;
+
+  /// No description provided for @speechesSearchTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get speechesSearchTooltip;
+
+  /// No description provided for @speechesSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un discours ou un orateur…'**
+  String get speechesSearchHint;
+
+  /// No description provided for @speechesSearchEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat pour cette recherche.'**
+  String get speechesSearchEmpty;
+
+  /// No description provided for @speechesFavoritesTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes favoris'**
+  String get speechesFavoritesTooltip;
+
+  /// No description provided for @speechesProfileTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon profil'**
+  String get speechesProfileTooltip;
 
   /// No description provided for @speechesReadNow.
   ///
@@ -784,6 +832,30 @@ abstract class AppLocalizations {
   /// **'Rapide'**
   String get dictionSpeedFast;
 
+  /// No description provided for @dictionExample.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter l’exemple'**
+  String get dictionExample;
+
+  /// No description provided for @dictionVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voix d’Élo pendant ma lecture'**
+  String get dictionVoice;
+
+  /// No description provided for @dictionTogether.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire avec Élo'**
+  String get dictionTogether;
+
+  /// No description provided for @dictionAudioError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Audio indisponible. Tu peux continuer sans la voix.'**
+  String get dictionAudioError;
+
   /// No description provided for @dictionStart.
   ///
   /// In fr, this message translates to:
@@ -1021,7 +1093,7 @@ abstract class AppLocalizations {
   /// No description provided for @meWipeBody.
   ///
   /// In fr, this message translates to:
-  /// **'Tes discours lus, tes phrases travaillées, tes favoris et tes réglages seront effacés. C\'est définitif.'**
+  /// **'Tes discours lus, tes phrases travaillées, tes enregistrements, tes favoris et tes réglages seront effacés. C\'est définitif.'**
   String get meWipeBody;
 
   /// No description provided for @meWipeConfirm.
@@ -1269,6 +1341,318 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Toucher pour passer'**
   String get prepSkip;
+
+  /// No description provided for @teleprompterResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre'**
+  String get teleprompterResume;
+
+  /// No description provided for @teleprompterRewind.
+  ///
+  /// In fr, this message translates to:
+  /// **'−5 s'**
+  String get teleprompterRewind;
+
+  /// No description provided for @teleprompterRewindTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reculer de 5 secondes'**
+  String get teleprompterRewindTooltip;
+
+  /// No description provided for @teleprompterSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get teleprompterSettings;
+
+  /// No description provided for @teleprompterSettingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages du prompteur'**
+  String get teleprompterSettingsTitle;
+
+  /// No description provided for @teleprompterSpeedSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rythme de lecture'**
+  String get teleprompterSpeedSection;
+
+  /// No description provided for @teleprompterRecommended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseillé'**
+  String get teleprompterRecommended;
+
+  /// No description provided for @teleprompterAidSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accompagnement pédagogique'**
+  String get teleprompterAidSection;
+
+  /// No description provided for @teleprompterAidGuided.
+  ///
+  /// In fr, this message translates to:
+  /// **'Guidé'**
+  String get teleprompterAidGuided;
+
+  /// No description provided for @teleprompterAidMinimal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épuré'**
+  String get teleprompterAidMinimal;
+
+  /// No description provided for @teleprompterAidStage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scène'**
+  String get teleprompterAidStage;
+
+  /// No description provided for @teleprompterAidGuidedDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton actif, souffle, pauses, silences et emphase'**
+  String get teleprompterAidGuidedDesc;
+
+  /// No description provided for @teleprompterAidMinimalDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton actif et mots mis en valeur uniquement'**
+  String get teleprompterAidMinimalDesc;
+
+  /// No description provided for @teleprompterAidStageDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte nu, conditions réelles sans repère'**
+  String get teleprompterAidStageDesc;
+
+  /// No description provided for @teleprompterTypographySection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confort visuel'**
+  String get teleprompterTypographySection;
+
+  /// No description provided for @teleprompterFontSize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille du texte'**
+  String get teleprompterFontSize;
+
+  /// No description provided for @teleprompterFontNunito.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nunito'**
+  String get teleprompterFontNunito;
+
+  /// No description provided for @teleprompterFontSerif.
+  ///
+  /// In fr, this message translates to:
+  /// **'Serif'**
+  String get teleprompterFontSerif;
+
+  /// No description provided for @teleprompterMargins.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colonne concentrée'**
+  String get teleprompterMargins;
+
+  /// No description provided for @teleprompterMarginsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réduit la largeur des lignes pour limiter les mouvements oculaires'**
+  String get teleprompterMarginsBody;
+
+  /// No description provided for @teleprompterStageSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options de scène'**
+  String get teleprompterStageSection;
+
+  /// No description provided for @teleprompterCountdown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décompte 3 · 2 · 1'**
+  String get teleprompterCountdown;
+
+  /// No description provided for @teleprompterCountdownBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laisse 3 secondes pour poser sa respiration au départ'**
+  String get teleprompterCountdownBody;
+
+  /// No description provided for @teleprompterCountdownHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Respire… toucher pour démarrer'**
+  String get teleprompterCountdownHint;
+
+  /// No description provided for @teleprompterMirror.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode miroir'**
+  String get teleprompterMirror;
+
+  /// No description provided for @teleprompterMirrorBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inverse le texte horizontalement (trépied / vitre prompteur)'**
+  String get teleprompterMirrorBody;
+
+  /// No description provided for @teleprompterHaptics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repères haptiques'**
+  String get teleprompterHaptics;
+
+  /// No description provided for @teleprompterHapticsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Légère vibration aux changements de ton'**
+  String get teleprompterHapticsBody;
+
+  /// No description provided for @teleprompterRecord.
+  ///
+  /// In fr, this message translates to:
+  /// **'S’enregistrer'**
+  String get teleprompterRecord;
+
+  /// No description provided for @teleprompterRecordingOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Micro actif'**
+  String get teleprompterRecordingOn;
+
+  /// No description provided for @teleprompterRecordingReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Micro prêt'**
+  String get teleprompterRecordingReady;
+
+  /// No description provided for @teleprompterMicDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Micro refusé : tu peux lire normalement sans enregistrement.'**
+  String get teleprompterMicDenied;
+
+  /// No description provided for @teleprompterMicError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Micro indisponible sur cet appareil.'**
+  String get teleprompterMicError;
+
+  /// No description provided for @teleprompterSlowingSilence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Silence'**
+  String get teleprompterSlowingSilence;
+
+  /// No description provided for @teleprompterTapToPause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez le texte pour mettre en pause'**
+  String get teleprompterTapToPause;
+
+  /// No description provided for @teleprompterDebriefTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Belle lecture !'**
+  String get teleprompterDebriefTitle;
+
+  /// No description provided for @teleprompterDebriefSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es allé au bout du discours.'**
+  String get teleprompterDebriefSubtitle;
+
+  /// No description provided for @teleprompterDebriefDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps de lecture'**
+  String get teleprompterDebriefDuration;
+
+  /// No description provided for @teleprompterDebriefPace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Débit moyen'**
+  String get teleprompterDebriefPace;
+
+  /// No description provided for @teleprompterDebriefReplay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réécouter ma voix'**
+  String get teleprompterDebriefReplay;
+
+  /// No description provided for @teleprompterDebriefReplayPause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en pause'**
+  String get teleprompterDebriefReplayPause;
+
+  /// No description provided for @teleprompterDebriefSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrement conservé sur cet appareil'**
+  String get teleprompterDebriefSaved;
+
+  /// No description provided for @teleprompterDebriefDeleteTake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l’enregistrement'**
+  String get teleprompterDebriefDeleteTake;
+
+  /// No description provided for @teleprompterDebriefDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrement supprimé'**
+  String get teleprompterDebriefDeleted;
+
+  /// No description provided for @teleprompterDebriefFeeling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment tu t’es senti ?'**
+  String get teleprompterDebriefFeeling;
+
+  /// No description provided for @teleprompterDebriefRatingLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'À retravailler'**
+  String get teleprompterDebriefRatingLow;
+
+  /// No description provided for @teleprompterDebriefRatingMid.
+  ///
+  /// In fr, this message translates to:
+  /// **'En progrès'**
+  String get teleprompterDebriefRatingMid;
+
+  /// No description provided for @teleprompterDebriefRatingHigh.
+  ///
+  /// In fr, this message translates to:
+  /// **'À l’aise'**
+  String get teleprompterDebriefRatingHigh;
+
+  /// No description provided for @teleprompterDebriefSuggestionMinimal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt à retenter en mode Épuré ?'**
+  String get teleprompterDebriefSuggestionMinimal;
+
+  /// No description provided for @teleprompterDebriefSuggestionStage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt à retenter en mode Scène ?'**
+  String get teleprompterDebriefSuggestionStage;
+
+  /// No description provided for @teleprompterDebriefReplaySpeech.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relire'**
+  String get teleprompterDebriefReplaySpeech;
+
+  /// No description provided for @teleprompterDebriefDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer'**
+  String get teleprompterDebriefDone;
 }
 
 class _AppLocalizationsDelegate

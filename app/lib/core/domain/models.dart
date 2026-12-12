@@ -22,6 +22,13 @@ class Preferences {
     this.reminders = false,
     this.themes = const [],
     this.originalVersion = false,
+    this.dictionVoice = false,
+    this.countdown = false,
+    this.mirrorMode = false,
+    this.useSerif = false,
+    this.narrowMargins = false,
+    this.hapticCues = true,
+    this.aidLevel,
   });
 
   static const dailyOptions = [5, 10, 15];
@@ -36,6 +43,13 @@ class Preferences {
     bool? showMarks,
     List<String>? themes,
     bool? originalVersion,
+    bool? dictionVoice,
+    bool? countdown,
+    bool? mirrorMode,
+    bool? useSerif,
+    bool? narrowMargins,
+    bool? hapticCues,
+    String? aidLevel,
   }) => Preferences(
     initialLevel: initialLevel ?? this.initialLevel,
     dailyMinutes: dailyMinutes,
@@ -47,6 +61,16 @@ class Preferences {
     reminders: reminders,
     themes: themes ?? this.themes,
     originalVersion: originalVersion ?? this.originalVersion,
+    dictionVoice: dictionVoice ?? this.dictionVoice,
+    countdown: countdown ?? this.countdown,
+    mirrorMode: mirrorMode ?? this.mirrorMode,
+    useSerif: useSerif ?? this.useSerif,
+    narrowMargins: narrowMargins ?? this.narrowMargins,
+    hapticCues: hapticCues ?? this.hapticCues,
+    aidLevel: aidLevel ??
+        (showMarks != null && showMarks != this.showMarks
+            ? (showMarks ? 'guided' : 'stage')
+            : this.aidLevel),
   );
 
   final Level initialLevel;
@@ -63,6 +87,19 @@ class Preferences {
 
   /// Vrai si les discours en anglais (VO) sont affichés d'emblée.
   final bool originalVersion;
+  final bool dictionVoice;
+
+  /// Options de confort du téléprompteur.
+  final bool countdown;
+  final bool mirrorMode;
+  final bool useSerif;
+  final bool narrowMargins;
+  final bool hapticCues;
+
+  /// Niveau d'aide pédagogique du prompteur (`guided`, `minimal`, `stage`).
+  final String? aidLevel;
+
+  String get effectiveAidLevel => aidLevel ?? (showMarks ? 'guided' : 'stage');
 
   factory Preferences.fromJson(Map<String, dynamic> json) => Preferences(
     initialLevel: Level.values.byName(json['initialLevel'] as String),
@@ -76,6 +113,13 @@ class Preferences {
     // Absents des préférences enregistrées avant le lot 3.
     themes: ((json['themes'] as List?) ?? const []).cast<String>(),
     originalVersion: (json['originalVersion'] as bool?) ?? false,
+    dictionVoice: (json['dictionVoice'] as bool?) ?? false,
+    countdown: (json['countdown'] as bool?) ?? false,
+    mirrorMode: (json['mirrorMode'] as bool?) ?? false,
+    useSerif: (json['useSerif'] as bool?) ?? false,
+    narrowMargins: (json['narrowMargins'] as bool?) ?? false,
+    hapticCues: (json['hapticCues'] as bool?) ?? true,
+    aidLevel: json['aidLevel'] as String?,
   );
 
   Map<String, Object?> toJson() => {
@@ -89,6 +133,13 @@ class Preferences {
     'reminders': reminders,
     'themes': themes,
     'originalVersion': originalVersion,
+    'dictionVoice': dictionVoice,
+    'countdown': countdown,
+    'mirrorMode': mirrorMode,
+    'useSerif': useSerif,
+    'narrowMargins': narrowMargins,
+    'hapticCues': hapticCues,
+    if (aidLevel != null) 'aidLevel': aidLevel,
   };
 }
 

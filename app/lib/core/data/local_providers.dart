@@ -19,3 +19,7 @@ Future<void> updatePreferences(WidgetRef ref, Preferences value) async {
   await ref.read(localStoreProvider).savePreferences(value);
   ref.invalidate(preferencesProvider);
 }
+
+final takesProvider = FutureProvider(
+  (ref) => ref.watch(localStoreProvider).listTakes(),
+);

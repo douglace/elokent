@@ -49,5 +49,33 @@ void main() {
         9,
       );
     });
+
+    test('builds rhythmic plan with active tone and gentle silence slowdown', () {
+      const multiTone = '''
+> [Ton : calme]
+
+[respire] Premier paragraphe avec un [silence] marqué au milieu du texte.
+
+> [Ton : ferme et engagé]
+
+Deuxième paragraphe [pause] avec un ton renouvelé.
+''';
+      final blocks = EloquenceMarkupParser.parse(multiTone);
+      final plans = EloquenceMarkupParser.buildPlan(blocks);
+
+      expect(plans, hasLength(4));
+      expect(plans[1].activeTone, 'calme');
+      expect(plans[3].activeTone, 'ferme et engagé');
+
+      final silenceCue = plans[1].cues.singleWhere(
+        (c) => c.type == EloquenceTokenType.silence,
+      );
+      expect(
+        plans[1].speedMultiplierAt(silenceCue.fraction),
+        closeTo(0.10, 0.02),
+      );
+      expect(silenceCue.dwellSeconds, 1.8);
+      expect(plans[1].speedMultiplierAt(0.99), 1.0);
+    });
   });
 }

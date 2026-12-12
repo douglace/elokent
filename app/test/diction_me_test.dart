@@ -121,7 +121,7 @@ void main() {
     expect(find.text('Apparence'), findsOneWidget);
 
     await openTab(tester, 'Discours');
-    await tester.tap(find.text('Lire maintenant'));
+    await tester.tap(find.bySemanticsLabel('Lire maintenant').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Lire'));
     await tester.pumpAndSettle();

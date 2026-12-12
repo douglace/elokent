@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import '../domain/models.dart';
+import '../domain/voice_take.dart';
 import 'local_database.dart';
 import 'local_database_native.dart'
     if (dart.library.js_interop) 'local_database_web.dart'
@@ -27,7 +29,7 @@ class LocalStore {
                   'PRAGMA user_version',
                 )).single['user_version']
                 as int;
-        if (version > 1) {
+        if (version > 2) {
           throw StateError('Unsupported database version: $version');
         }
         if (version == 0) {
@@ -42,7 +44,21 @@ class LocalStore {
               'CREATE TABLE IF NOT EXISTS $table (id TEXT NOT NULL PRIMARY KEY, payload TEXT NOT NULL)',
             );
           }
-          await database.execute('PRAGMA user_version = 1');
+        }
+        if (version < 2) {
+          await database.execute('''CREATE TABLE IF NOT EXISTS voice_takes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL,
+            captured INTEGER NOT NULL, wav BLOB NOT NULL,
+            first_take INTEGER NOT NULL, latest INTEGER NOT NULL DEFAULT 1,
+            best INTEGER NOT NULL DEFAULT 0)''');
+          // Rotation atomique : une prise intermédiaire ne survit que si elle est étoilée.
+          await database.execute('''CREATE TRIGGER IF NOT EXISTS rotate_takes
+            AFTER INSERT ON voice_takes BEGIN
+              DELETE FROM voice_takes WHERE slug = NEW.slug AND id != NEW.id
+                AND first_take = 0 AND best = 0;
+              UPDATE voice_takes SET latest = 0 WHERE slug = NEW.slug AND id != NEW.id;
+            END''');
+          await database.execute('PRAGMA user_version = 2');
         }
         return database;
       } catch (_) {
@@ -114,9 +130,61 @@ class LocalStore {
   /// défaut. L'onboarding n'est pas rejoué.
   Future<void> clearUserData() async {
     final database = await _database();
+    await database.execute('DELETE FROM voice_takes');
     await database.execute('DELETE FROM sessions');
     await database.execute('DELETE FROM favorites');
     await savePreferences(const Preferences());
+  }
+
+  Future<List<VoiceTake>> listTakes() async {
+    final rows = await (await _database()).select(
+      '''
+      SELECT id,slug,captured,first_take,latest,best FROM voice_takes ORDER BY id DESC''',
+    );
+    return rows.map(VoiceTake.fromRow).toList();
+  }
+
+  Future<void> addTake(String slug, Uint8List wav) async {
+    await (await _database()).execute(
+      '''
+      INSERT INTO voice_takes(slug,captured,wav,first_take)
+      VALUES(?,?,?,NOT EXISTS(SELECT 1 FROM voice_takes WHERE slug=?))''',
+      [slug, DateTime.now().millisecondsSinceEpoch, wav, slug],
+    );
+  }
+
+  Future<Uint8List> readTake(int id) async {
+    final db = await _database();
+    // Rester sous la taille de fenêtre du curseur Android.
+    const chunk = 512 * 1024;
+    final audio = BytesBuilder(copy: false);
+    while (true) {
+      final row = (await db.select(
+        'SELECT substr(wav,?,?) AS part FROM voice_takes WHERE id=?',
+        [audio.length + 1, chunk, id],
+      )).single;
+      final bytes = row['part'] as Uint8List;
+      audio.add(bytes);
+      if (bytes.length < chunk) return audio.takeBytes();
+    }
+  }
+
+  Future<void> chooseBest(VoiceTake take) async {
+    final db = await _database();
+    await db.execute('UPDATE voice_takes SET best=(id=?) WHERE slug=?', [
+      take.id,
+      take.slug,
+    ]);
+    await db.execute(
+      'DELETE FROM voice_takes WHERE slug=? AND first_take=0 AND latest=0 AND best=0',
+      [take.slug],
+    );
+  }
+
+  Future<void> deleteTake(int id) async {
+    await (await _database()).execute('DELETE FROM voice_takes WHERE id=?', [
+      id,
+    ]);
   }
 
   Future<void> saveSession(PracticeSession value) =>

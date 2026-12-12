@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/domain/models.dart';
 import '../../../core/theme/elokent_theme.dart';
 import '../../../core/widgets/elokent_button.dart';
-import '../../../core/widgets/elokent_surface_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/catalog_providers.dart';
 import '../domain/catalog.dart';
@@ -165,17 +164,23 @@ class _WavePainter extends CustomPainter {
 }
 
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({super.key, required this.title, this.trailing});
+  const SectionHeader({super.key, required this.title, this.icon, this.trailing});
 
   final String title;
+  final IconData? icon;
   final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.elokentColors;
     return Padding(
-      padding: const EdgeInsets.only(top: 24, bottom: 8),
+      padding: const EdgeInsets.only(top: 22, bottom: 10),
       child: Row(
         children: [
+          if (icon != null) ...[
+            Icon(icon, size: 21, color: palette.text),
+            const SizedBox(width: 8),
+          ],
           Expanded(
             child: Semantics(
               header: true,
@@ -184,6 +189,68 @@ class SectionHeader extends StatelessWidget {
           ),
           ?trailing,
         ],
+      ),
+    );
+  }
+}
+
+/// Slugs disposant d'un portrait illustré embarqué hors ligne.
+const oratorPortraitSlugs = <String>{
+  'olympe-de-gouges',
+  'jean-jacques-dessalines',
+  'maximilien-robespierre',
+  'georges-danton',
+  'benjamin-constant',
+  'louis-antoine-de-saint-just',
+  'louis-joseph-papineau',
+  'alphonse-de-lamartine',
+  'victor-hugo',
+  'jean-jaures',
+};
+
+/// Portrait circulaire de l'orateur (avec repli automatique sur [OratorMonogram]).
+class OratorAvatar extends StatelessWidget {
+  const OratorAvatar({
+    super.key,
+    required this.orator,
+    this.size = 56,
+    this.borderColor,
+    this.borderWidth = 2,
+  });
+
+  final Orator orator;
+  final double size;
+  final Color? borderColor;
+  final double borderWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!oratorPortraitSlugs.contains(orator.slug)) {
+      return OratorMonogram(orator: orator, size: size);
+    }
+    final ring = borderColor ?? Colors.white.withValues(alpha: 0.9);
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: ring, width: borderWidth),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.10),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: ClipOval(
+        child: Image.asset(
+          'assets/images/orators/${orator.slug}.jpg',
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => OratorMonogram(orator: orator, size: size),
+        ),
       ),
     );
   }
@@ -349,49 +416,93 @@ class SpeechCard extends ConsumerWidget {
         ref.watch(favoritesProvider).valueOrNull?.contains(speech.slug) ??
         false;
 
-    return ElokentSurfaceCard(
-      padding: const EdgeInsets.fromLTRB(14, 14, 4, 14),
-      onTap: () => context.push('/speeches/${speech.slug}'),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (orator != null)
-            OratorMonogram(orator: orator, size: 44)
-          else
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: palette.brandSoft,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.auto_awesome_rounded,
-                size: 20,
-                color: palette.brand,
-              ),
-            ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(speech.title, style: theme.textTheme.titleMedium),
-                const SizedBox(height: 2),
-                Text(
-                  speech.titleFr == null
-                      ? speech.author
-                      : '${speech.author} · ${speech.titleFr}',
-                  style: theme.textTheme.bodySmall,
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: palette.surface,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: palette.border.withValues(alpha: isDark ? 0.65 : 0.75),
+        ),
+        boxShadow: isDark
+            ? null
+            : [
+                BoxShadow(
+                  color: const Color(0xFF1679D5).withValues(alpha: 0.06),
+                  blurRadius: 18,
+                  offset: const Offset(0, 6),
                 ),
-                const SizedBox(height: 8),
-                Row(
+              ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(22),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: () => context.push('/speeches/${speech.slug}'),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                if (orator != null)
+                  OratorAvatar(orator: orator, size: 48)
+                else
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: palette.brandSoft,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.auto_awesome_rounded,
+                      size: 22,
+                      color: palette.brand,
+                    ),
+                  ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(speech.title, style: theme.textTheme.titleMedium),
+                      const SizedBox(height: 2),
+                      Text(
+                        speech.titleFr == null
+                            ? speech.author
+                            : '${speech.author} · ${speech.titleFr}',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 8),
+                      SpeechMeta(speech: speech, words: true),
+                    ],
+                  ),
+                ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Expanded(child: SpeechMeta(speech: speech)),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: favorite
+                          ? l10n.speechFavoriteRemove
+                          : l10n.speechFavoriteAdd,
+                      onPressed: () => toggleFavorite(ref, speech.slug),
+                      icon: Icon(
+                        favorite
+                            ? Icons.favorite_rounded
+                            : Icons.favorite_border_rounded,
+                        size: 21,
+                        color: favorite ? palette.accent : palette.textSecondary,
+                      ),
+                    ),
                     if (read) ...[
+                      const SizedBox(height: 4),
                       Icon(
                         Icons.check_circle_rounded,
-                        size: 16,
+                        size: 20,
                         color: palette.success,
                         semanticLabel: l10n.speechDone,
                       ),
@@ -401,23 +512,24 @@ class SpeechCard extends ConsumerWidget {
               ],
             ),
           ),
-          IconButton(
-            tooltip: favorite
-                ? l10n.speechFavoriteRemove
-                : l10n.speechFavoriteAdd,
-            onPressed: () => toggleFavorite(ref, speech.slug),
-            icon: Icon(
-              favorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-              color: favorite ? palette.accent : palette.textSecondary,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Parcours des quatre niveaux : un rond par niveau, relié au suivant.
+/// Couleur dédiée à chaque étape du parcours de niveaux.
+Color _levelNodeColor(Level level, {required bool isDark}) {
+  final base = switch (level) {
+    Level.beginner => const Color(0xFF1679D5),
+    Level.intermediate => const Color(0xFF16835F),
+    Level.advanced => const Color(0xFF7C3AED),
+    Level.expert => const Color(0xFFEA8C1E),
+  };
+  return isDark ? Color.lerp(base, Colors.white, 0.25)! : base;
+}
+
+/// Parcours des quatre niveaux : un rond coloré par niveau, relié par un dégradé.
 class LevelPath extends StatelessWidget {
   const LevelPath({
     super.key,
@@ -437,9 +549,26 @@ class LevelPath extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final palette = context.elokentColors;
+    final isDark = theme.brightness == Brightness.dark;
 
-    return ElokentSurfaceCard(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 16),
+      decoration: BoxDecoration(
+        color: palette.surface,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: palette.border.withValues(alpha: isDark ? 0.65 : 0.75),
+        ),
+        boxShadow: isDark
+            ? null
+            : [
+                BoxShadow(
+                  color: const Color(0xFF1679D5).withValues(alpha: 0.08),
+                  blurRadius: 22,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+      ),
       child: Stack(
         children: [
           Positioned(
@@ -447,8 +576,25 @@ class LevelPath extends StatelessWidget {
             left: 0,
             right: 0,
             child: FractionallySizedBox(
-              widthFactor: 0.75,
-              child: Container(height: 3, color: palette.border),
+              widthFactor: 0.74,
+              child: Container(
+                height: 3.5,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(999),
+                  gradient: LinearGradient(
+                    colors: [
+                      _levelNodeColor(Level.beginner, isDark: isDark)
+                          .withValues(alpha: 0.55),
+                      _levelNodeColor(Level.intermediate, isDark: isDark)
+                          .withValues(alpha: 0.55),
+                      _levelNodeColor(Level.advanced, isDark: isDark)
+                          .withValues(alpha: 0.55),
+                      _levelNodeColor(Level.expert, isDark: isDark)
+                          .withValues(alpha: 0.55),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
           Row(
@@ -461,14 +607,15 @@ class LevelPath extends StatelessWidget {
                       final (read, total) = progress[level] ?? (0, 0);
                       final isSelected = level == selected;
                       final done = total > 0 && read >= total;
+                      final nodeColor = _levelNodeColor(level, isDark: isDark);
                       final fill = isSelected
-                          ? palette.brandStrong
+                          ? nodeColor
                           : done
                           ? palette.success
                           : palette.surface;
                       final onFill = isSelected || done
                           ? Colors.white
-                          : palette.textSecondary;
+                          : nodeColor;
                       return Semantics(
                         button: true,
                         selected: isSelected,
@@ -489,12 +636,23 @@ class LevelPath extends StatelessWidget {
                                   shape: BoxShape.circle,
                                   border: Border.all(
                                     color: isSelected
-                                        ? palette.brandSoft
+                                        ? nodeColor.withValues(alpha: 0.25)
                                         : done
                                         ? palette.success
-                                        : palette.border,
+                                        : nodeColor.withValues(alpha: 0.65),
                                     width: isSelected ? 4 : 2,
                                   ),
+                                  boxShadow: isSelected
+                                      ? [
+                                          BoxShadow(
+                                            color: nodeColor.withValues(
+                                              alpha: 0.34,
+                                            ),
+                                            blurRadius: 12,
+                                            offset: const Offset(0, 4),
+                                          ),
+                                        ]
+                                      : null,
                                 ),
                                 child: done && !isSelected
                                     ? Icon(
@@ -507,13 +665,13 @@ class LevelPath extends StatelessWidget {
                                         style: TextStyle(
                                           fontFamily:
                                               ElokentTheme.displayFontFamily,
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 17,
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 18,
                                           color: onFill,
                                         ),
                                       ),
                               ),
-                              const SizedBox(height: 6),
+                              const SizedBox(height: 8),
                               FittedBox(
                                 fit: BoxFit.scaleDown,
                                 child: Text(
@@ -523,14 +681,15 @@ class LevelPath extends StatelessWidget {
                                     fontWeight: FontWeight.w800,
                                     color: isSelected
                                         ? palette.text
-                                        : palette.textSecondary,
+                                        : nodeColor,
                                   ),
                                 ),
                               ),
                               Text(
                                 '$read/$total',
                                 style: theme.textTheme.bodySmall?.copyWith(
-                                  fontSize: 11,
+                                  fontSize: 12,
+                                  color: palette.textSecondary,
                                   fontFeatures: const [
                                     FontFeature.tabularFigures(),
                                   ],
@@ -551,7 +710,7 @@ class LevelPath extends StatelessWidget {
   }
 }
 
-/// Sélecteur à segments compact (langue, tri).
+/// Sélecteur à segments compact (langue, tri) avec pilule active bleue.
 class SegmentedPill<T> extends StatelessWidget {
   const SegmentedPill({
     super.key,
@@ -576,8 +735,13 @@ class SegmentedPill<T> extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: palette.brandSoft,
-          borderRadius: BorderRadius.circular(14),
+          color: isDark
+              ? palette.surface
+              : palette.brandSoft.withValues(alpha: 0.78),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(
+            color: palette.border.withValues(alpha: isDark ? 0.8 : 0.6),
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -587,28 +751,30 @@ class SegmentedPill<T> extends StatelessWidget {
                 button: true,
                 selected: value == selected,
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(999),
                   onTap: () => onSelected(value),
-                  child: Container(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    curve: Curves.easeOut,
                     constraints: const BoxConstraints(
-                      minHeight: 40,
-                      minWidth: 44,
+                      minHeight: 38,
+                      minWidth: 48,
                     ),
                     alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
                     decoration: BoxDecoration(
                       color: value == selected
-                          ? palette.surface
+                          ? (isDark ? palette.brand : ElokentColors.lightBrand)
                           : Colors.transparent,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
                       label,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontWeight: FontWeight.w800,
                         color: value == selected
-                            ? (isDark ? palette.text : palette.brandStrong)
-                            : palette.textSecondary,
+                            ? (isDark ? palette.background : Colors.white)
+                            : palette.text,
                       ),
                     ),
                   ),

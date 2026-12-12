@@ -11,6 +11,7 @@ import '../../../core/widgets/elo_mascot.dart';
 import '../../../core/widgets/elokent_surface_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../diction/data/diction_providers.dart';
+import '../../diction/presentation/take_screen.dart';
 import '../../speeches/data/catalog_providers.dart';
 import '../../speeches/domain/catalog.dart';
 import '../../speeches/presentation/speech_labels.dart';
@@ -75,6 +76,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     ref
       ..invalidate(preferencesProvider)
       ..invalidate(sessionsProvider)
+      ..invalidate(takesProvider)
       ..invalidate(favoritesProvider)
       ..invalidate(selectedLevelProvider)
       ..invalidate(dictionLevelProvider);
@@ -133,6 +135,8 @@ class _MeScreenState extends ConsumerState<MeScreen> {
                   twisters: twisters.length,
                 ),
                 const SizedBox(height: 20),
+                const TakeLibrary(),
+                const SizedBox(height: 12),
                 Center(
                   child: SegmentedPill<_Library>(
                     semanticLabel: l10n.meLibraryLabel,

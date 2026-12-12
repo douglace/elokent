@@ -16,6 +16,7 @@ void main() {
     expect(find.byType(ElokentFloatingNav), findsOneWidget);
     expect(find.bySemanticsLabel('Discours'), findsWidgets);
     expect(find.bySemanticsLabel('Diction'), findsOneWidget);
+    expect(find.bySemanticsLabel('Orateurs'), findsOneWidget);
     expect(find.bySemanticsLabel('Moi'), findsOneWidget);
     expect(find.text('Grands orateurs'), findsOneWidget);
     expect(find.text('À LIRE MAINTENANT'), findsOneWidget);
@@ -52,7 +53,7 @@ void main() {
   ) async {
     final store = await launchApp(tester);
 
-    await tester.tap(find.text('Lire maintenant'));
+    await tester.tap(find.bySemanticsLabel('Lire maintenant').first);
     await tester.pumpAndSettle();
     expect(find.text('Oser poser sa voix'), findsOneWidget);
     await tester.scrollUntilVisible(
@@ -95,11 +96,25 @@ void main() {
   testWidgets('favori enregistré depuis une carte', (tester) async {
     final store = await launchApp(tester);
 
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -500));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -700));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Ajouter aux favoris').first);
     await tester.pumpAndSettle();
     expect(store.favorites, hasLength(1));
     expect(find.byTooltip('Retirer des favoris'), findsOneWidget);
+  });
+
+  testWidgets('recherche globale depuis l’en-tête trouve discours et orateurs', (
+    tester,
+  ) async {
+    await launchApp(tester);
+
+    await tester.tap(find.byTooltip('Rechercher'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'jaures');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Jean Jaurès'), findsWidgets);
+    expect(find.text('Contre la peine de mort'), findsOneWidget);
   });
 }
