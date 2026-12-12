@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/onboarding_screen.dart';
-import '../../features/exercises/presentation/exercises_screen.dart';
-import '../../features/progress/presentation/profile_screen.dart';
+import '../../features/diction/presentation/diction_screen.dart';
+import '../../features/diction/presentation/guided_reading_screen.dart';
+import '../../features/profile/presentation/me_screen.dart';
 import '../../features/speeches/presentation/speeches_screen.dart';
 import '../../features/speeches/data/catalog_providers.dart';
 import '../../features/speeches/presentation/orator_screen.dart';
@@ -26,7 +27,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final preferences = ref.read(preferencesProvider);
       final onboarding = state.matchedLocation == '/onboarding';
       final destination = state.uri.queryParameters['next'];
-      if (preferences.isLoading || preferences.hasError) {
+      // Une relecture après un réglage garde la valeur précédente : seul
+      // un état sans valeur (premier chargement, erreur) passe par l'accueil.
+      if (!preferences.hasValue || preferences.hasError) {
         return onboarding
             ? null
             : Uri(
@@ -67,7 +70,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/diction',
-                builder: (context, state) => const ExercisesScreen(),
+                builder: (context, state) => const DictionScreen(),
               ),
             ],
           ),
@@ -75,7 +78,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/me',
-                builder: (context, state) => const ProfileScreen(),
+                builder: (context, state) => const MeScreen(),
               ),
             ],
           ),
@@ -86,6 +89,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/speeches/:slug',
         builder: (context, state) =>
             SpeechDetailScreen(slug: state.pathParameters['slug']!),
+      ),
+      GoRoute(
+        path: '/diction/:slug',
+        builder: (context, state) =>
+            GuidedReadingScreen(slug: state.pathParameters['slug']!),
       ),
       GoRoute(path: '/orators', builder: (_, _) => const OratorsScreen()),
       GoRoute(
@@ -112,6 +120,9 @@ class _SpeechTeleprompter extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Lu une fois à l'ouverture : un réglage changé ailleurs ne doit pas
+    // interrompre une lecture en cours.
+    final preferences = ref.read(preferencesProvider).valueOrNull;
     return CatalogBuilder(
       builder: (context, catalog) {
         final speech = catalog.speech(slug);
@@ -129,6 +140,8 @@ class _SpeechTeleprompter extends ConsumerWidget {
           author: speech.author,
           content: speech.content,
           initialWpm: speech.wpm,
+          initialFontSize: preferences?.fontSize ?? 28,
+          initialShowMarkers: preferences?.showMarks ?? true,
           onFinished: (seconds) => markSpeechRead(ref, speech, seconds),
         );
       },

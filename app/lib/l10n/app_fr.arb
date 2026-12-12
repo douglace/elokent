@@ -336,5 +336,116 @@
   "markerPause": "Pause",
   "markerSilence": "Silence",
   "markerBreath": "Respire",
-  "navBack": "Retour"
+  "navBack": "Retour",
+  "dictionKicker": "Diction",
+  "dictionHeadlineStart": "Chaque ",
+  "dictionHeadlineWord": "syllabe",
+  "dictionHeadlineEnd": " compte.",
+  "dictionProgress": "{done} / {total} phrases travaillées",
+  "@dictionProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionHintBeginner": "Un son travaillé, phrase courte",
+  "dictionHintIntermediate": "Deux sons qui alternent",
+  "dictionHintAdvanced": "Enchaînements rapides",
+  "dictionHintExpert": "Phrases longues et pièges sonores",
+  "dictionSound": "Son {focus}",
+  "@dictionSound": {
+    "placeholders": {
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionWorked": "Travaillée",
+  "dictionPosition": "{level} · {index} / {total}",
+  "@dictionPosition": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionSpeedLabel": "Vitesse",
+  "dictionSpeedSlow": "Lent",
+  "dictionSpeedNormal": "Normal",
+  "dictionSpeedFast": "Rapide",
+  "dictionStart": "Lancer le rythme",
+  "dictionStop": "Arrêter",
+  "dictionPrevious": "Précédente",
+  "dictionNext": "Suivante",
+  "dictionFinish": "Terminer",
+  "meKicker": "Moi",
+  "meHeadlineStart": "Ta voix ",
+  "meHeadlineWord": "progresse",
+  "meHeadlineEnd": ".",
+  "meReaderLevel": "Lecteur {level}",
+  "@meReaderLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "meMinutes": "environ {count} min à voix haute",
+  "@meMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meFirstSpeech": "ton premier discours t'attend",
+  "meStatSpeeches": "Discours lus",
+  "meStatTwisters": "Phrases travaillées",
+  "meStatOutOf": "sur {total}",
+  "@meStatOutOf": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "meTabFavorites": "Favoris",
+  "meTabRead": "Lus",
+  "meLibraryLabel": "Ma bibliothèque",
+  "meFavoritesEmptyTitle": "Pas encore de favori",
+  "meFavoritesEmptyBody": "Touche le cœur d'un discours pour le garder sous la main.",
+  "meReadEmptyTitle": "Rien de lu pour l'instant",
+  "meReadEmptyBody": "Lis un discours jusqu'au bout pour le retrouver ici.",
+  "meTeleprompterTitle": "Mon prompteur",
+  "meTeleprompterPreview": "Aperçu en direct",
+  "meTextSize": "Taille du texte",
+  "meTextSizeNormal": "Normale",
+  "meTextSizeLarge": "Grande",
+  "meTextSizeXLarge": "Très grande",
+  "meMarks": "Marques de lecture",
+  "meMarksBody": "Pauses, souffles et mots forts",
+  "meLevelTitle": "Mon niveau",
+  "meLevelNote": "1er niveau proposé",
+  "meAppearanceTitle": "Apparence",
+  "meThemeLight": "Clair",
+  "meThemeDark": "Sombre",
+  "mePrivacyTitle": "Tout reste sur ton téléphone",
+  "mePrivacyBody": "Pas de compte, pas de publicité.",
+  "meWipe": "Effacer mes données",
+  "meWipeTitle": "Effacer tes données ?",
+  "meWipeBody": "Tes discours lus, tes phrases travaillées, tes favoris et tes réglages seront effacés. C'est définitif.",
+  "meWipeConfirm": "Effacer",
+  "meWipeCancel": "Annuler",
+  "meWipeDone": "Données effacées",
+  "meFooter": "Elokent · version MVP"
 }

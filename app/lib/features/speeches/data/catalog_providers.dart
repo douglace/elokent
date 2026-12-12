@@ -39,10 +39,12 @@ final selectedLevelProvider = StateProvider<Level?>((ref) => null);
 
 /// Discours lus jusqu'au bout.
 final readSlugsProvider = FutureProvider<Set<String>>((ref) async {
-  final sessions = await ref.watch(localStoreProvider).listSessions();
+  final sessions = await ref.watch(sessionsProvider.future);
   return {
     for (final session in sessions)
-      if (session.status == SessionStatus.completed) session.sourceId,
+      if (session.kind == SessionKind.lesson &&
+          session.status == SessionStatus.completed)
+        session.sourceId,
   };
 });
 
@@ -75,5 +77,5 @@ Future<void> markSpeechRead(WidgetRef ref, Speech speech, int seconds) async {
           activeSeconds: seconds,
         ),
       );
-  ref.invalidate(readSlugsProvider);
+  ref.invalidate(sessionsProvider);
 }

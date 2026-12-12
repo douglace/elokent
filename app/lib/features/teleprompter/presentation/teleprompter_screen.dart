@@ -16,6 +16,8 @@ class TeleprompterScreen extends StatefulWidget {
     required this.author,
     required this.content,
     this.initialWpm = 135,
+    this.initialFontSize = 28,
+    this.initialShowMarkers = true,
     this.onFinished,
   });
 
@@ -23,6 +25,8 @@ class TeleprompterScreen extends StatefulWidget {
   final String author;
   final String content;
   final int initialWpm;
+  final double initialFontSize;
+  final bool initialShowMarkers;
 
   /// Appelé une fois, quand le texte a défilé jusqu'au bout, avec le temps
   /// de lecture effectif en secondes.
@@ -39,12 +43,12 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
   late final List<EloquenceBlock> _blocks;
 
   bool _isPlaying = false;
-  bool _showMarkers = true;
+  late bool _showMarkers = widget.initialShowMarkers;
   bool _useSerif = false;
   late int _wpm = widget.initialWpm.clamp(80, 200);
   double _activeSeconds = 0;
   bool _finished = false;
-  double _fontSize = 28;
+  late double _fontSize = widget.initialFontSize.clamp(20, 48);
   Duration? _lastTick;
 
   @override

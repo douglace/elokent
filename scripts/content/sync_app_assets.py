@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copie le catalogue de discours de `content/` vers `app/assets/content/`.
+"""Copie le contenu embarqué (discours, orateurs, diction) de `content/` vers `app/assets/content/`.
 
 Flutter n'embarque que des fichiers situés sous `app/`. `content/` reste la
 source de vérité ; ce script en produit la copie embarquée.
@@ -16,7 +16,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "content"
 TARGET = ROOT / "app" / "assets" / "content"
-FILES = ("orators.json", "fr/speeches.json", "en/speeches.json")
+FILES = (
+    "orators.json",
+    "fr/speeches.json",
+    "fr/tongue_twisters.json",
+    "en/speeches.json",
+)
 
 
 def main() -> int:

@@ -24,6 +24,25 @@ class Preferences {
 
   static const dailyOptions = [5, 10, 15];
 
+  /// Tailles de texte proposées pour le prompteur.
+  static const fontSizes = [24.0, 28.0, 34.0];
+
+  Preferences copyWith({
+    Level? initialLevel,
+    double? fontSize,
+    AppTheme? theme,
+    bool? showMarks,
+  }) => Preferences(
+    initialLevel: initialLevel ?? this.initialLevel,
+    dailyMinutes: dailyMinutes,
+    goal: goal,
+    wpm: wpm,
+    fontSize: fontSize ?? this.fontSize,
+    theme: theme ?? this.theme,
+    showMarks: showMarks ?? this.showMarks,
+    reminders: reminders,
+  );
+
   final Level initialLevel;
   final int dailyMinutes;
   final PracticeGoal goal;

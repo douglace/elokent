@@ -601,4 +601,199 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get navBack => 'Retour';
+
+  @override
+  String get dictionKicker => 'Diction';
+
+  @override
+  String get dictionHeadlineStart => 'Chaque ';
+
+  @override
+  String get dictionHeadlineWord => 'syllabe';
+
+  @override
+  String get dictionHeadlineEnd => ' compte.';
+
+  @override
+  String dictionProgress(int done, int total) {
+    return '$done / $total phrases travaillées';
+  }
+
+  @override
+  String get dictionHintBeginner => 'Un son travaillé, phrase courte';
+
+  @override
+  String get dictionHintIntermediate => 'Deux sons qui alternent';
+
+  @override
+  String get dictionHintAdvanced => 'Enchaînements rapides';
+
+  @override
+  String get dictionHintExpert => 'Phrases longues et pièges sonores';
+
+  @override
+  String dictionSound(String focus) {
+    return 'Son $focus';
+  }
+
+  @override
+  String get dictionWorked => 'Travaillée';
+
+  @override
+  String dictionPosition(String level, int index, int total) {
+    return '$level · $index / $total';
+  }
+
+  @override
+  String get dictionSpeedLabel => 'Vitesse';
+
+  @override
+  String get dictionSpeedSlow => 'Lent';
+
+  @override
+  String get dictionSpeedNormal => 'Normal';
+
+  @override
+  String get dictionSpeedFast => 'Rapide';
+
+  @override
+  String get dictionStart => 'Lancer le rythme';
+
+  @override
+  String get dictionStop => 'Arrêter';
+
+  @override
+  String get dictionPrevious => 'Précédente';
+
+  @override
+  String get dictionNext => 'Suivante';
+
+  @override
+  String get dictionFinish => 'Terminer';
+
+  @override
+  String get meKicker => 'Moi';
+
+  @override
+  String get meHeadlineStart => 'Ta voix ';
+
+  @override
+  String get meHeadlineWord => 'progresse';
+
+  @override
+  String get meHeadlineEnd => '.';
+
+  @override
+  String meReaderLevel(String level) {
+    return 'Lecteur $level';
+  }
+
+  @override
+  String meMinutes(int count) {
+    return 'environ $count min à voix haute';
+  }
+
+  @override
+  String get meFirstSpeech => 'ton premier discours t\'attend';
+
+  @override
+  String get meStatSpeeches => 'Discours lus';
+
+  @override
+  String get meStatTwisters => 'Phrases travaillées';
+
+  @override
+  String meStatOutOf(int total) {
+    return 'sur $total';
+  }
+
+  @override
+  String get meTabFavorites => 'Favoris';
+
+  @override
+  String get meTabRead => 'Lus';
+
+  @override
+  String get meLibraryLabel => 'Ma bibliothèque';
+
+  @override
+  String get meFavoritesEmptyTitle => 'Pas encore de favori';
+
+  @override
+  String get meFavoritesEmptyBody =>
+      'Touche le cœur d\'un discours pour le garder sous la main.';
+
+  @override
+  String get meReadEmptyTitle => 'Rien de lu pour l\'instant';
+
+  @override
+  String get meReadEmptyBody =>
+      'Lis un discours jusqu\'au bout pour le retrouver ici.';
+
+  @override
+  String get meTeleprompterTitle => 'Mon prompteur';
+
+  @override
+  String get meTeleprompterPreview => 'Aperçu en direct';
+
+  @override
+  String get meTextSize => 'Taille du texte';
+
+  @override
+  String get meTextSizeNormal => 'Normale';
+
+  @override
+  String get meTextSizeLarge => 'Grande';
+
+  @override
+  String get meTextSizeXLarge => 'Très grande';
+
+  @override
+  String get meMarks => 'Marques de lecture';
+
+  @override
+  String get meMarksBody => 'Pauses, souffles et mots forts';
+
+  @override
+  String get meLevelTitle => 'Mon niveau';
+
+  @override
+  String get meLevelNote => '1er niveau proposé';
+
+  @override
+  String get meAppearanceTitle => 'Apparence';
+
+  @override
+  String get meThemeLight => 'Clair';
+
+  @override
+  String get meThemeDark => 'Sombre';
+
+  @override
+  String get mePrivacyTitle => 'Tout reste sur ton téléphone';
+
+  @override
+  String get mePrivacyBody => 'Pas de compte, pas de publicité.';
+
+  @override
+  String get meWipe => 'Effacer mes données';
+
+  @override
+  String get meWipeTitle => 'Effacer tes données ?';
+
+  @override
+  String get meWipeBody =>
+      'Tes discours lus, tes phrases travaillées, tes favoris et tes réglages seront effacés. C\'est définitif.';
+
+  @override
+  String get meWipeConfirm => 'Effacer';
+
+  @override
+  String get meWipeCancel => 'Annuler';
+
+  @override
+  String get meWipeDone => 'Données effacées';
+
+  @override
+  String get meFooter => 'Elokent · version MVP';
 }

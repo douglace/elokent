@@ -42,6 +42,7 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TAG_RE = re.compile(r"\[([a-z]+)\]")
 ALLOWED_INLINE_TAGS = {"pause", "silence", "respire"}
 DEFAULT_WPM = 135
+MIN_TONGUE_TWISTERS_PER_LEVEL = 6
 REFERENCE_LANG = "fr"  # seule langue qui doit fournir tous les fichiers
 ORATORS_PATH = CONTENT_DIR / "orators.json"
 
@@ -127,7 +128,7 @@ def validate_language_dir(
     lang = lang_dir.name
     data: dict[str, list[dict[str, Any]]] = {}
 
-    for name in ("speeches", "quotes", "tips", "exercises"):
+    for name in ("speeches", "quotes", "tips", "exercises", "tongue_twisters"):
         path = lang_dir / f"{name}.json"
         if not path.exists():
             if name == "speeches" or lang == REFERENCE_LANG:
@@ -282,6 +283,42 @@ def validate_language_dir(
         if not isinstance(item.get("config"), dict):
             errors.append(f"{prefix} config doit être un objet JSON")
 
+    # 5. Validation des phrases difficiles (diction)
+    tw_slugs: set[str] = set()
+    for idx, item in enumerate(data["tongue_twisters"]):
+        prefix = f"[{lang}/tongue_twisters.json#{idx}]"
+        slug = item.get("slug", "")
+        if not SLUG_RE.match(slug):
+            errors.append(f"{prefix} slug invalide : {slug!r}")
+        elif slug in tw_slugs:
+            errors.append(f"{prefix} slug en doublon : {slug!r}")
+        tw_slugs.add(slug)
+        if item.get("language") != lang:
+            errors.append(f"{prefix} language incohérent")
+        if item.get("level") not in VALID_LEVELS:
+            errors.append(f"{prefix} level invalide : {item.get('level')!r}")
+        for field in ("text", "focus", "tip"):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                errors.append(f"{prefix} champ obligatoire vide : {field}")
+        segments = item.get("segments")
+        if (
+            not isinstance(segments, list)
+            or len(segments) < 2
+            or not all(isinstance(seg, str) and seg.strip() for seg in segments)
+        ):
+            errors.append(f"{prefix} segments doit lister au moins 2 morceaux non vides")
+        elif "".join(segments).replace(" ", "") != str(item.get("text", "")).replace(" ", ""):
+            # Mis bout à bout, les segments doivent redonner la phrase.
+            errors.append(f"{prefix} les segments ne redonnent pas le texte")
+    if lang == REFERENCE_LANG:
+        for level in sorted(VALID_LEVELS):
+            count = sum(1 for item in data["tongue_twisters"] if item.get("level") == level)
+            if count < MIN_TONGUE_TWISTERS_PER_LEVEL:
+                errors.append(
+                    f"[{lang}/tongue_twisters.json] niveau {level} : {count} phrase(s), "
+                    f"minimum {MIN_TONGUE_TWISTERS_PER_LEVEL}"
+                )
+
     return errors, data
 
 
@@ -313,10 +350,12 @@ def main() -> int:
     total_quotes = sum(len(d["quotes"]) for d in all_data.values())
     total_tips = sum(len(d["tips"]) for d in all_data.values())
     total_exercises = sum(len(d["exercises"]) for d in all_data.values())
+    total_twisters = sum(len(d["tongue_twisters"]) for d in all_data.values())
     print(
         f"Validation réussie ({len(all_data)} langue(s)) : "
         f"{total_speeches} discours, {total_quotes} citations, "
-        f"{total_tips} astuces, {total_exercises} exercices, {len(orators)} orateurs."
+        f"{total_tips} astuces, {total_exercises} exercices, "
+        f"{total_twisters} phrases difficiles, {len(orators)} orateurs."
     )
 
     return 0

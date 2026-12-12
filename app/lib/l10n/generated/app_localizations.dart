@@ -1137,6 +1137,366 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Retour'**
   String get navBack;
+
+  /// No description provided for @dictionKicker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Diction'**
+  String get dictionKicker;
+
+  /// No description provided for @dictionHeadlineStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque '**
+  String get dictionHeadlineStart;
+
+  /// No description provided for @dictionHeadlineWord.
+  ///
+  /// In fr, this message translates to:
+  /// **'syllabe'**
+  String get dictionHeadlineWord;
+
+  /// No description provided for @dictionHeadlineEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **' compte.'**
+  String get dictionHeadlineEnd;
+
+  /// No description provided for @dictionProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} / {total} phrases travaillées'**
+  String dictionProgress(int done, int total);
+
+  /// No description provided for @dictionHintBeginner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un son travaillé, phrase courte'**
+  String get dictionHintBeginner;
+
+  /// No description provided for @dictionHintIntermediate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Deux sons qui alternent'**
+  String get dictionHintIntermediate;
+
+  /// No description provided for @dictionHintAdvanced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enchaînements rapides'**
+  String get dictionHintAdvanced;
+
+  /// No description provided for @dictionHintExpert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrases longues et pièges sonores'**
+  String get dictionHintExpert;
+
+  /// No description provided for @dictionSound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son {focus}'**
+  String dictionSound(String focus);
+
+  /// No description provided for @dictionWorked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Travaillée'**
+  String get dictionWorked;
+
+  /// No description provided for @dictionPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'{level} · {index} / {total}'**
+  String dictionPosition(String level, int index, int total);
+
+  /// No description provided for @dictionSpeedLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vitesse'**
+  String get dictionSpeedLabel;
+
+  /// No description provided for @dictionSpeedSlow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lent'**
+  String get dictionSpeedSlow;
+
+  /// No description provided for @dictionSpeedNormal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Normal'**
+  String get dictionSpeedNormal;
+
+  /// No description provided for @dictionSpeedFast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapide'**
+  String get dictionSpeedFast;
+
+  /// No description provided for @dictionStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancer le rythme'**
+  String get dictionStart;
+
+  /// No description provided for @dictionStop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter'**
+  String get dictionStop;
+
+  /// No description provided for @dictionPrevious.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précédente'**
+  String get dictionPrevious;
+
+  /// No description provided for @dictionNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivante'**
+  String get dictionNext;
+
+  /// No description provided for @dictionFinish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer'**
+  String get dictionFinish;
+
+  /// No description provided for @meKicker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moi'**
+  String get meKicker;
+
+  /// No description provided for @meHeadlineStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta voix '**
+  String get meHeadlineStart;
+
+  /// No description provided for @meHeadlineWord.
+  ///
+  /// In fr, this message translates to:
+  /// **'progresse'**
+  String get meHeadlineWord;
+
+  /// No description provided for @meHeadlineEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'.'**
+  String get meHeadlineEnd;
+
+  /// No description provided for @meReaderLevel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecteur {level}'**
+  String meReaderLevel(String level);
+
+  /// No description provided for @meMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'environ {count} min à voix haute'**
+  String meMinutes(int count);
+
+  /// No description provided for @meFirstSpeech.
+  ///
+  /// In fr, this message translates to:
+  /// **'ton premier discours t\'attend'**
+  String get meFirstSpeech;
+
+  /// No description provided for @meStatSpeeches.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discours lus'**
+  String get meStatSpeeches;
+
+  /// No description provided for @meStatTwisters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrases travaillées'**
+  String get meStatTwisters;
+
+  /// No description provided for @meStatOutOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'sur {total}'**
+  String meStatOutOf(int total);
+
+  /// No description provided for @meTabFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get meTabFavorites;
+
+  /// No description provided for @meTabRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lus'**
+  String get meTabRead;
+
+  /// No description provided for @meLibraryLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma bibliothèque'**
+  String get meLibraryLabel;
+
+  /// No description provided for @meFavoritesEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de favori'**
+  String get meFavoritesEmptyTitle;
+
+  /// No description provided for @meFavoritesEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche le cœur d\'un discours pour le garder sous la main.'**
+  String get meFavoritesEmptyBody;
+
+  /// No description provided for @meReadEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien de lu pour l\'instant'**
+  String get meReadEmptyTitle;
+
+  /// No description provided for @meReadEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lis un discours jusqu\'au bout pour le retrouver ici.'**
+  String get meReadEmptyBody;
+
+  /// No description provided for @meTeleprompterTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon prompteur'**
+  String get meTeleprompterTitle;
+
+  /// No description provided for @meTeleprompterPreview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu en direct'**
+  String get meTeleprompterPreview;
+
+  /// No description provided for @meTextSize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille du texte'**
+  String get meTextSize;
+
+  /// No description provided for @meTextSizeNormal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Normale'**
+  String get meTextSizeNormal;
+
+  /// No description provided for @meTextSizeLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grande'**
+  String get meTextSizeLarge;
+
+  /// No description provided for @meTextSizeXLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Très grande'**
+  String get meTextSizeXLarge;
+
+  /// No description provided for @meMarks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marques de lecture'**
+  String get meMarks;
+
+  /// No description provided for @meMarksBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pauses, souffles et mots forts'**
+  String get meMarksBody;
+
+  /// No description provided for @meLevelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon niveau'**
+  String get meLevelTitle;
+
+  /// No description provided for @meLevelNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'1er niveau proposé'**
+  String get meLevelNote;
+
+  /// No description provided for @meAppearanceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apparence'**
+  String get meAppearanceTitle;
+
+  /// No description provided for @meThemeLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get meThemeLight;
+
+  /// No description provided for @meThemeDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
+  String get meThemeDark;
+
+  /// No description provided for @mePrivacyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout reste sur ton téléphone'**
+  String get mePrivacyTitle;
+
+  /// No description provided for @mePrivacyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de compte, pas de publicité.'**
+  String get mePrivacyBody;
+
+  /// No description provided for @meWipe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer mes données'**
+  String get meWipe;
+
+  /// No description provided for @meWipeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer tes données ?'**
+  String get meWipeTitle;
+
+  /// No description provided for @meWipeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes discours lus, tes phrases travaillées, tes favoris et tes réglages seront effacés. C\'est définitif.'**
+  String get meWipeBody;
+
+  /// No description provided for @meWipeConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get meWipeConfirm;
+
+  /// No description provided for @meWipeCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get meWipeCancel;
+
+  /// No description provided for @meWipeDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données effacées'**
+  String get meWipeDone;
+
+  /// No description provided for @meFooter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elokent · version MVP'**
+  String get meFooter;
 }
 
 class _AppLocalizationsDelegate

@@ -1,41 +1,17 @@
-import 'package:elokent/app.dart';
 import 'package:elokent/core/domain/models.dart';
 import 'package:elokent/core/widgets/elokent_floating_nav.dart';
 import 'package:elokent/features/speeches/presentation/speech_widgets.dart';
 import 'package:elokent/features/teleprompter/presentation/teleprompter_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'support/memory_store.dart';
-
-Future<MemoryStore> launch(WidgetTester tester) async {
-  tester.view.physicalSize = const Size(390, 844);
-  tester.view.devicePixelRatio = 1.0;
-  addTearDown(tester.view.reset);
-  final store = MemoryStore(preferences: const Preferences());
-  final overrides = (await tester.runAsync(() => testOverrides(store)))!;
-  await tester.pumpWidget(
-    ProviderScope(overrides: overrides, child: const ElokentApp()),
-  );
-  await tester.pumpAndSettle();
-  return store;
-}
-
-/// Amène l'élément au milieu de l'écran (hors de la barre flottante), puis
-/// le touche.
-Future<void> tapVisible(WidgetTester tester, Finder finder) async {
-  await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
-  await tester.pumpAndSettle();
-  await tester.tap(finder);
-  await tester.pumpAndSettle();
-}
+import 'support/app_harness.dart';
 
 void main() {
   testWidgets('trois onglets, catalogue en français par défaut', (
     tester,
   ) async {
-    await launch(tester);
+    await launchApp(tester);
 
     expect(find.byType(ElokentFloatingNav), findsOneWidget);
     expect(find.bySemanticsLabel('Discours'), findsWidgets);
@@ -47,11 +23,11 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Diction'));
     await tester.pumpAndSettle();
-    expect(find.text('Virelangues & Diction'), findsOneWidget);
+    expect(find.text('DICTION'), findsOneWidget);
   });
 
   testWidgets('langue et filtres réduisent la liste', (tester) async {
-    await launch(tester);
+    await launchApp(tester);
 
     await tapVisible(tester, find.text('Tout'));
     expect(find.text('66 discours'), findsOneWidget);
@@ -74,7 +50,7 @@ void main() {
   testWidgets('du catalogue au prompteur, puis discours marqué lu', (
     tester,
   ) async {
-    final store = await launch(tester);
+    final store = await launchApp(tester);
 
     await tester.tap(find.text('Lire maintenant'));
     await tester.pumpAndSettle();
@@ -101,7 +77,7 @@ void main() {
   testWidgets('page Orateurs : recherche, puis fiche et ses discours', (
     tester,
   ) async {
-    await launch(tester);
+    await launchApp(tester);
 
     await tapVisible(tester, find.text('Tout voir'));
     expect(find.text('51 orateurs'), findsOneWidget);
@@ -117,7 +93,7 @@ void main() {
   });
 
   testWidgets('favori enregistré depuis une carte', (tester) async {
-    final store = await launch(tester);
+    final store = await launchApp(tester);
 
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -500));
     await tester.pumpAndSettle();

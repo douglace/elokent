@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:elokent/core/data/local_providers.dart';
 import 'package:elokent/core/data/local_store.dart';
 import 'package:elokent/core/domain/models.dart';
+import 'package:elokent/features/diction/data/diction_providers.dart';
 import 'package:elokent/features/speeches/data/catalog_providers.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,6 +31,13 @@ class MemoryStore extends LocalStore {
       sessions.values.toList();
 
   @override
+  Future<void> clearUserData() async {
+    sessions.clear();
+    favorites.clear();
+    preferences = const Preferences();
+  }
+
+  @override
   Future<void> addFavorite(String id) async => favorites.add(id);
 
   @override
@@ -50,8 +58,10 @@ class DiskBundle extends CachingAssetBundle {
 /// Substitutions communes : stockage en mémoire et catalogue préchargé.
 Future<List<Override>> testOverrides(LocalStore store) async {
   final catalog = await loadCatalog(DiskBundle());
+  final twisters = await loadTongueTwisters(DiskBundle());
   return [
     localStoreProvider.overrideWithValue(store),
     catalogProvider.overrideWith((_) => catalog),
+    tongueTwistersProvider.overrideWith((_) => twisters),
   ];
 }
