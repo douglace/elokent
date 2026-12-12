@@ -6,6 +6,7 @@ import '../../../core/theme/elokent_theme.dart';
 import '../../../core/widgets/elokent_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/eloquence_markup_parser.dart';
+import 'eloquence_text.dart';
 
 /// Aperçu fonctionnel du téléprompteur (thème sombre dédié selon la charte officielle).
 class TeleprompterScreen extends StatefulWidget {
@@ -14,11 +15,22 @@ class TeleprompterScreen extends StatefulWidget {
     required this.title,
     required this.author,
     required this.content,
+    this.initialWpm = 135,
+    this.initialFontSize = 28,
+    this.initialShowMarkers = true,
+    this.onFinished,
   });
 
   final String title;
   final String author;
   final String content;
+  final int initialWpm;
+  final double initialFontSize;
+  final bool initialShowMarkers;
+
+  /// Appelé une fois, quand le texte a défilé jusqu'au bout, avec le temps
+  /// de lecture effectif en secondes.
+  final ValueChanged<int>? onFinished;
 
   @override
   State<TeleprompterScreen> createState() => _TeleprompterScreenState();
@@ -31,10 +43,12 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
   late final List<EloquenceBlock> _blocks;
 
   bool _isPlaying = false;
-  bool _showMarkers = true;
+  late bool _showMarkers = widget.initialShowMarkers;
   bool _useSerif = false;
-  int _wpm = 135;
-  double _fontSize = 28;
+  late int _wpm = widget.initialWpm.clamp(80, 200);
+  double _activeSeconds = 0;
+  bool _finished = false;
+  late double _fontSize = widget.initialFontSize.clamp(20, 48);
   Duration? _lastTick;
 
   @override
@@ -51,6 +65,7 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
     if (previous == null) return;
 
     final dtSeconds = (elapsed - previous).inMicroseconds / 1e6;
+    _activeSeconds += dtSeconds;
     // Vitesse verticale calibrée proportionnellement au réglage MPM et à la taille du texte.
     final pixelsPerSecond = (_wpm / 135.0) * (_fontSize * 1.45);
     final maxScroll = _scrollController.position.maxScrollExtent;
@@ -60,6 +75,10 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
     _scrollController.jumpTo(nextOffset);
     if (nextOffset >= maxScroll) {
       _togglePlay(forcePlay: false);
+      if (!_finished) {
+        _finished = true;
+        widget.onFinished?.call(_activeSeconds.round());
+      }
     }
   }
 
@@ -133,8 +152,7 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
               actions: [
                 IconButton(
                   tooltip: l10n.teleprompterMarkers,
-                  onPressed: () =>
-                      setState(() => _showMarkers = !_showMarkers),
+                  onPressed: () => setState(() => _showMarkers = !_showMarkers),
                   icon: Icon(
                     _showMarkers
                         ? Icons.visibility_rounded
@@ -179,15 +197,13 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
                       24,
                       MediaQuery.sizeOf(darkContext).height * 0.55,
                     ),
-                    children: _blocks
-                        .map(
-                          (block) => _buildBlock(
-                            darkContext,
-                            block,
-                            baseTextStyle,
-                          ),
-                        )
-                        .toList(),
+                    children: [
+                      EloquenceText(
+                        blocks: _blocks,
+                        style: baseTextStyle,
+                        showMarkers: _showMarkers,
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -197,9 +213,7 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
                 decoration: BoxDecoration(
                   color: palette.surface,
-                  border: Border(
-                    top: BorderSide(color: palette.border),
-                  ),
+                  border: Border(top: BorderSide(color: palette.border)),
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -208,9 +222,7 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
                       children: [
                         Text(
                           l10n.teleprompterWpmLabel(_wpm),
-                          style: Theme.of(darkContext)
-                              .textTheme
-                              .labelLarge
+                          style: Theme.of(darkContext).textTheme.labelLarge
                               ?.copyWith(
                                 color: palette.brand,
                                 fontFeatures: const [
@@ -245,15 +257,17 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 16,
+                      runSpacing: 8,
                       children: [
                         OutlinedButton.icon(
                           onPressed: _reset,
                           icon: const Icon(Icons.replay_rounded),
                           label: Text(l10n.teleprompterReset),
                         ),
-                        const SizedBox(width: 16),
                         ElokentPrimaryButton(
                           onPressed: _togglePlay,
                           icon: _isPlaying
@@ -271,92 +285,6 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
             ),
           );
         },
-      ),
-    );
-  }
-
-  Widget _buildBlock(
-    BuildContext context,
-    EloquenceBlock block,
-    TextStyle baseTextStyle,
-  ) {
-    final palette = context.elokentColors;
-    if (block is ToneNoteBlock) {
-      if (!_showMarkers) return const SizedBox.shrink();
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 16, top: 8),
-        child: Text(
-          'Ton : ${block.note}',
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: palette.brand,
-                fontStyle: FontStyle.italic,
-              ),
-        ),
-      );
-    }
-
-    final paragraph = block as ParagraphBlock;
-    final spans = <InlineSpan>[];
-
-    for (final token in paragraph.tokens) {
-      switch (token.type) {
-        case EloquenceTokenType.text:
-          spans.add(TextSpan(text: token.text));
-        case EloquenceTokenType.emphasis:
-          spans.add(
-            TextSpan(
-              text: token.text,
-              style: _showMarkers
-                  ? TextStyle(
-                      color: palette.accent,
-                      fontWeight: FontWeight.w800,
-                    )
-                  : null,
-            ),
-          );
-        case EloquenceTokenType.pause:
-          if (_showMarkers) {
-            spans.add(_markerSpan('Pause', palette.brand));
-          }
-        case EloquenceTokenType.silence:
-          if (_showMarkers) {
-            spans.add(_markerSpan('Silence', palette.brand));
-          }
-        case EloquenceTokenType.breath:
-          if (_showMarkers) {
-            spans.add(_markerSpan('Respire', palette.success));
-          }
-      }
-    }
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 24),
-      child: RichText(
-        text: TextSpan(style: baseTextStyle, children: spans),
-      ),
-    );
-  }
-
-  InlineSpan _markerSpan(String label, Color color) {
-    return WidgetSpan(
-      alignment: PlaceholderAlignment.middle,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 5),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.16),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: color.withValues(alpha: 0.45)),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontFamily: ElokentTheme.bodyFontFamily,
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: color,
-          ),
-        ),
       ),
     );
   }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Valide les contenus éditoriaux de content/<lang>/ (discours, citations,
-astuces, exercices). Utilisé par la CI ; l'import en base sera assuré par un
+astuces, exercices) et le référentiel des orateurs content/orators.json. Utilisé par la CI ; l'import en base sera assuré par un
 seeder Laravel (voir docs/superpowers/specs/2026-12-09-backend-laravel-design.md).
 
 Usage :
@@ -42,6 +42,69 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TAG_RE = re.compile(r"\[([a-z]+)\]")
 ALLOWED_INLINE_TAGS = {"pause", "silence", "respire"}
 DEFAULT_WPM = 135
+MIN_TONGUE_TWISTERS_PER_LEVEL = 6
+REFERENCE_LANG = "fr"  # seule langue qui doit fournir tous les fichiers
+ORATORS_PATH = CONTENT_DIR / "orators.json"
+
+VALID_THEMES = {
+    "liberté", "justice", "paix", "égalité", "éducation", "indépendance",
+    "courage", "démocratie", "droits des femmes", "abolition",
+    "science et progrès", "humanité",
+}
+VALID_REGIONS = {"Europe", "Afrique", "Amériques", "Asie", "Océanie"}
+VALID_ROLES = {
+    "chef d'État", "parlementaire", "militant",
+    "penseur ou scientifique", "chef militaire ou religieux",
+}
+# Domaine public strict : 70 ans après la mort (année courante 2026).
+# Un orateur mort plus tard n'est accepté que si license_basis le justifie
+# explicitement par la « règle de la durée la plus courte » (pays hors UE).
+PD_LAST_DEATH_YEAR = 1955
+SHORTER_TERM_MARKER = "durée la plus courte"
+DATE_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+# Fourchettes de longueur conseillées par niveau (avertissement seulement).
+LEVEL_WORDS = {
+    "beginner": (40, 140),
+    "intermediate": (120, 260),
+    "advanced": (240, 460),
+    "expert": (300, 720),
+}
+
+
+def validate_orators() -> tuple[list[str], dict[str, dict[str, Any]]]:
+    """Valide content/orators.json (facultatif) et renvoie les orateurs par slug."""
+    errors: list[str] = []
+    if not ORATORS_PATH.exists():
+        return errors, {}
+    try:
+        loaded = json.loads(ORATORS_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"[orators.json] JSON invalide : {exc}"], {}
+    if not isinstance(loaded, list):
+        return ["[orators.json] doit contenir un tableau JSON."], {}
+
+    orators: dict[str, dict[str, Any]] = {}
+    for idx, item in enumerate(loaded):
+        prefix = f"[orators.json#{idx}]"
+        slug = item.get("slug", "")
+        if not SLUG_RE.match(slug):
+            errors.append(f"{prefix} slug invalide : {slug!r}")
+        elif slug in orators:
+            errors.append(f"{prefix} slug en doublon : {slug!r}")
+        for field in ("name", "country", "bio"):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                errors.append(f"{prefix} champ obligatoire vide : {field}")
+        born, died = item.get("born"), item.get("died")
+        if not isinstance(born, int):
+            errors.append(f"{prefix} born doit être une année (entier)")
+        if died is not None and not isinstance(died, int):
+            errors.append(f"{prefix} died doit être une année (entier) ou null")
+        if item.get("region") not in VALID_REGIONS:
+            errors.append(f"{prefix} region invalide : {item.get('region')!r}")
+        if item.get("role") not in VALID_ROLES:
+            errors.append(f"{prefix} role invalide : {item.get('role')!r}")
+        orators[slug] = item
+    return errors, orators
 
 
 def count_spoken_words(content: str) -> int:
@@ -56,15 +119,20 @@ def count_spoken_words(content: str) -> int:
     return len(words)
 
 
-def validate_language_dir(lang_dir: Path) -> tuple[list[str], dict[str, list[dict[str, Any]]]]:
+def validate_language_dir(
+    lang_dir: Path,
+    orators: dict[str, dict[str, Any]],
+    warnings: list[str],
+) -> tuple[list[str], dict[str, list[dict[str, Any]]]]:
     errors: list[str] = []
     lang = lang_dir.name
     data: dict[str, list[dict[str, Any]]] = {}
 
-    for name in ("speeches", "quotes", "tips", "exercises"):
+    for name in ("speeches", "quotes", "tips", "exercises", "tongue_twisters"):
         path = lang_dir / f"{name}.json"
         if not path.exists():
-            errors.append(f"[{lang}] Fichier manquant : {path}")
+            if name == "speeches" or lang == REFERENCE_LANG:
+                errors.append(f"[{lang}] Fichier manquant : {path}")
             data[name] = []
             continue
         try:
@@ -113,6 +181,43 @@ def validate_language_dir(lang_dir: Path) -> tuple[list[str], dict[str, list[dic
         wc = count_spoken_words(content)
         if wc == 0:
             errors.append(f"{prefix} aucun mot détecté dans content")
+
+        # Champs « grands orateurs » (facultatifs, contrôlés s'ils sont présents)
+        orator_slug = item.get("orator")
+        orator = None
+        if orator_slug is not None:
+            orator = orators.get(orator_slug)
+            if orator is None:
+                errors.append(f"{prefix} orator introuvable dans orators.json : {orator_slug!r}")
+        date = item.get("date")
+        if date is not None and (not isinstance(date, str) or not DATE_RE.match(date)):
+            errors.append(f"{prefix} date invalide (AAAA, AAAA-MM ou AAAA-MM-JJ) : {date!r}")
+        themes = item.get("themes")
+        if themes is not None:
+            if not isinstance(themes, list) or not (1 <= len(themes) <= 3):
+                errors.append(f"{prefix} themes doit contenir 1 à 3 éléments")
+            else:
+                for theme in themes:
+                    if theme not in VALID_THEMES:
+                        errors.append(f"{prefix} thème inconnu : {theme!r}")
+        if item.get("license") == "Public Domain":
+            for field in ("source_url", "license_basis"):
+                if not isinstance(item.get(field), str) or not item[field].strip():
+                    errors.append(f"{prefix} {field} obligatoire pour un texte du domaine public")
+            if orator_slug is None:
+                errors.append(f"{prefix} orator obligatoire pour un texte du domaine public")
+            died = (orator or {}).get("died")
+            basis = item.get("license_basis") or ""
+            if isinstance(died, int) and died > PD_LAST_DEATH_YEAR and SHORTER_TERM_MARKER not in basis:
+                errors.append(
+                    f"{prefix} orateur mort en {died} : pas dans le domaine public en France "
+                    f"sans justification « {SHORTER_TERM_MARKER} » dans license_basis"
+                )
+        low_high = LEVEL_WORDS.get(item.get("level"))
+        if low_high and orator_slug is not None and not (low_high[0] <= wc <= low_high[1]):
+            warnings.append(
+                f"{prefix} {wc} mots, hors de la fourchette conseillée {low_high} pour {item.get('level')}"
+            )
         item["_word_count"] = wc
         item["_estimated_seconds"] = max(15, round(wc / DEFAULT_WPM * 60))
 
@@ -178,6 +283,42 @@ def validate_language_dir(lang_dir: Path) -> tuple[list[str], dict[str, list[dic
         if not isinstance(item.get("config"), dict):
             errors.append(f"{prefix} config doit être un objet JSON")
 
+    # 5. Validation des phrases difficiles (diction)
+    tw_slugs: set[str] = set()
+    for idx, item in enumerate(data["tongue_twisters"]):
+        prefix = f"[{lang}/tongue_twisters.json#{idx}]"
+        slug = item.get("slug", "")
+        if not SLUG_RE.match(slug):
+            errors.append(f"{prefix} slug invalide : {slug!r}")
+        elif slug in tw_slugs:
+            errors.append(f"{prefix} slug en doublon : {slug!r}")
+        tw_slugs.add(slug)
+        if item.get("language") != lang:
+            errors.append(f"{prefix} language incohérent")
+        if item.get("level") not in VALID_LEVELS:
+            errors.append(f"{prefix} level invalide : {item.get('level')!r}")
+        for field in ("text", "focus", "tip"):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                errors.append(f"{prefix} champ obligatoire vide : {field}")
+        segments = item.get("segments")
+        if (
+            not isinstance(segments, list)
+            or len(segments) < 2
+            or not all(isinstance(seg, str) and seg.strip() for seg in segments)
+        ):
+            errors.append(f"{prefix} segments doit lister au moins 2 morceaux non vides")
+        elif "".join(segments).replace(" ", "") != str(item.get("text", "")).replace(" ", ""):
+            # Mis bout à bout, les segments doivent redonner la phrase.
+            errors.append(f"{prefix} les segments ne redonnent pas le texte")
+    if lang == REFERENCE_LANG:
+        for level in sorted(VALID_LEVELS):
+            count = sum(1 for item in data["tongue_twisters"] if item.get("level") == level)
+            if count < MIN_TONGUE_TWISTERS_PER_LEVEL:
+                errors.append(
+                    f"[{lang}/tongue_twisters.json] niveau {level} : {count} phrase(s), "
+                    f"minimum {MIN_TONGUE_TWISTERS_PER_LEVEL}"
+                )
+
     return errors, data
 
 
@@ -187,13 +328,17 @@ def main() -> int:
         print("Erreur : aucun dossier de langue trouvé dans content/", file=sys.stderr)
         return 1
 
-    all_errors: list[str] = []
+    all_errors, orators = validate_orators()
+    warnings: list[str] = []
     all_data: dict[str, dict[str, list[dict[str, Any]]]] = {}
 
     for lang_dir in lang_dirs:
-        errors, dataset = validate_language_dir(lang_dir)
+        errors, dataset = validate_language_dir(lang_dir, orators, warnings)
         all_errors.extend(errors)
         all_data[lang_dir.name] = dataset
+
+    for warn in warnings:
+        print(f"  ! {warn}")
 
     if all_errors:
         print("Erreurs de validation détectées :", file=sys.stderr)
@@ -205,10 +350,12 @@ def main() -> int:
     total_quotes = sum(len(d["quotes"]) for d in all_data.values())
     total_tips = sum(len(d["tips"]) for d in all_data.values())
     total_exercises = sum(len(d["exercises"]) for d in all_data.values())
+    total_twisters = sum(len(d["tongue_twisters"]) for d in all_data.values())
     print(
         f"Validation réussie ({len(all_data)} langue(s)) : "
         f"{total_speeches} discours, {total_quotes} citations, "
-        f"{total_tips} astuces, {total_exercises} exercices."
+        f"{total_tips} astuces, {total_exercises} exercices, "
+        f"{total_twisters} phrases difficiles, {len(orators)} orateurs."
     )
 
     return 0

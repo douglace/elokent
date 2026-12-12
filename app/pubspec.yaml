@@ -44,6 +44,7 @@ dependencies:
   sqflite: ^2.4.2
   sqlite3: 2.9.4
   web: ^1.1.1
+  url_launcher: ^6.3.1
 
 dev_dependencies:
   flutter_test:
@@ -71,6 +72,9 @@ flutter:
   assets:
     - assets/fonts/OFL-Fredoka.txt
     - assets/fonts/OFL-Nunito.txt
+    - assets/content/
+    - assets/content/fr/
+    - assets/content/en/
 
   fonts:
     - family: Fredoka

@@ -2,6 +2,8 @@
 
 Tous les contenus publics d'Elokent (discours, citations, astuces, exercices) sont versionnés dans le dossier [`content/`](../content/) par code de langue ISO 639-1 (ex. `content/fr/`).
 
+Le référentiel des orateurs, commun à toutes les langues, est dans [`content/orators.json`](../content/orators.json). Seul `content/fr/` doit fournir tous les fichiers ; une autre langue (ex. `content/en/` pour les discours en VO) peut ne contenir que `speeches.json`.
+
 Cela permet à la communauté de proposer de nouveaux contenus par simple **Pull Request** sur GitHub.
 
 ---
@@ -29,6 +31,8 @@ On croit souvent que l'éloquence consiste à parler **vite** [pause] et à remp
 
 ---
 
+> **Copie embarquée dans l'app** : Flutter ne lit que `app/assets/content/`. Après toute modification de `content/orators.json` ou d'un `speeches.json`, lancer `python3 scripts/content/sync_app_assets.py`. La CI échoue si la copie est périmée.
+
 ## 2. Structure des fichiers `content/<lang>/`
 
 ### 2.1 Discours — `content/fr/speeches.json`
@@ -46,10 +50,73 @@ Un tableau JSON d'objets respectant les champs suivants :
 | `content` | `string` | Oui | Texte du discours avec balises d'éloquence optionnelles |
 | `focus_skills` | `string[]` | Oui | 1 à 4 compétences travaillées (ex. `["Silences", "Anaphore"]`) |
 | `license` | `string` | Oui | `"Public Domain"` ou `"CC BY-SA 4.0"` |
+| `recommended_wpm` | `int` | Non | Vitesse de départ du prompteur (80 – 200). À défaut : 110 / 125 / 140 / 155 MPM selon le niveau |
+| `title_fr` | `string` | Non | Traduction française du titre (discours en VO) |
+| `orator` | `string` | Non* | Slug d'un orateur de `content/orators.json` |
+| `date` | `string` | Non | Date du discours : `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`. L'époque affichée se calcule à partir d'elle |
+| `place` | `string` | Non | Lieu et assemblée (ex. `"Paris, Assemblée nationale législative"`) |
+| `themes` | `string[]` | Non | 1 à 3 thèmes parmi : `liberté`, `justice`, `paix`, `égalité`, `éducation`, `indépendance`, `courage`, `démocratie`, `droits des femmes`, `abolition`, `science et progrès`, `humanité` |
+| `license_basis` | `string` | Non* | Pourquoi le texte est libre (ex. `"Auteur mort en 1885"`) |
+| `source_label` | `string` | Non | Nom de la source (ex. `"Wikisource"`) |
+| `source_url` | `string` | Non* | Page d'où le texte a été copié |
+| `full_text_url` | `string` | Non | Texte intégral (lien « Texte intégral ») |
+| `excerpt` | `bool` | Non | `true` si le contenu est un extrait du discours |
 
-> Les champs `word_count` et `estimated_seconds` sont calculés automatiquement à l'import (hors balises) sur la base de 135 MPM.
+\* Obligatoires quand `license` vaut `"Public Domain"`.
 
-### 2.2 Citations — `content/fr/quotes.json`
+#### Règle des discours du domaine public
+- **Auteur mort avant le 1er janvier 1956** (70 ans en France en 2026), sans prorogation de guerre active. Pour une œuvre d'un pays hors UE, la durée du pays d'origine s'applique si elle est plus courte : `license_basis` doit alors contenir « durée la plus courte » (le validateur refuse sinon tout orateur mort après 1955).
+- **Transcription réutilisable** (Wikisource, Avalon Project, publication officielle). Pas de Gallica (réutilisation commerciale sous licence BnF), ni d'édition moderne annotée.
+- **Texte de l'orateur intact** : coupures marquées `[…]`, didascalies d'époque retirées. Les balises de lecture ajoutées relèvent d'Elokent (CC BY-SA 4.0).
+- **Longueur conseillée de l'extrait** (avertissement du validateur) : Débutant 60 – 130 mots, Intermédiaire 130 – 250, Avancé 250 – 450, Expert 450 – 700 (ou langue ancienne).
+- Chaque ajout est consigné dans le [registre des grands orateurs](content/recherche-grands-orateurs.md).
+
+### 2.1 bis Orateurs — `content/orators.json`
+
+| Champ | Type | Obligatoire | Description |
+| :--- | :--- | :---: | :--- |
+| `slug` | `string` | Oui | Identifiant unique (ex. `victor-hugo`) |
+| `name` | `string` | Oui | Nom d'usage |
+| `born` / `died` | `int` | Oui / Non | Années de naissance et de mort |
+| `country` | `string` | Oui | Pays (en français) |
+| `region` | `enum` | Oui | `"Europe"` \| `"Afrique"` \| `"Amériques"` \| `"Asie"` \| `"Océanie"` |
+| `role` | `enum` | Oui | `"chef d'État"` \| `"parlementaire"` \| `"militant"` \| `"penseur ou scientifique"` \| `"chef militaire ou religieux"` |
+| `bio` | `string` | Oui | Deux phrases rédigées par Elokent (CC BY-SA 4.0) |
+
+Pas de portrait au MVP (droits des images) : l'app affiche un monogramme.
+
+> Les champs `word_count` et `estimated_seconds` sont calculés automatiquement à l'import (hors balises) sur la base de la vitesse conseillée.
+
+### 2.2 Phrases difficiles — `content/fr/tongue_twisters.json` (MVP)
+Un tableau JSON d'objets. Les virelangues de `exercises.json` (`type: "tongue_twister"`) migrent ici.
+
+| Champ | Type | Obligatoire | Description |
+| :--- | :--- | :---: | :--- |
+| `slug` | `string` | Oui | Identifiant unique |
+| `language` | `string` | Oui | Code langue (`"fr"`) |
+| `level` | `enum` | Oui | `"beginner"` \| `"intermediate"` \| `"advanced"` \| `"expert"` |
+| `text` | `string` | Oui | La phrase telle qu'elle s'écrit |
+| `segments` | `string[]` | Oui | Découpage pour la lecture guidée (syllabes ou groupes), dans l'ordre ; leur concaténation avec espaces redonne `text` à la ponctuation près |
+| `focus` | `string` | Oui | Son travaillé (ex. `"S / CH"`, `"R"`, `"T / K"`) |
+| `tip` | `string` | Oui | Astuce de prononciation (1 à 2 phrases) |
+| `source` | `string` | Non | Origine (ex. `"Traditionnel"`) |
+
+```json
+{
+  "slug": "chaussettes-archiduchesse",
+  "language": "fr",
+  "level": "beginner",
+  "text": "Les chaussettes de l'archiduchesse sont-elles sèches, archi-sèches ?",
+  "segments": ["Les", "chau", "ssettes", "de", "l'ar", "chi", "du", "chesse", "sont", "-elles", "sè", "ches,", "ar", "chi", "-sè", "ches ?"],
+  "focus": "S / CH",
+  "tip": "Commence lentement en exagérant l'ouverture des lèvres, puis accélère au troisième tour.",
+  "source": "Traditionnel"
+}
+```
+
+> **Post-MVP** : les citations (2.3), les astuces (2.4) et les exercices (2.5) restent versionnés mais ne sont pas affichés dans l'application au lancement (voir [MVP.md](MVP.md)).
+
+### 2.3 Citations — `content/fr/quotes.json` (post-MVP)
 | Champ | Type | Obligatoire | Description |
 | :--- | :--- | :---: | :--- |
 | `slug` | `string` | Oui | Identifiant unique |
@@ -59,7 +126,7 @@ Un tableau JSON d'objets respectant les champs suivants :
 | `theme` | `string` | Oui | Ex. `"Parole & Silence"`, `"Courage"`, `"Persévérance"`, `"Sagesse"`, `"Leadership"` |
 | `default_tone` | `string` | Oui | Intention conseillée pour le mode *Déclamer* (ex. `"Solennel"`, `"Chaleureux"`, `"Convaincant"`) |
 
-### 2.3 Astuces — `content/fr/tips.json`
+### 2.4 Astuces — `content/fr/tips.json` (post-MVP)
 | Champ | Type | Obligatoire | Description |
 | :--- | :--- | :---: | :--- |
 | `slug` | `string` | Oui | Identifiant unique |
@@ -71,7 +138,7 @@ Un tableau JSON d'objets respectant les champs suivants :
 | `read_minutes` | `int` | Oui | Temps de lecture estimé (1 à 5) |
 | `related_speech_slugs` | `string[]` | Non | Liste de `slug` de discours pour pratiquer immédiatement |
 
-### 2.4 Exercices — `content/fr/exercises.json`
+### 2.5 Exercices — `content/fr/exercises.json` (post-MVP)
 | Champ | Type | Obligatoire | Description |
 | :--- | :--- | :---: | :--- |
 | `slug` | `string` | Oui | Identifiant unique |

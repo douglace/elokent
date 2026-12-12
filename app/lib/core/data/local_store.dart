@@ -110,6 +110,15 @@ class LocalStore {
     await _save('preferences', 'profile', value.toJson());
   }
 
+  /// Efface l'activité (séances, favoris) et remet les préférences par
+  /// défaut. L'onboarding n'est pas rejoué.
+  Future<void> clearUserData() async {
+    final database = await _database();
+    await database.execute('DELETE FROM sessions');
+    await database.execute('DELETE FROM favorites');
+    await savePreferences(const Preferences());
+  }
+
   Future<void> saveSession(PracticeSession value) =>
       _save('sessions', value.id, value.toJson());
   Future<List<PracticeSession>> listSessions() =>

@@ -1,171 +1,165 @@
 import 'package:elokent/app.dart';
-import 'package:elokent/core/data/local_providers.dart';
 import 'package:elokent/core/data/local_store.dart';
 import 'package:elokent/core/domain/models.dart';
 import 'package:elokent/core/router/app_router.dart';
+import 'package:elokent/features/speeches/data/catalog_providers.dart';
+import 'package:elokent/features/speeches/domain/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class MemoryPreferencesStore extends LocalStore {
-  Preferences? preferences;
-
-  @override
-  Future<Preferences?> loadPreferences() async => preferences;
-
-  @override
-  Future<void> savePreferences(Preferences value) async {
-    preferences = value;
-  }
-}
+import 'support/app_harness.dart';
+import 'support/memory_store.dart';
 
 Future<void> launch(WidgetTester tester, LocalStore store) async {
+  if (tester.view.physicalSize.width > 400) {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+  }
+  final overrides = (await tester.runAsync(() => testOverrides(store)))!;
   await tester.pumpWidget(
-    ProviderScope(
-      overrides: [localStoreProvider.overrideWithValue(store)],
-      child: const ElokentApp(),
-    ),
+    ProviderScope(overrides: overrides, child: const ElokentApp()),
   );
   await tester.pumpAndSettle();
 }
 
-Future<void> tapLabel(WidgetTester tester, String label) async {
-  final control = find.text(label);
-  await tester.ensureVisible(control);
-  await tester.pumpAndSettle();
-  await tester.tap(control);
-  await tester.pumpAndSettle();
-}
+Future<void> tapLabel(WidgetTester tester, String label) =>
+    tapVisible(tester, find.text(label));
+
+ProviderContainer containerOf(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(ElokentApp)));
+
+String location(WidgetTester tester) => containerOf(
+  tester,
+).read(appRouterProvider).routeInformationProvider.value.uri.path;
 
 void main() {
-  testWidgets('firstLaunchOffline', (tester) async {
-    await launch(tester, MemoryPreferencesStore());
+  testWidgets('premier lancement : bienvenue, sans compte', (tester) async {
+    await launch(tester, MemoryStore());
 
-    expect(find.text('Qu’aimerais-tu améliorer ?'), findsOneWidget);
-    expect(find.text('Aucun compte requis.'), findsOneWidget);
-    expect(find.byTooltip('Activer le thème sombre'), findsOneWidget);
+    expect(find.text('BIENVENUE SUR ELOKENT'), findsOneWidget);
+    expect(find.text('Vrais discours'), findsOneWidget);
+    expect(find.text('Passer'), findsOneWidget);
+    expect(find.bySemanticsLabel('Étape 1 sur 3'), findsOneWidget);
   });
 
-  testWidgets('onboardingSkipAccount', (tester) async {
-    final store = MemoryPreferencesStore();
+  testWidgets('parcours complet : niveau, thèmes et VO enregistrés', (
+    tester,
+  ) async {
+    final store = MemoryStore();
     await launch(tester, store);
 
+    await tapLabel(tester, 'Commencer');
+    // Sans niveau choisi, on ne peut pas continuer.
     await tapLabel(tester, 'Continuer');
+    expect(find.text('Lis une phrase à voix haute.'), findsOneWidget);
+
+    await tapLabel(tester, 'Avancé');
     await tapLabel(tester, 'Continuer');
-    await tapLabel(tester, 'Voir mon plan');
-    expect(find.text('Ton plan est prêt !'), findsOneWidget);
+    expect(find.text('C’est parti'), findsOneWidget);
+
+    await tapLabel(tester, 'Paix');
+    await tapLabel(tester, 'Courage');
+    expect(find.text('C’est parti · 2 thèmes'), findsOneWidget);
+    await tapLabel(tester, 'Courage');
+    expect(find.text('C’est parti · 1 thème'), findsOneWidget);
+    await tapLabel(tester, 'Discours en anglais (VO)');
     expect(store.preferences, isNull);
-    await tapLabel(tester, 'Commencer mon entraînement');
 
-    final container = ProviderScope.containerOf(
-      tester.element(find.byType(ElokentApp)),
-    );
+    await tapLabel(tester, 'C’est parti · 1 thème');
+    expect(location(tester), '/speeches');
+    expect(store.preferences!.initialLevel, Level.advanced);
+    expect(store.preferences!.themes, ['paix']);
+    expect(store.preferences!.originalVersion, isTrue);
+    // La VO activée ouvre le catalogue sur toutes les langues.
     expect(
-      container.read(appRouterProvider).routeInformationProvider.value.uri.path,
-      '/today',
+      containerOf(tester).read(speechFiltersProvider).language,
+      SpeechLanguage.all,
     );
-    expect(store.preferences?.dailyMinutes, 5);
-    expect(store.preferences?.initialLevel, Level.beginner);
-    expect(store.preferences?.goal, PracticeGoal.general);
-    expect(store.preferences?.theme, AppTheme.light);
   });
 
-  testWidgets('back and theme switch preserve choices before saving', (
+  testWidgets('Passer garde le niveau choisi et ignore le reste', (
     tester,
   ) async {
-    final store = MemoryPreferencesStore();
+    final store = MemoryStore();
     await launch(tester, store);
 
-    await tapLabel(tester, 'Améliorer ma diction');
+    await tapLabel(tester, 'Commencer');
+    await tapLabel(tester, 'Expert');
     await tapLabel(tester, 'Continuer');
+    await tapLabel(tester, 'Justice');
+    await tapLabel(tester, 'Passer');
+
+    expect(location(tester), '/speeches');
+    expect(store.preferences!.initialLevel, Level.expert);
+    expect(store.preferences!.themes, isEmpty);
+    expect(store.preferences!.originalVersion, isFalse);
+    expect(
+      containerOf(tester).read(speechFiltersProvider).language,
+      SpeechLanguage.fr,
+    );
+  });
+
+  testWidgets('Passer dès la bienvenue : niveau débutant', (tester) async {
+    final store = MemoryStore();
+    await launch(tester, store);
+    await tapLabel(tester, 'Passer');
+    expect(store.preferences!.initialLevel, Level.beginner);
+  });
+
+  testWidgets('Retour conserve les choix', (tester) async {
+    await launch(tester, MemoryStore());
+
+    await tapLabel(tester, 'Commencer');
     await tapLabel(tester, 'Intermédiaire');
-    await tester.tap(find.byTooltip('Activer le thème sombre'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Étape précédente'));
-    await tester.pumpAndSettle();
     await tapLabel(tester, 'Continuer');
+    await tapLabel(tester, 'Liberté');
+
+    await tester.tap(find.byTooltip('Retour'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Étape 2 sur 3'), findsOneWidget);
+    // Le retour système recule aussi d'une étape.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('BIENVENUE SUR ELOKENT'), findsOneWidget);
+    expect(find.byTooltip('Retour'), findsNothing);
+
+    await tapLabel(tester, 'Commencer');
     await tapLabel(tester, 'Continuer');
-    await tapLabel(tester, '15 min');
-    await tapLabel(tester, 'Voir mon plan');
-
-    expect(find.text('Améliorer ma diction'), findsOneWidget);
-    expect(find.text('Intermédiaire'), findsOneWidget);
-    expect(find.text('15 min'), findsOneWidget);
-    await tapLabel(tester, 'Commencer mon entraînement');
-
-    expect(store.preferences?.goal, PracticeGoal.diction);
-    expect(store.preferences?.initialLevel, Level.intermediate);
-    expect(store.preferences?.dailyMinutes, 15);
-    expect(store.preferences?.theme, AppTheme.dark);
-    expect(
-      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
-      ThemeMode.dark,
-    );
+    expect(find.text('C’est parti · 1 thème'), findsOneWidget);
   });
 
-  testWidgets('tap-to-edit on ready screen jumps back to chosen step', (
+  testWidgets('écran étroit, grand texte et animations réduites', (
     tester,
   ) async {
-    final store = MemoryPreferencesStore();
-    await launch(tester, store);
-
-    await tapLabel(tester, 'Continuer');
-    await tapLabel(tester, 'Continuer');
-    await tapLabel(tester, 'Voir mon plan');
-    expect(find.text('Ton plan est prêt !'), findsOneWidget);
-    expect(find.text('Ta première séance'), findsOneWidget);
-
-    await tapLabel(tester, 'Mieux m’exprimer');
-    expect(find.text('Qu’aimerais-tu améliorer ?'), findsOneWidget);
-    await tapLabel(tester, 'Gagner en confiance');
-    await tapLabel(tester, 'Continuer');
-    await tapLabel(tester, 'Continuer');
-    await tapLabel(tester, '10 min');
-    await tapLabel(tester, 'Voir mon plan');
-
-    expect(find.text('Gagner en confiance'), findsOneWidget);
-    expect(find.text('10 min'), findsOneWidget);
-    await tapLabel(tester, 'Commencer mon entraînement');
-
-    expect(store.preferences?.goal, PracticeGoal.confidence);
-    expect(store.preferences?.dailyMinutes, 10);
-  });
-
-  testWidgets('reduced motion and narrow mobile viewport complete cleanly', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(375, 812);
+    tester.view.physicalSize = const Size(320, 568);
     tester.view.devicePixelRatio = 1.0;
-    tester.view.viewPadding = const FakeViewPadding(top: 47, bottom: 34);
-    tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.view.reset);
-
-    final store = MemoryPreferencesStore();
-    await tester.pumpWidget(
-      MediaQuery(
-        data: const MediaQueryData(
-          size: Size(375, 812),
-          disableAnimations: true,
-        ),
-        child: ProviderScope(
-          overrides: [localStoreProvider.overrideWithValue(store)],
-          child: const ElokentApp(),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.text('Qu’aimerais-tu améliorer ?'), findsOneWidget);
-    await tapLabel(tester, 'Préparer un discours');
-    await tapLabel(tester, 'Continuer');
-    expect(find.text('Tu pars d’où ?'), findsOneWidget);
-    await tapLabel(tester, 'Continuer');
-    expect(find.text('Conseillé'), findsOneWidget);
-    await tapLabel(tester, 'Voir mon plan');
-    expect(find.text('Ton plan est prêt !'), findsOneWidget);
-    await tapLabel(tester, 'Commencer mon entraînement');
-
-    expect(store.preferences?.goal, PracticeGoal.speech);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    final store = MemoryStore();
+    await launch(tester, store);
     expect(tester.takeException(), isNull);
+
+    await tapLabel(tester, 'Commencer');
+    await tapLabel(tester, 'Débutant');
+    await tapLabel(tester, 'Continuer');
+    await tapLabel(tester, 'Science et progrès');
+    await tapLabel(tester, 'C’est parti · 1 thème');
+
+    expect(tester.takeException(), isNull);
+    expect(store.preferences!.themes, ['science et progrès']);
+  });
+
+  test('préférences enregistrées avant le lot 3 : relues sans thèmes', () {
+    final legacy = const Preferences().toJson()
+      ..remove('themes')
+      ..remove('originalVersion');
+    final preferences = Preferences.fromJson(legacy);
+    expect(preferences.themes, isEmpty);
+    expect(preferences.originalVersion, isFalse);
   });
 }

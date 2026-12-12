@@ -1,95 +1,105 @@
-import 'package:elokent/app.dart';
-import 'package:elokent/core/data/local_providers.dart';
 import 'package:elokent/core/domain/models.dart';
-import 'package:elokent/core/widgets/elokent_bottom_nav.dart';
+import 'package:elokent/core/widgets/elokent_floating_nav.dart';
+import 'package:elokent/features/speeches/presentation/speech_widgets.dart';
+import 'package:elokent/features/teleprompter/presentation/teleprompter_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/app_harness.dart';
+
 void main() {
-  testWidgets(
-    'ElokentApp renders 5 V2 navigation tabs and opens teleprompter',
-    (tester) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            preferencesProvider.overrideWith((_) async => const Preferences()),
-          ],
-          child: const ElokentApp(),
-        ),
-      );
-      expect(find.text('Parle. Ose. Progresse.'), findsOneWidget);
-      expect(find.text("Aujourd'hui"), findsNothing);
-      await tester.pump(const Duration(milliseconds: 350));
-      expect(find.text("Aujourd'hui"), findsNothing);
-      await tester.pumpAndSettle();
+  testWidgets('trois onglets, catalogue en français par défaut', (
+    tester,
+  ) async {
+    await launchApp(tester);
 
-      expect(find.text('elokent'), findsOneWidget);
-      expect(find.text('Parle. Ose. Progresse.'), findsOneWidget);
-      expect(find.text("Aujourd'hui"), findsOneWidget);
-      expect(find.text('Académie'), findsOneWidget);
-      expect(find.text('Studio'), findsOneWidget);
-      expect(find.text('Entraînement'), findsOneWidget);
-      expect(find.text('Progression'), findsOneWidget);
+    expect(find.byType(ElokentFloatingNav), findsOneWidget);
+    expect(find.bySemanticsLabel('Discours'), findsWidgets);
+    expect(find.bySemanticsLabel('Diction'), findsOneWidget);
+    expect(find.bySemanticsLabel('Moi'), findsOneWidget);
+    expect(find.text('Grands orateurs'), findsOneWidget);
+    expect(find.text('À LIRE MAINTENANT'), findsOneWidget);
+    expect(find.text('39 discours'), findsOneWidget);
 
-      await tester.tap(find.text('Commencer ma séance'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Diction'));
+    await tester.pumpAndSettle();
+    expect(find.text('DICTION'), findsOneWidget);
+  });
 
-      expect(find.text('Oser poser sa voix'), findsOneWidget);
-      expect(find.text('Lecture'), findsOneWidget);
-    },
-  );
+  testWidgets('langue et filtres réduisent la liste', (tester) async {
+    await launchApp(tester);
 
-  testWidgets(
-    'Bottom navigation keeps all 5 French labels single-line and inside bounds on narrow mobile screens',
-    (tester) async {
-      tester.view.physicalSize = const Size(375, 812);
-      tester.view.devicePixelRatio = 1.0;
-      tester.view.viewPadding = const FakeViewPadding(top: 47, bottom: 34);
-      tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
-      addTearDown(tester.view.reset);
+    await tapVisible(tester, find.text('Tout'));
+    expect(find.text('66 discours'), findsOneWidget);
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            preferencesProvider.overrideWith((_) async => const Preferences()),
-          ],
-          child: const ElokentApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Filtres'));
+    await tester.tap(find.text('Abolition'));
+    await tester.pumpAndSettle();
+    final button = find.textContaining('Voir ');
+    final shown = tester.widget<Text>(button).data!;
+    expect(shown, isNot('Voir 66 discours'));
+    await tester.tap(button);
+    await tester.pumpAndSettle();
 
-      final navRect = tester.getRect(find.byType(ElokentBottomNavBar));
-      expect(navRect.left, 0);
-      expect(navRect.right, 375);
+    expect(find.text(shown.replaceFirst('Voir ', '')), findsOneWidget);
+    expect(find.text('Filtres · 1'), findsOneWidget);
+    await tapVisible(tester, find.text('Tout effacer'));
+    expect(find.text('66 discours'), findsOneWidget);
+  });
 
-      const labels = [
-        "Aujourd'hui",
-        'Académie',
-        'Studio',
-        'Entraînement',
-        'Progression',
-      ];
-      final bottoms = <double>[];
-      for (final label in labels) {
-        final labelRect = tester.getRect(find.text(label));
-        expect(labelRect.left, greaterThanOrEqualTo(navRect.left));
-        expect(labelRect.right, lessThanOrEqualTo(navRect.right));
-        expect(labelRect.height, lessThanOrEqualTo(16));
-        expect(labelRect.bottom, lessThanOrEqualTo(navRect.bottom - 24));
-        bottoms.add(labelRect.bottom);
-      }
-      // Every label sits on the same baseline within 1 px.
-      expect(
-        bottoms.reduce((a, b) => a > b ? a : b) -
-            bottoms.reduce((a, b) => a < b ? a : b),
-        lessThanOrEqualTo(1.0),
-      );
+  testWidgets('du catalogue au prompteur, puis discours marqué lu', (
+    tester,
+  ) async {
+    final store = await launchApp(tester);
 
-      // Switching tabs works cleanly.
-      await tester.tap(find.text('Entraînement'));
-      await tester.pumpAndSettle();
-      expect(find.text('Virelangues & Diction'), findsOneWidget);
-    },
-  );
+    await tester.tap(find.text('Lire maintenant'));
+    await tester.pumpAndSettle();
+    expect(find.text('Oser poser sa voix'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Licence : CC BY-SA 4.0'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+
+    await tester.tap(find.text('Lire'));
+    await tester.pumpAndSettle();
+    final teleprompter = tester.widget<TeleprompterScreen>(
+      find.byType(TeleprompterScreen),
+    );
+    expect(teleprompter.initialWpm, 110);
+
+    teleprompter.onFinished!(42);
+    await tester.pumpAndSettle();
+    expect(store.sessions.values.single.sourceId, 'oser-poser-sa-voix');
+    expect(store.sessions.values.single.status, SessionStatus.completed);
+  });
+
+  testWidgets('page Orateurs : recherche, puis fiche et ses discours', (
+    tester,
+  ) async {
+    await launchApp(tester);
+
+    await tapVisible(tester, find.text('Tout voir'));
+    expect(find.text('51 orateurs'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'hugo');
+    await tester.pumpAndSettle();
+    expect(find.text('1 orateur'), findsOneWidget);
+
+    await tester.tap(find.text('Victor Hugo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ses discours'), findsOneWidget);
+    expect(find.byType(SpeechCard), findsWidgets);
+  });
+
+  testWidgets('favori enregistré depuis une carte', (tester) async {
+    final store = await launchApp(tester);
+
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -500));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Ajouter aux favoris').first);
+    await tester.pumpAndSettle();
+    expect(store.favorites, hasLength(1));
+    expect(find.byTooltip('Retirer des favoris'), findsOneWidget);
+  });
 }
