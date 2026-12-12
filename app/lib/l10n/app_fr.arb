@@ -1,31 +1,9 @@
 {
   "@@locale": "fr",
-  "appTitle": "Elokent",
-  "appTagline": "Parle. Ose. Progresse.",
-  "navToday": "Aujourd'hui",
-  "navAcademy": "Académie",
-  "navStudio": "Studio",
-  "navTraining": "Entraînement",
-  "navProgress": "Progression",
   "levelBeginner": "Débutant",
   "levelIntermediate": "Intermédiaire",
   "levelAdvanced": "Avancé",
   "levelExpert": "Expert",
-  "homeDailyRoutineTitle": "Routine 5 minutes",
-  "homeDailyRoutineSubtitle": "Ton objectif quotidien : {minutes} min de pratique orale.",
-  "homeQuoteOfTheDay": "Citation du jour",
-  "homeStartSession": "Commencer ma séance",
-  "academyTitle": "Académie",
-  "academySpeechesTab": "Discours",
-  "academyCultureTab": "Citations & Astuces",
-  "studioTitle": "Studio",
-  "studioSubtitle": "Rédige, importe et répète tes propres discours au téléprompteur.",
-  "studioOpenTeleprompter": "Ouvrir le téléprompteur",
-  "trainingTitle": "Entraînement",
-  "exercisesTongueTwisters": "Virelangues & Diction",
-  "exercisesBreathing": "Respiration & Souffle",
-  "exercisesImprovisation": "Improvisation chronométrée",
-  "progressTitle": "Progression",
   "teleprompterPlay": "Lecture",
   "teleprompterPause": "Pause",
   "teleprompterReset": "Recommencer",
@@ -38,125 +16,21 @@
       }
     }
   },
-  "onboardingGoal": "Ton objectif",
-  "onboardingGoalGeneral": "Mieux m’exprimer",
-  "onboardingGoalConfidence": "Gagner en confiance",
-  "onboardingGoalDiction": "Améliorer ma diction",
-  "onboardingGoalSpeech": "Préparer un discours",
-  "onboardingLevel": "Ton niveau",
-  "onboardingBeginner": "Débutant",
-  "onboardingIntermediate": "Intermédiaire",
   "onboardingStorageError": "Impossible d’accéder à tes préférences locales.",
   "onboardingSaveError": "Impossible d’enregistrer tes préférences. Réessaie.",
   "onboardingRetry": "Réessayer",
-  "onboardingMinutes": "{minutes} min",
-  "@onboardingMinutes": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "@homeDailyRoutineSubtitle": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
   "onboardingStorageInUse": "Elokent est ouvert dans un autre onglet. Ferme cet onglet, puis réessaie.",
-  "onboardingGoalQuestion": "Qu’aimerais-tu améliorer ?",
-  "onboardingGoalHint": "Choisis ce que tu veux travailler en premier.",
-  "onboardingLevelQuestion": "Tu pars d’où ?",
-  "onboardingLevelHint": "Choisis le niveau qui décrit le mieux ton expérience.",
-  "onboardingBeginnerHint": "Je veux apprendre les bases.",
-  "onboardingIntermediateHint": "J’ai déjà pratiqué et je veux progresser.",
-  "onboardingPaceQuestion": "Quel rythme te convient ?",
-  "onboardingPaceHint": "Combien de temps peux-tu consacrer à la pratique chaque jour ?",
-  "onboardingFiveMinutes": "Pour commencer en douceur.",
-  "onboardingTenMinutes": "Pour pratiquer un peu plus.",
-  "onboardingFifteenMinutes": "Pour prendre le temps d’approfondir.",
-  "onboardingBack": "Étape précédente",
-  "onboardingLight": "Activer le thème clair",
-  "onboardingDark": "Activer le thème sombre",
+  "onboardingBack": "Retour",
   "onboardingContinue": "Continuer",
-  "onboardingReview": "Voir mon plan",
-  "onboardingStart": "Commencer mon entraînement",
-  "onboardingGuestNote": "Aucun compte requis.",
-  "onboardingReady": "Ton plan est prêt !",
-  "onboardingReadyHint": "Voici tes choix pour commencer.",
-  "onboardingPerDay": "Chaque jour",
-  "onboardingStep": "Étape {step} sur {total}",
+  "onboardingStart": "Commencer",
+  "onboardingStep": "Étape {step} sur 3",
   "@onboardingStep": {
     "placeholders": {
       "step": {
         "type": "int"
-      },
-      "total": {
-        "type": "int"
       }
     }
   },
-  "onboardingGoalGeneralHint": "Trouver tes mots avec fluidité au quotidien.",
-  "onboardingGoalConfidenceHint": "Apprivoiser le trac et poser ta présence.",
-  "onboardingGoalDictionHint": "Articuler nettement et maîtriser ton débit.",
-  "onboardingGoalSpeechHint": "Répéter un oral, un pitch ou un exposé.",
-  "onboardingEloGoalGeneral": "Super choix ! On va fluidifier ton expression pas à pas.",
-  "onboardingEloGoalConfidence": "On apprivoise le trac ensemble, sans jamais te juger.",
-  "onboardingEloGoalDiction": "Chouette ! Virelangues et exercices vocaux t’attendent.",
-  "onboardingEloGoalSpeech": "Top ! Le prompteur va t’aider à arriver prêt le jour J.",
-  "onboardingEloLevelBeginner": "Parfait pour démarrer : des exercices courts et guidés.",
-  "onboardingEloLevelIntermediate": "Super base ! On va affiner ton rythme et ton impact.",
-  "onboardingEloPace": "La régularité compte plus que la durée. Modifiable à tout moment.",
-  "onboardingEloReady": "Bravo ! Tout est calé pour ta première séance.",
-  "onboardingRecommended": "Conseillé",
-  "onboardingPaceExpress": "Express",
-  "onboardingPaceRegular": "Régulier",
-  "onboardingPaceIntensive": "Intensif",
-  "onboardingWeeklyMinutes": "~{minutes} min / sem.",
-  "@onboardingWeeklyMinutes": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "onboardingFirstSessionTitle": "Ta première séance",
-  "onboardingFirstSessionGeneral": "Respiration calme + lecture fluide au prompteur ({minutes} min).",
-  "@onboardingFirstSessionGeneral": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "onboardingFirstSessionConfidence": "Ancrage du souffle + prise de parole posée ({minutes} min).",
-  "@onboardingFirstSessionConfidence": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "onboardingFirstSessionDiction": "Échauffement articulation + virelangues ciblés ({minutes} min).",
-  "@onboardingFirstSessionDiction": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "onboardingFirstSessionSpeech": "Découverte des repères + répétition guidée ({minutes} min).",
-  "@onboardingFirstSessionSpeech": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "onboardingEditChoice": "Modifier",
-  "profileGuestModeTitle": "Mode invité hors ligne",
-  "profileGuestModeBody": "Tout fonctionne sur ton téléphone. Le compte et la synchronisation facultatifs arrivent bientôt.",
   "navSpeeches": "Discours",
   "navDiction": "Diction",
   "navMe": "Moi",
@@ -336,7 +210,6 @@
   "markerPause": "Pause",
   "markerSilence": "Silence",
   "markerBreath": "Respire",
-  "navBack": "Retour",
   "dictionKicker": "Diction",
   "dictionHeadlineStart": "Chaque ",
   "dictionHeadlineWord": "syllabe",
@@ -447,5 +320,56 @@
   "meWipeConfirm": "Effacer",
   "meWipeCancel": "Annuler",
   "meWipeDone": "Données effacées",
-  "meFooter": "Elokent · version MVP"
+  "meFooter": "Elokent · version MVP",
+  "onboardingSkip": "Passer",
+  "onboardingWelcomeKicker": "Bienvenue sur Elokent",
+  "onboardingWelcomeStart": "Lis comme les ",
+  "onboardingWelcomeWord": "grands",
+  "onboardingWelcomeEnd": " orateurs.",
+  "onboardingWelcomeLead": "Hugo, Jaurès, Lincoln, Marie Curie… Entraîne-toi à voix haute sur leurs vrais discours, au prompteur, à ton rythme.",
+  "onboardingFeatSpeeches": "Vrais discours",
+  "onboardingFeatSpeechesBody": "libres de droits",
+  "onboardingFeatDiction": "Diction",
+  "onboardingFeatDictionBody": "syllabe par syllabe",
+  "onboardingFeatOffline": "Sans compte",
+  "onboardingFeatOfflineBody": "hors ligne",
+  "onboardingLevelTitle": "Lis une phrase à voix haute.",
+  "onboardingLevelBody": "Choisis le niveau où tu te sens à l’aise. Tu pourras changer plus tard.",
+  "onboardingLevelWpm": "{wpm} MPM",
+  "onboardingSampleBeginner": "Avant même le premier mot, il y a le silence.",
+  "onboardingSampleBeginnerBy": "Elokent",
+  "onboardingSampleIntermediate": "La grandeur des actions humaines se mesure à l’inspiration qui les fait naître.",
+  "onboardingSampleIntermediateBy": "Louis Pasteur, 1882",
+  "onboardingSampleAdvanced": "Je suis de ceux qui pensent et qui affirment qu’on peut détruire la misère.",
+  "onboardingSampleAdvancedBy": "Victor Hugo, 1849",
+  "onboardingSampleExpert": "Les pays libres sont ceux où les droits de l’homme sont respectés, et où, par conséquent, les lois sont justes.",
+  "onboardingSampleExpertBy": "Maximilien de Robespierre, 1791",
+  "onboardingThemesTitle": "Qu’est-ce qui te fait vibrer ?",
+  "onboardingThemesBody": "Choisis quelques thèmes : on te proposera d’abord ces discours.",
+  "voTitle": "Discours en anglais (VO)",
+  "voBody": "Lincoln, Douglass, Pankhurst… dans leur langue",
+  "onboardingGo": "C’est parti",
+  "onboardingGoThemes": "{count, plural, =1{C’est parti · 1 thème} other{C’est parti · {count} thèmes}}",
+  "onboardingNoAccount": "Aucun compte requis · fonctionne hors ligne",
+  "meExport": "Exporter mes préférences",
+  "meExportDone": "Préférences copiées dans le presse-papiers",
+  "prepStep1": "Préparation du discours…",
+  "prepStep2": "Je règle le prompteur…",
+  "prepStep3": "Échauffe ta voix…",
+  "prepStep4": "C’est à toi !",
+  "prepSkip": "Toucher pour passer",
+  "@onboardingLevelWpm": {
+    "placeholders": {
+      "wpm": {
+        "type": "int"
+      }
+    }
+  },
+  "@onboardingGoThemes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

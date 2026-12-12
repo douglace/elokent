@@ -260,8 +260,38 @@ class Catalog {
       speeches.where((speech) => speech.orator == oratorSlug).toList();
 
   /// Orateurs ayant au moins un discours dans [pool], dans l'ordre du catalogue.
-  List<Orator> oratorsIn(Iterable<Speech> pool) {
-    final slugs = {for (final speech in pool) speech.orator};
-    return orators.where((orator) => slugs.contains(orator.slug)).toList();
+  /// Orateurs ayant au moins un discours dans [pool]. Ceux qui traitent un
+  /// des thèmes [preferred] passent devant, sans changer l'ordre du reste.
+  List<Orator> oratorsIn(
+    Iterable<Speech> pool, {
+    List<String> preferred = const [],
+  }) {
+    final slugs = <String?>{};
+    final favoured = <String?>{};
+    for (final speech in pool) {
+      slugs.add(speech.orator);
+      if (speech.themes.any(preferred.contains)) favoured.add(speech.orator);
+    }
+    final found = orators.where((orator) => slugs.contains(orator.slug));
+    return [
+      ...found.where((orator) => favoured.contains(orator.slug)),
+      ...found.where((orator) => !favoured.contains(orator.slug)),
+    ];
   }
+}
+
+/// Discours mis en avant : le premier non lu sur un thème préféré, sinon le
+/// premier non lu, sinon le premier de la liste.
+Speech? featuredSpeech(
+  List<Speech> speeches, {
+  Set<String> read = const {},
+  List<String> preferred = const [],
+}) {
+  if (speeches.isEmpty) return null;
+  final unread = speeches.where((speech) => !read.contains(speech.slug));
+  return unread
+          .where((speech) => speech.themes.any(preferred.contains))
+          .firstOrNull ??
+      unread.firstOrNull ??
+      speeches.first;
 }

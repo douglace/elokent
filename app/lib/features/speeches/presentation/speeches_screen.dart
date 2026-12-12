@@ -56,13 +56,10 @@ class _Catalogue extends ConsumerWidget {
 
     final pool = catalog.filter(filters);
     final list = pool.where((speech) => speech.level == level).toList();
-    final featured = list.isEmpty
-        ? null
-        : list.firstWhere(
-            (speech) => !read.contains(speech.slug),
-            orElse: () => list.first,
-          );
-    final orators = catalog.oratorsIn(pool);
+    final preferred =
+        ref.watch(preferencesProvider).valueOrNull?.themes ?? const <String>[];
+    final featured = featuredSpeech(list, read: read, preferred: preferred);
+    final orators = catalog.oratorsIn(pool, preferred: preferred);
 
     void setFilters(SpeechFilters value) =>
         ref.read(speechFiltersProvider.notifier).state = value;

@@ -50,3 +50,27 @@
 **Fix** : `useRootNavigator: true` dans `showFilterSheet`.
 **Leçon** : dans un écran d'onglet, toute feuille ou boîte de dialogue plein écran s'ouvre sur le navigateur racine. C'est un test de widget (toucher réel du bouton) qui l'a révélé, pas l'analyse.
 **Contexte** : app Flutter, go_router, `lib/features/speeches/presentation/filter_sheet.dart`.
+
+## 2026-12-12 — Une animation « réduite » qui se termine instantanément
+
+**Symptôme** : avec les animations réduites, l'écran de préparation d'Élo (prévu pour durer 0,9 s) disparaissait dès la première image ; le test ne le trouvait jamais.
+
+**Cause** : par défaut (`AnimationBehavior.normal`), un `AnimationController` divise lui-même sa durée par 20 quand `disableAnimations` est actif. Régler en plus une durée courte à la main ne sert à rien : elle est encore écourtée.
+
+**Fix** : `AnimationController(animationBehavior: AnimationBehavior.preserve)` dans `speech_prep_screen.dart`, et gestion explicite du mode réduit (durée de 900 ms, Élo immobile).
+
+**Leçon** : quand une animation porte une information à lire (messages, progression), choisir `preserve` et décider soi-même de la version réduite. Laisser `normal` pour les animations purement décoratives.
+
+**Contexte** : lot 3, animation avant le prompteur.
+
+## 2026-12-12 — La barre flottante débordait sur écran étroit en grand texte
+
+**Symptôme** : `A RenderFlex overflowed by 29 pixels` dans `elokent_floating_nav.dart` à 320 px de large avec un texte agrandi à 130 %.
+
+**Cause** : la pilule de navigation a une largeur intrinsèque (icônes + libellé de l'onglet actif) sans aucune limite ; rien ne la faisait rétrécir.
+
+**Fix** : la pilule est enveloppée dans `Flexible` + `FittedBox(fit: BoxFit.scaleDown)`.
+
+**Leçon** : tout élément flottant de largeur intrinsèque doit avoir un comportement prévu quand la place manque. Garder un test « 320 px + grand texte » qui traverse l'app jusqu'à l'écran principal, pas seulement l'onboarding.
+
+**Contexte** : lot 3 ; le défaut datait du lot 1 et a été révélé par le nouveau test d'onboarding.

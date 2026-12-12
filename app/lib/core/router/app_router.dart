@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/presentation/onboarding_screen.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/diction/presentation/diction_screen.dart';
 import '../../features/diction/presentation/guided_reading_screen.dart';
 import '../../features/profile/presentation/me_screen.dart';
@@ -12,6 +12,7 @@ import '../../features/speeches/presentation/orator_screen.dart';
 import '../../features/speeches/presentation/orators_screen.dart';
 import '../../features/speeches/presentation/speech_detail_screen.dart';
 import '../../features/speeches/presentation/speech_widgets.dart';
+import '../../features/teleprompter/presentation/speech_prep_screen.dart';
 import '../../features/teleprompter/presentation/teleprompter_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../data/local_providers.dart';
@@ -113,19 +114,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-class _SpeechTeleprompter extends ConsumerWidget {
+class _SpeechTeleprompter extends ConsumerStatefulWidget {
   const _SpeechTeleprompter({required this.slug});
 
   final String slug;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    // Lu une fois à l'ouverture : un réglage changé ailleurs ne doit pas
-    // interrompre une lecture en cours.
-    final preferences = ref.read(preferencesProvider).valueOrNull;
+  ConsumerState<_SpeechTeleprompter> createState() =>
+      _SpeechTeleprompterState();
+}
+
+class _SpeechTeleprompterState extends ConsumerState<_SpeechTeleprompter> {
+  /// Faux tant qu'Élo prépare la lecture.
+  bool _ready = false;
+
+  // Lu une fois à l'ouverture : un réglage changé ailleurs ne doit pas
+  // interrompre une lecture en cours.
+  late final _preferences = ref.read(preferencesProvider).valueOrNull;
+
+  @override
+  Widget build(BuildContext context) {
     return CatalogBuilder(
       builder: (context, catalog) {
-        final speech = catalog.speech(slug);
+        final speech = catalog.speech(widget.slug);
         if (speech == null) {
           return Scaffold(
             appBar: AppBar(),
@@ -135,13 +146,20 @@ class _SpeechTeleprompter extends ConsumerWidget {
             ),
           );
         }
+        if (!_ready) {
+          return SpeechPrepScreen(
+            title: speech.title,
+            author: speech.author,
+            onDone: () => setState(() => _ready = true),
+          );
+        }
         return TeleprompterScreen(
           title: speech.title,
           author: speech.author,
           content: speech.content,
           initialWpm: speech.wpm,
-          initialFontSize: preferences?.fontSize ?? 28,
-          initialShowMarkers: preferences?.showMarks ?? true,
+          initialFontSize: _preferences?.fontSize ?? 28,
+          initialShowMarkers: _preferences?.showMarks ?? true,
           onFinished: (seconds) => markSpeechRead(ref, speech, seconds),
         );
       },

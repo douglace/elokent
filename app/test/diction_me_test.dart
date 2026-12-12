@@ -107,7 +107,7 @@ void main() {
     expect(find.text('Rien de lu pour l\'instant'), findsOneWidget);
 
     await tapVisible(tester, find.bySemanticsLabel('Très grande'));
-    await tapVisible(tester, find.byType(Switch));
+    await tapVisible(tester, find.byType(Switch).first);
     expect(store.preferences!.fontSize, 34);
     expect(store.preferences!.showMarks, isFalse);
 

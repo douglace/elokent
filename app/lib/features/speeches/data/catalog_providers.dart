@@ -29,9 +29,18 @@ final catalogProvider = FutureProvider<Catalog>(
   (ref) => loadCatalog(rootBundle),
 );
 
-final speechFiltersProvider = StateProvider<SpeechFilters>(
-  (ref) => const SpeechFilters(),
-);
+/// Filtres du catalogue. Ils repartent de la langue par défaut quand le
+/// réglage « VO » change, et seulement à ce moment-là.
+final speechFiltersProvider = StateProvider<SpeechFilters>((ref) {
+  final originalVersion = ref.watch(
+    preferencesProvider.select(
+      (value) => value.valueOrNull?.originalVersion ?? false,
+    ),
+  );
+  return SpeechFilters(
+    language: originalVersion ? SpeechLanguage.all : SpeechLanguage.fr,
+  );
+});
 
 /// Niveau affiché dans le catalogue ; nul tant que l'utilisateur n'a rien
 /// choisi, auquel cas le niveau de ses préférences s'applique.

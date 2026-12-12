@@ -38,40 +38,49 @@ class ElokentFloatingNav extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: palette.surface,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: palette.border.withValues(alpha: isDark ? 0.7 : 0.9),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: (isDark ? Colors.black : const Color(0xFF172B40))
-                        .withValues(alpha: isDark ? 0.4 : 0.16),
-                    blurRadius: 24,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(6),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (final (index, item) in items.indexed)
-                      _NavButton(
-                        item: item,
-                        selected: index == selectedIndex,
-                        duration: reduceMotion
-                            ? Duration.zero
-                            : const Duration(milliseconds: 220),
-                        onTap: () {
-                          HapticFeedback.selectionClick();
-                          onSelected(index);
-                        },
+            // Écran très étroit ou très grand texte : la barre rétrécit
+            // au lieu de déborder.
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: palette.surface,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: palette.border.withValues(
+                        alpha: isDark ? 0.7 : 0.9,
                       ),
-                  ],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: (isDark ? Colors.black : const Color(0xFF172B40))
+                            .withValues(alpha: isDark ? 0.4 : 0.16),
+                        blurRadius: 24,
+                        offset: const Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final (index, item) in items.indexed)
+                          _NavButton(
+                            item: item,
+                            selected: index == selectedIndex,
+                            duration: reduceMotion
+                                ? Duration.zero
+                                : const Duration(milliseconds: 220),
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              onSelected(index);
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

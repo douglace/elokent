@@ -20,6 +20,8 @@ class Preferences {
     this.theme = AppTheme.system,
     this.showMarks = true,
     this.reminders = false,
+    this.themes = const [],
+    this.originalVersion = false,
   });
 
   static const dailyOptions = [5, 10, 15];
@@ -32,6 +34,8 @@ class Preferences {
     double? fontSize,
     AppTheme? theme,
     bool? showMarks,
+    List<String>? themes,
+    bool? originalVersion,
   }) => Preferences(
     initialLevel: initialLevel ?? this.initialLevel,
     dailyMinutes: dailyMinutes,
@@ -41,6 +45,8 @@ class Preferences {
     theme: theme ?? this.theme,
     showMarks: showMarks ?? this.showMarks,
     reminders: reminders,
+    themes: themes ?? this.themes,
+    originalVersion: originalVersion ?? this.originalVersion,
   );
 
   final Level initialLevel;
@@ -52,6 +58,12 @@ class Preferences {
   final bool showMarks;
   final bool reminders;
 
+  /// Thèmes préférés : leurs discours sont proposés en premier.
+  final List<String> themes;
+
+  /// Vrai si les discours en anglais (VO) sont affichés d'emblée.
+  final bool originalVersion;
+
   factory Preferences.fromJson(Map<String, dynamic> json) => Preferences(
     initialLevel: Level.values.byName(json['initialLevel'] as String),
     dailyMinutes: json['dailyMinutes'] as int,
@@ -61,6 +73,9 @@ class Preferences {
     theme: AppTheme.values.byName(json['theme'] as String),
     showMarks: json['showMarks'] as bool,
     reminders: json['reminders'] as bool,
+    // Absents des préférences enregistrées avant le lot 3.
+    themes: ((json['themes'] as List?) ?? const []).cast<String>(),
+    originalVersion: (json['originalVersion'] as bool?) ?? false,
   );
 
   Map<String, Object?> toJson() => {
@@ -72,6 +87,8 @@ class Preferences {
     'theme': theme.name,
     'showMarks': showMarks,
     'reminders': reminders,
+    'themes': themes,
+    'originalVersion': originalVersion,
   };
 }
 

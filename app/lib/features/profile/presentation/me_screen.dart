@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/data/local_providers.dart';
@@ -30,6 +33,18 @@ class MeScreen extends ConsumerStatefulWidget {
 
 class _MeScreenState extends ConsumerState<MeScreen> {
   _Library _tab = _Library.favorites;
+
+  /// Copie les réglages en JSON : aucun fichier, aucune permission.
+  Future<void> _export(Preferences preferences) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    await Clipboard.setData(
+      ClipboardData(
+        text: const JsonEncoder.withIndent('  ').convert(preferences.toJson()),
+      ),
+    );
+    messenger.showSnackBar(SnackBar(content: Text(l10n.meExportDone)));
+  }
 
   Future<void> _wipe() async {
     final l10n = AppLocalizations.of(context)!;
@@ -237,6 +252,28 @@ class _MeScreenState extends ConsumerState<MeScreen> {
                       ),
                   },
                 ),
+                const SizedBox(height: 10),
+                ElokentSurfaceCard(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 8, 4),
+                  child: SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    secondary: Icon(
+                      Icons.translate_rounded,
+                      color: palette.brand,
+                    ),
+                    title: Text(
+                      l10n.voTitle,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    subtitle: Text(
+                      l10n.voBody,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    value: preferences.originalVersion,
+                    onChanged: (value) =>
+                        save(preferences.copyWith(originalVersion: value)),
+                  ),
+                ),
                 SectionHeader(title: l10n.meAppearanceTitle),
                 Align(
                   alignment: Alignment.centerLeft,
@@ -279,6 +316,13 @@ class _MeScreenState extends ConsumerState<MeScreen> {
                   ),
                 ),
                 const SizedBox(height: 8),
+                Center(
+                  child: TextButton.icon(
+                    onPressed: () => _export(preferences),
+                    icon: const Icon(Icons.ios_share_rounded),
+                    label: Text(l10n.meExport),
+                  ),
+                ),
                 Center(
                   child: TextButton.icon(
                     onPressed: _wipe,
