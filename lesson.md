@@ -74,3 +74,15 @@
 **Leçon** : tout élément flottant de largeur intrinsèque doit avoir un comportement prévu quand la place manque. Garder un test « 320 px + grand texte » qui traverse l'app jusqu'à l'écran principal, pas seulement l'onboarding.
 
 **Contexte** : lot 3 ; le défaut datait du lot 1 et a été révélé par le nouveau test d'onboarding.
+
+## 2026-12-12 — La CI échouait à l'analyse avec une version de Flutter plus récente qu'en local
+
+**Symptôme** : `flutter analyze` propre en local (Flutter 3.41.6) mais en échec sur GitHub Actions avec 30 avertissements « `package:flutter/material.dart` is deprecated » ; les tests n'étaient même pas lancés. `main` échouait déjà de la même façon.
+
+**Cause** : le workflow installait « la dernière stable » (3.50.3), qui déprécie les imports Material/Cupertino au profit de `material_ui` / `cupertino_ui`. `flutter analyze` sort en erreur dès qu'il y a une remarque, même de niveau info.
+
+**Fix** : `flutter-version: 3.41.6` dans `.github/workflows/ci.yml`, identique à la version locale.
+
+**Leçon** : toujours figer la version de Flutter en CI sur celle utilisée en local, et la monter volontairement. La migration vers `material_ui` reste à faire avant de passer à Flutter 3.47+.
+
+**Contexte** : PR douglace/elokent#1.
