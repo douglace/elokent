@@ -1,5 +1,4 @@
 import 'package:elokent/app.dart';
-import 'package:elokent/core/data/local_providers.dart';
 import 'package:elokent/core/data/local_store.dart';
 import 'package:elokent/core/domain/models.dart';
 import 'package:elokent/core/router/app_router.dart';
@@ -7,24 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class MemoryPreferencesStore extends LocalStore {
-  Preferences? preferences;
-
-  @override
-  Future<Preferences?> loadPreferences() async => preferences;
-
-  @override
-  Future<void> savePreferences(Preferences value) async {
-    preferences = value;
-  }
-}
+import 'support/memory_store.dart';
 
 Future<void> launch(WidgetTester tester, LocalStore store) async {
+  final overrides = (await tester.runAsync(() => testOverrides(store)))!;
   await tester.pumpWidget(
-    ProviderScope(
-      overrides: [localStoreProvider.overrideWithValue(store)],
-      child: const ElokentApp(),
-    ),
+    ProviderScope(overrides: overrides, child: const ElokentApp()),
   );
   await tester.pumpAndSettle();
 }
@@ -39,7 +26,7 @@ Future<void> tapLabel(WidgetTester tester, String label) async {
 
 void main() {
   testWidgets('firstLaunchOffline', (tester) async {
-    await launch(tester, MemoryPreferencesStore());
+    await launch(tester, MemoryStore());
 
     expect(find.text('Qu’aimerais-tu améliorer ?'), findsOneWidget);
     expect(find.text('Aucun compte requis.'), findsOneWidget);
@@ -47,7 +34,7 @@ void main() {
   });
 
   testWidgets('onboardingSkipAccount', (tester) async {
-    final store = MemoryPreferencesStore();
+    final store = MemoryStore();
     await launch(tester, store);
 
     await tapLabel(tester, 'Continuer');
@@ -62,7 +49,7 @@ void main() {
     );
     expect(
       container.read(appRouterProvider).routeInformationProvider.value.uri.path,
-      '/today',
+      '/speeches',
     );
     expect(store.preferences?.dailyMinutes, 5);
     expect(store.preferences?.initialLevel, Level.beginner);
@@ -73,7 +60,7 @@ void main() {
   testWidgets('back and theme switch preserve choices before saving', (
     tester,
   ) async {
-    final store = MemoryPreferencesStore();
+    final store = MemoryStore();
     await launch(tester, store);
 
     await tapLabel(tester, 'Améliorer ma diction');
@@ -106,7 +93,7 @@ void main() {
   testWidgets('tap-to-edit on ready screen jumps back to chosen step', (
     tester,
   ) async {
-    final store = MemoryPreferencesStore();
+    final store = MemoryStore();
     await launch(tester, store);
 
     await tapLabel(tester, 'Continuer');
@@ -140,17 +127,15 @@ void main() {
     tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
     addTearDown(tester.view.reset);
 
-    final store = MemoryPreferencesStore();
+    final store = MemoryStore();
+    final overrides = (await tester.runAsync(() => testOverrides(store)))!;
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(
           size: Size(375, 812),
           disableAnimations: true,
         ),
-        child: ProviderScope(
-          overrides: [localStoreProvider.overrideWithValue(store)],
-          child: const ElokentApp(),
-        ),
+        child: ProviderScope(overrides: overrides, child: const ElokentApp()),
       ),
     );
     await tester.pumpAndSettle();

@@ -1,0 +1,830 @@
+[
+  {
+    "slug": "lincoln-gettysburg",
+    "language": "en",
+    "title": "Gettysburg Address",
+    "title_fr": "Discours de Gettysburg",
+    "author": "Abraham Lincoln (1863)",
+    "orator": "abraham-lincoln",
+    "date": "1863-11-19",
+    "place": "Gettysburg, Pennsylvanie",
+    "context": "Lors de l'inauguration du cimetière militaire de Gettysburg, quatre mois après la bataille, Lincoln prononce en deux minutes un hommage qui redéfinit la guerre comme un combat pour l'égalité et la démocratie. Texte intégral (copie Bliss, signée par Lincoln).",
+    "level": "advanced",
+    "category": "classique",
+    "themes": [
+      "démocratie",
+      "liberté",
+      "égalité"
+    ],
+    "content": "> [Ton : solennel et rassembleur]\n\n[respire] Four score and seven years ago our fathers brought forth, on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.\n\n[respire] Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. [pause] We are met on a great battle-field of that war. [pause] We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. [pause] It is altogether fitting and proper that we should do this.\n\n[respire] But, in a larger sense, we can not dedicate—we can not consecrate—we can not hallow—this ground. [pause] The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. [pause] The world will little note, nor long remember what we say here, but it can never forget what they did here. [pause] It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. [pause] It is rather for us to be here dedicated to the great task remaining before us—that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion—that we here highly resolve that these dead shall not have died in vain—that this nation, under God, shall have a new birth of freedom—and that government of the people, by the people, for the people, shall not perish from the earth. [silence]",
+    "focus_skills": [
+      "gestion du souffle sur les phrases longues",
+      "pauses et rythme solennel",
+      "accentuation des mots clés (of the people, by the people)"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1865 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1936. Texte publié avant 1931 : domaine public aux États-Unis ; manuscrit autographe (copie Bliss). Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Gettysburg_Address_(Bliss_copy)",
+    "full_text_url": "https://en.wikisource.org/wiki/Gettysburg_Address_(Bliss_copy)",
+    "excerpt": true,
+    "recommended_wpm": 125
+  },
+  {
+    "slug": "lincoln-second-inaugural",
+    "language": "en",
+    "title": "Second Inaugural Address",
+    "title_fr": "Second discours d'investiture",
+    "author": "Abraham Lincoln (1865)",
+    "orator": "abraham-lincoln",
+    "date": "1865-03-04",
+    "place": "Capitole, Washington",
+    "context": "À quelques semaines de la fin de la guerre de Sécession, Lincoln refuse le ton triomphal et appelle à la réconciliation nationale. Il sera assassiné six semaines plus tard.",
+    "level": "intermediate",
+    "category": "classique",
+    "themes": [
+      "paix",
+      "abolition",
+      "humanité"
+    ],
+    "content": "> [Ton : grave et apaisé]\n\n[respire] Fondly do we hope—fervently do we pray—that this mighty scourge of war may speedily pass away. [pause] Yet, if God wills that it continue until all the wealth piled by the bondman's two hundred and fifty years of unrequited toil shall be sunk, and until every drop of blood drawn with the lash shall be paid by another drawn with the sword, as was said three thousand years ago, so still it must be said, \"The judgments of the Lord are true and righteous altogether.\" […] With malice toward none; with charity for all; with firmness in the right, as God gives us to see the right, let us strive on to finish the work we are in; to bind up the nation's wounds; to care for him who shall have borne the battle, and for his widow, and his orphan—to do all which may achieve and cherish a just and lasting peace among ourselves, and with all nations. [silence]",
+    "focus_skills": [
+      "intonation grave et posée",
+      "enchaînement des énumérations",
+      "pauses sur les tirets"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1865 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1936. Œuvre du gouvernement fédéral (17 U.S.C. 105) et publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Abraham_Lincoln's_Second_Inaugural_Address",
+    "full_text_url": "https://en.wikisource.org/wiki/Abraham_Lincoln's_Second_Inaugural_Address",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "henry-liberty-or-death",
+    "language": "en",
+    "title": "Speech to the Second Virginia Convention (Give Me Liberty or Give Me Death)",
+    "title_fr": "« Donnez-moi la liberté ou donnez-moi la mort ! »",
+    "author": "Patrick Henry (1775)",
+    "orator": "patrick-henry",
+    "date": "1775-03-23",
+    "place": "Église St. John, Richmond, Virginie",
+    "context": "Devant la Convention de Virginie, Henry plaide pour armer la colonie contre la Grande-Bretagne, quelques semaines avant les premiers combats de la guerre d'indépendance. Le texte connu a été reconstitué par son biographe William Wirt (1817).",
+    "level": "advanced",
+    "category": "classique",
+    "themes": [
+      "liberté",
+      "indépendance",
+      "courage"
+    ],
+    "content": "> [Ton : ardent et déterminé]\n\n[respire] They tell us, sir, that we are weak; unable to cope with so formidable an adversary. [pause] But when shall we be stronger? [pause] Will it be the next week, or the next year? [pause] Will it be when we are totally disarmed, and when a British guard shall be stationed in every house? [pause] Shall we gather strength by irresolution and inaction? [pause] Shall we acquire the means of effectual resistance by lying supinely on our backs and hugging the delusive phantom of hope, until our enemies shall have bound us hand and foot? [pause] Sir, we are not weak if we make a proper use of those means which the God of nature hath placed in our power. [pause] The millions of people, armed in the holy cause of liberty, and in such a country as that which we possess, are invincible by any force which our enemy can send against us. [pause] Besides, sir, we shall not fight our battles alone. [pause] There is a just God who presides over the destinies of nations, and who will raise up friends to fight our battles for us. [pause] The battle, sir, is not to the strong alone; it is to the vigilant, the active, the brave. [pause] Besides, sir, we have no election. [pause] If we were base enough to desire it, it is now too late to retire from the contest. [pause] There is no retreat but in submission and slavery! [pause] Our chains are forged! [pause] Their clanking may be heard on the plains of Boston! [pause] The war is inevitable--and let it come! [pause] I repeat it, sir, let it come. […] It is in vain, sir, to extenuate the matter. [pause] Gentlemen may cry, Peace, Peace-- but there is no peace. [pause] The war is actually begun! [pause] The next gale that sweeps from the north will bring to our ears the clash of resounding arms! [pause] Our brethren are already in the field! [pause] Why stand we here idle? [pause] What is it that gentlemen wish? [pause] What would they have? [pause] Is life so dear, or peace so sweet, as to be purchased at the price of chains and slavery? [pause] Forbid it, Almighty God! [pause] I know not what course others may take; but as for me, give me liberty or give me death! [silence]",
+    "focus_skills": [
+      "questions rhétoriques et intonation montante",
+      "crescendo jusqu'à la chute finale",
+      "articulation des exclamations"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1799 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1870. Texte reconstitué par William Wirt (mort en 1834), publié en 1817 : domaine public partout. Transcription Avalon Project (Yale Law School). Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Avalon Project",
+    "source_url": "https://avalon.law.yale.edu/18th_century/patrick.asp",
+    "full_text_url": "https://avalon.law.yale.edu/18th_century/patrick.asp",
+    "excerpt": true,
+    "recommended_wpm": 125
+  },
+  {
+    "slug": "douglass-fourth-of-july",
+    "language": "en",
+    "title": "What to the Slave Is the Fourth of July?",
+    "title_fr": "« Que représente le 4 juillet pour l'esclave ? »",
+    "author": "Frederick Douglass (1852)",
+    "orator": "frederick-douglass",
+    "date": "1852-07-05",
+    "place": "Corinthian Hall, Rochester, New York",
+    "context": "Invité à célébrer la fête de l'indépendance, Douglass retourne l'exercice et dénonce l'hypocrisie d'une nation qui proclame la liberté tout en maintenant l'esclavage.",
+    "level": "expert",
+    "category": "plaidoyer",
+    "themes": [
+      "abolition",
+      "justice",
+      "liberté"
+    ],
+    "content": "> [Ton : grave et indigné]\n\n[respire] What, am I to argue that it is wrong to make men brutes, to rob them of their liberty, to work them without wages, to keep them ignorant of their relations to their fellow men, to beat them with sticks, to flay their flesh with the lash, to load their limbs with irons, to hunt them with dogs, to sell them at auction, to sunder their families, to knock out their teeth, to burn their flesh, to starve them into obedience and submission to their masters? [pause] Must I argue that a system thus marked with blood, and stained with pollution, is wrong? [pause] No! [pause] I will not. [pause] I have better employment for my time and strength, than such arguments would imply.\n\n[respire] What, then, remains to be argued? [pause] Is it that slavery is not divine; that God did not establish it; that our doctors of divinity are mistaken? [pause] There is blasphemy in the thought. [pause] That which is inhuman, cannot be divine! [pause] Who can reason on such a proposition? [pause] They that can, may; I cannot. [pause] The time for such argument is past.\n\n[respire] At a time like this, scorching irony, not convincing argument, is needed. [pause] O! had I the ability, and could I reach the nation's ear, I would, to day, pour out a fiery stream of biting ridicule, blasting reproach, withering sarcasm, and stern rebuke. [pause] For it is not light that is needed, but fire; it is not the gentle shower, but thunder. [pause] We need the storm, the whirlwind, and the earthquake. [pause] The feeling of the nation must be quickened; the conscience of the nation must be roused; the propriety of the nation must be startled; the hypocrisy of the nation must be exposed; and its crimes against God and man must be proclaimed and denounced. […] What, to the American slave, is your 4th of July? [pause] I answer: a day that reveals to him, more than all other days in the year, the gross injustice and cruelty to which he is the constant victim. [pause] To him, your celebration is a sham; your boasted liberty, an unholy license; your national greatness, swelling vanity; your sounds of rejoicing are empty and heartless; your denunciations of tyrants, brass fronted impudence; your shouts of liberty and equality, hollow mockery; your prayers and hymns, your sermons and thanksgivings, with all your religious parade, and solemnity, are, to him, mere bombast, fraud, deception, impiety, and hypocrisy—a thin veil to cover up crimes which would disgrace a nation of savages. [pause] There is not a nation on the earth guilty of practices, more shocking and bloody, than are the people of these United States, at this very hour. [silence]",
+    "focus_skills": [
+      "ironie et indignation maîtrisées",
+      "énumérations en crescendo",
+      "gestion du souffle sur les périodes longues"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1895 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1966. Discours publié en brochure en 1852 : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/What_to_the_Slave_Is_the_Fourth_of_July%3F",
+    "full_text_url": "https://en.wikisource.org/wiki/What_to_the_Slave_Is_the_Fourth_of_July%3F",
+    "excerpt": true,
+    "recommended_wpm": 140
+  },
+  {
+    "slug": "truth-akron-1851",
+    "language": "en",
+    "title": "Women's Rights Convention Speech (Akron, 1851)",
+    "title_fr": "Discours à la convention des droits des femmes d'Akron",
+    "author": "Sojourner Truth (1851)",
+    "orator": "sojourner-truth",
+    "date": "1851-05-29",
+    "place": "Akron, Ohio",
+    "context": "Improvisé lors d'une convention pour les droits des femmes, ce discours lie la cause des femmes à celle des esclaves. Version retenue : le compte rendu de Marius Robinson publié dans l'Anti-Slavery Bugle (21 juin 1851), plus fidèle que la version « Ain't I a Woman? » réécrite par Frances Gage en 1863.",
+    "level": "beginner",
+    "category": "plaidoyer",
+    "themes": [
+      "droits des femmes",
+      "égalité",
+      "abolition"
+    ],
+    "content": "> [Ton : ferme et convaincu]\n\n[respire] I want to say a few words about this matter. [pause] I am a woman’s rights. [pause] I have as much muscle as any man, and can do as much work as any man. [pause] I have plowed and reaped and husked and chopped and mowed, and can any man do more than that? [pause] I have heard much about the sexes being equal; I can carry as much as any man, and can eat as much too, if I can get it. [pause] I am as strong as any man that is now. […] I can't read, but I can hear. [pause] I have heard the bible and have learned that Eve caused man to sin. [pause] Well if woman upset the world, do give her a chance to set it right side up again. [silence]",
+    "focus_skills": [
+      "phrases courtes et affirmatives",
+      "assurance et présence",
+      "accent tonique sur les verbes d'action"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1883 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1954. Compte rendu de Marius Robinson (mort en 1878) publié en 1851 : domaine public partout. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Sojourner_Truth's_Women's_Rights_Convention_Speech_(1851)",
+    "full_text_url": "https://en.wikisource.org/wiki/Sojourner_Truth's_Women's_Rights_Convention_Speech_(1851)",
+    "excerpt": true,
+    "recommended_wpm": 95
+  },
+  {
+    "slug": "anthony-right-to-vote",
+    "language": "en",
+    "title": "On Women's Right to Vote",
+    "title_fr": "Sur le droit de vote des femmes",
+    "author": "Susan B. Anthony (1873)",
+    "orator": "susan-b-anthony",
+    "date": "1873",
+    "place": "Comté de Monroe, État de New York",
+    "context": "Arrêtée pour avoir voté à l'élection présidentielle de 1872, Anthony sillonne le comté avant son procès pour démontrer que la Constitution garantit déjà le vote des femmes.",
+    "level": "intermediate",
+    "category": "plaidoyer",
+    "themes": [
+      "droits des femmes",
+      "démocratie",
+      "égalité"
+    ],
+    "content": "> [Ton : ferme et convaincu]\n\n[respire] It was we, the people; not we, the white male citizens; nor yet we, the male citizens; but we, the whole people, who formed the Union. [pause] And we formed it, not to give the blessings of liberty, but to secure them; not to the half of ourselves and the half of our posterity, but to the whole people - women as well as men. [pause] And it is a downright mockery to talk to women of their enjoyment of the blessings of liberty while they are denied the use of the only means of securing them provided by this democratic-republican government - the ballot. […] The only question left to be settled now is: Are women persons? [pause] And I hardly believe any of our opponents will have the hardihood to say they are not. [pause] Being persons, then, women are citizens; and no state has a right to make any law, or to enforce any old law, that shall abridge their privileges or immunities. [silence]",
+    "focus_skills": [
+      "argumentation claire et logique",
+      "opposition « not… but » bien marquée",
+      "question rhétorique finale"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1906 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1977. Discours de 1873 : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/On_Women's_Rights_to_Vote",
+    "full_text_url": "https://en.wikisource.org/wiki/On_Women's_Rights_to_Vote",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "stanton-solitude-of-self",
+    "language": "en",
+    "title": "The Solitude of Self",
+    "title_fr": "La Solitude de soi",
+    "author": "Elizabeth Cady Stanton (1892)",
+    "orator": "elizabeth-cady-stanton",
+    "date": "1892-01-18",
+    "place": "Commission judiciaire du Congrès, Washington",
+    "context": "Dans son discours d'adieu à la tête du mouvement, Stanton fonde l'égalité non sur le rôle social des femmes mais sur la solitude et la responsabilité de chaque individu.",
+    "level": "advanced",
+    "category": "plaidoyer",
+    "themes": [
+      "droits des femmes",
+      "éducation",
+      "égalité"
+    ],
+    "content": "> [Ton : ferme et convaincu]\n\n[respire] The isolation of every human soul and the necessity of self-dependence must give each individual the right to choose his own surroundings. [pause] The strongest reason for giving woman all the opportunities for higher education, for the full development of her faculties, her forces of mind and body; for giving her the most enlarged freedom of thought and action; a complete emancipation from all forms of bondage, of custom, dependence, superstition ; from all the crippling influences of fear—is the solitude and personal responsibility of her own individual life. [pause] The strongest reason why we ask for woman a voice in the government under which she lives; in the religion she is asked to believe; equality in social life, where she is the chief factor; a place in the trades and professions, where she may earn her bread, is because of her birthright to self-sovereignty ; because, as an individual, she must rely on herself. […] Nothing strengthens the judgment and quickens the conscience like individual responsibility. [pause] Nothing adds such dignity to character as the recognition of one's self-sovereignty; the right to an equal place, everywhere conceded—a place earned by personal merit, not an artificial attainment by inheritance, wealth, family and position. [pause] Conceding then that the responsibilities of life rest equally on man and woman, that their destiny is the same, they need the same preparation for time and eternity. [pause] The talk of sheltering woman from the fierce storms of life is the sheerest mockery, for they beat on her from every point of the compass, just as they do on man, and with more fatal results, for he has been trained to protect himself, to resist, to conquer. [silence]",
+    "focus_skills": [
+      "phrases longues à structurer",
+      "ton réflexif et posé",
+      "mise en relief des parallélismes"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1902 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1973. Texte tiré de History of Woman Suffrage, vol. 4 (1902) : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/History_of_Woman_Suffrage/Volume_4/Chapter_12",
+    "full_text_url": "https://en.wikisource.org/wiki/History_of_Woman_Suffrage/Volume_4/Chapter_12",
+    "excerpt": true,
+    "recommended_wpm": 125
+  },
+  {
+    "slug": "pankhurst-freedom-or-death",
+    "language": "en",
+    "title": "Freedom or Death",
+    "title_fr": "La liberté ou la mort",
+    "author": "Emmeline Pankhurst (1913)",
+    "orator": "emmeline-pankhurst",
+    "date": "1913-11-13",
+    "place": "Hartford, Connecticut (États-Unis)",
+    "context": "En tournée aux États-Unis pour lever des fonds, Pankhurst justifie les méthodes radicales des suffragettes devant un public américain, avec une image domestique devenue célèbre.",
+    "level": "intermediate",
+    "category": "plaidoyer",
+    "themes": [
+      "droits des femmes",
+      "courage",
+      "démocratie"
+    ],
+    "content": "> [Ton : ferme et convaincu]\n\n[respire] You have two babies very hungry and wanting to be fed. [pause] One baby is a patient baby, and waits indefinitely until its mother is ready to feed it. [pause] The other baby is an impatient baby and cries lustily, screams and kicks and makes everybody unpleasant until it is fed. [pause] Well, we know perfectly well which baby is attended to first. [pause] That is the whole history of politics. [pause] Putting sentiment aside, people who really want reforms learn that lesson very quickly. [pause] It is only the people who are quite content to go on advocating them indefinitely who play the part of the patient baby in politics. [pause] You have to make more noise than anybody else, you have to make yourself more obtrusive than anybody else, you have to fill all the papers more than anybody else, in fact you have to be there all the time and see that they do not snow you under, if you are really going to get your reform realised. [silence]",
+    "focus_skills": [
+      "narration imagée",
+      "humour et complicité avec le public",
+      "rythme des répétitions (more than anybody else)"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1928 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1999. Discours de 1913 : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Freedom_or_death",
+    "full_text_url": "https://en.wikisource.org/wiki/Freedom_or_death",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "washington-atlanta",
+    "language": "en",
+    "title": "Atlanta Exposition Address (Atlanta Compromise)",
+    "title_fr": "Discours d'Atlanta (« Jetez votre seau là où vous êtes »)",
+    "author": "Booker T. Washington (1895)",
+    "orator": "booker-t-washington",
+    "date": "1895-09-18",
+    "place": "Exposition internationale, Atlanta, Géorgie",
+    "context": "Devant un public majoritairement blanc, Washington propose un compromis fondé sur l'éducation et le travail plutôt que sur la revendication immédiate de l'égalité politique, position qui sera vivement critiquée par W. E. B. Du Bois. L'extrait retenu est la parabole d'ouverture.",
+    "level": "beginner",
+    "category": "classique",
+    "themes": [
+      "éducation",
+      "égalité"
+    ],
+    "content": "> [Ton : clair et convaincu]\n\n[respire] A ship lost at sea for many days suddenly sighted a friendly vessel. [pause] From the mast of the unfortunate vessel was seen a signal, \"Water, water; we die of thirst!\" The answer from the friendly vessel at once came back, \"Cast down your bucket where you are.\" A second time the signal, \"Water, water; send us water!\" ran up from the distressed vessel, and was answered, \"Cast down your bucket where you are.\" And a third and fourth signal for water was answered, \"Cast down your bucket where you are.\" The captain of the distressed vessel, at last heeding the injunction, cast down his bucket, and it came up full of fresh, sparkling water from the mouth of the Amazon River. [silence]",
+    "focus_skills": [
+      "art du récit (parabole)",
+      "variation de voix pour les dialogues",
+      "répétition d'une formule-clé"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1915 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1986. Discours de 1895 : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Atlanta_Compromise",
+    "full_text_url": "https://en.wikisource.org/wiki/Atlanta_Compromise",
+    "excerpt": true,
+    "recommended_wpm": 95
+  },
+  {
+    "slug": "chief-joseph-surrender",
+    "language": "en",
+    "title": "Surrender Speech (I Will Fight No More Forever)",
+    "title_fr": "« Je ne combattrai plus jamais »",
+    "author": "Chef Joseph (Hinmatóowyalahtq̓it) (1877)",
+    "orator": "chief-joseph",
+    "date": "1877-10-05",
+    "place": "Monts Bear Paw, Montana",
+    "context": "Encerclé à quelques dizaines de kilomètres de la frontière canadienne, Joseph se rend à l'armée américaine. Ses paroles, traduites par un interprète et transcrites par le lieutenant C. E. S. Wood, sont citées ici d'après The Indian Dispossessed (1905).",
+    "level": "beginner",
+    "category": "classique",
+    "themes": [
+      "paix",
+      "humanité"
+    ],
+    "content": "> [Ton : grave et apaisé]\n\n[respire] Tell General Howard I know his heart. [pause] What he told me before I have in my heart. [pause] I am tired of fighting. […] It is cold, and we have no blankets. [pause] The little children are freezing to death. […] I want to have time to look for my children and see how many of them I can find. [pause] Maybe I shall find them among the dead. [pause] Hear me, my chiefs. [pause] I am tired; my heart is sick and sad. [pause] From where the sun now stands I will fight no more forever. [silence]",
+    "focus_skills": [
+      "lenteur et gravité",
+      "pauses entre phrases courtes",
+      "émotion contenue"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1904 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1975. Transcription du lieutenant C. E. S. Wood (mort en 1944, domaine public en France depuis 2015), reprise dans S. K. Humphrey, The Indian Dispossessed (1905) : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/The_Indian_Dispossessed/The_Nez_Perces",
+    "full_text_url": "https://en.wikisource.org/wiki/The_Indian_Dispossessed/The_Nez_Perces",
+    "excerpt": true,
+    "recommended_wpm": 95
+  },
+  {
+    "slug": "roosevelt-man-in-the-arena",
+    "language": "en",
+    "title": "Citizenship in a Republic (The Man in the Arena)",
+    "title_fr": "La citoyenneté dans une république (« L'homme dans l'arène »)",
+    "author": "Theodore Roosevelt (1910)",
+    "orator": "theodore-roosevelt",
+    "date": "1910-04-23",
+    "place": "La Sorbonne, Paris",
+    "context": "Invité à la Sorbonne après sa présidence, Roosevelt prononce en anglais un éloge de l'engagement civique. Le passage sur « l'homme dans l'arène » est devenu l'un des plus cités de la langue anglaise.",
+    "level": "intermediate",
+    "category": "inspiration",
+    "themes": [
+      "courage",
+      "démocratie"
+    ],
+    "content": "> [Ton : énergique et résolu]\n\n[respire] It is not the critic who counts; not the man who points out how the strong man stumbles, or where the doer of deeds could have done them better. [pause] The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood; who strives valiantly; who errs, who comes short again and again, because there is no effort without error and shortcoming; but who does actually strive to do the deeds; who knows great enthusiasms, the great devotions; who spends himself in a worthy cause; who at the best knows in the end the triumph of high achievement, and who at the worst, if he fails, at least fails while daring greatly, so that his place shall never be with those cold and timid souls who neither know victory nor defeat. [silence]",
+    "focus_skills": [
+      "une seule longue phrase à porter d'un souffle",
+      "énumération rythmée (who… who…)",
+      "chute finale appuyée"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1919 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1990. Discours de 1910 : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Citizenship_in_a_Republic",
+    "full_text_url": "https://en.wikisource.org/wiki/Citizenship_in_a_Republic",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "wilson-war-message",
+    "language": "en",
+    "title": "Address to Congress Requesting a Declaration of War Against Germany",
+    "title_fr": "Message de guerre au Congrès",
+    "author": "Woodrow Wilson (1917)",
+    "orator": "woodrow-wilson",
+    "date": "1917-04-02",
+    "place": "Congrès, Washington",
+    "context": "Après la reprise de la guerre sous-marine allemande, Wilson demande au Congrès de déclarer la guerre à l'Allemagne, au nom d'un monde « sûr pour la démocratie ». Extrait : la conclusion du discours.",
+    "level": "intermediate",
+    "category": "inspiration",
+    "themes": [
+      "démocratie",
+      "paix",
+      "liberté"
+    ],
+    "content": "> [Ton : solennel et rassembleur]\n\n[respire] It is a distressing and oppressive duty, Gentlemen of the Congress, which I have performed in thus addressing you. [pause] There are, it may be, many months of fiery trial and sacrifice ahead of us. [pause] It is a fearful thing to lead this great peaceful people into war, into the most terrible and disastrous of all wars, civilization itself seeming to be in the balance. [pause] But the right is more precious than peace, and we shall fight for the things which we have always carried nearest our hearts,—for democracy, for the right of those who submit to authority to have a voice in their own governments, for the rights and liberties of small nations, for a universal dominion of right by such a concert of free peoples as shall bring peace and safety to all nations and make the world itself at last free. [pause] To such a task we can dedicate our lives and our fortunes, everything that we are and everything that we have, with the pride of those who know that the day has come when America is privileged to spend her blood and her might for the principles that gave her birth and happiness and the peace which she has treasured. [pause] God helping her, she can do no other. [silence]",
+    "focus_skills": [
+      "gravité et retenue",
+      "phrases longues à hiérarchiser",
+      "conclusion solennelle"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1924 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1995. Œuvre du gouvernement fédéral (17 U.S.C. 105), publiée en 1917 (Senate Doc. No. 5). Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Woodrow_Wilson_Urges_Congress_to_Declare_War_on_Germany",
+    "full_text_url": "https://en.wikisource.org/wiki/Woodrow_Wilson_Urges_Congress_to_Declare_War_on_Germany",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "fdr-first-inaugural",
+    "language": "en",
+    "title": "First Inaugural Address",
+    "title_fr": "Premier discours d'investiture (« La seule chose que nous ayons à craindre… »)",
+    "author": "Franklin D. Roosevelt (1933)",
+    "orator": "franklin-d-roosevelt",
+    "date": "1933-03-04",
+    "place": "Capitole, Washington",
+    "context": "Au plus fort de la Grande Dépression, avec un quart des actifs au chômage, Roosevelt entre en fonction en appelant le pays à surmonter la peur.",
+    "level": "intermediate",
+    "category": "inspiration",
+    "themes": [
+      "courage",
+      "démocratie"
+    ],
+    "content": "> [Ton : énergique et résolu]\n\n[respire] This is a day of national consecration, and I am certain that my fellow Americans expect that on my induction into the Presidency I will address them with a candor and a decision which the present situation of our people impels. [pause] This is preeminently the time to speak the truth, the whole truth, frankly and boldly. [pause] Nor need we shrink from honestly facing conditions in our country today. [pause] This great Nation will endure as it has endured, will revive and will prosper. [pause] So, first of all, let me assert my firm belief that the only thing we have to fear is fear itself—nameless, unreasoning, unjustified terror which paralyzes needed efforts to convert retreat into advance. [pause] In every dark hour of our national life a leadership of frankness and vigor has met with that understanding and support of the people themselves which is essential to victory. [pause] I am convinced that you will again give that support to leadership in these critical days. [silence]",
+    "focus_skills": [
+      "ton rassurant et ferme",
+      "mise en relief de la phrase-clé",
+      "débit maîtrisé"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1945 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 2016. Œuvre du gouvernement fédéral (17 U.S.C. 105). Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Franklin_D._Roosevelt's_First_Inaugural_Address",
+    "full_text_url": "https://en.wikisource.org/wiki/Franklin_D._Roosevelt's_First_Inaugural_Address",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "fdr-four-freedoms",
+    "language": "en",
+    "title": "Annual Message to Congress (The Four Freedoms)",
+    "title_fr": "Les Quatre Libertés",
+    "author": "Franklin D. Roosevelt (1941)",
+    "orator": "franklin-d-roosevelt",
+    "date": "1941-01-06",
+    "place": "Congrès, Washington",
+    "context": "Dans son message sur l'état de l'Union, alors que les États-Unis ne sont pas encore en guerre, Roosevelt définit quatre libertés universelles qui inspireront la Déclaration universelle des droits de l'homme.",
+    "level": "advanced",
+    "category": "inspiration",
+    "themes": [
+      "liberté",
+      "paix",
+      "humanité"
+    ],
+    "content": "> [Ton : ardent et déterminé]\n\n[respire] In the future days, which we seek to make secure, we look forward to a world founded upon four essential human freedoms.\n\n[respire] The first is freedom of speech and expression—everywhere in the world.\n\n[respire] The second is freedom of every person to worship God in his own way—everywhere in the world.\n\n[respire] The third is freedom from want—which, translated into world terms, means economic understandings which will secure to every nation a healthy peacetime life for its inhabitants-everywhere in the world.\n\n[respire] The fourth is freedom from fear—which, translated into world terms, means a world-wide reduction of armaments to such a point and in such a thorough fashion that no nation will be in a position to commit an act of physical aggression against any neighbor—anywhere in the world.\n\n[respire] That is no vision of a distant millennium. [pause] It is a definite basis for a kind of world attainable in our own time and generation. [pause] That kind of world is the very antithesis of the so-called new order of tyranny which the dictators seek to create with the crash of a bomb. […] This nation has placed its destiny in the hands and heads and hearts of its millions of free men and women; and its faith in freedom under the guidance of God. [pause] Freedom means the supremacy of human rights everywhere. [pause] Our support goes to those who struggle to gain those rights or keep them. [pause] Our strength is our unity of purpose. [pause] To that high concept there can be no end save victory. [silence]",
+    "focus_skills": [
+      "structure en liste (first, second…)",
+      "refrain « everywhere in the world »",
+      "articulation des termes abstraits"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1945 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 2016. Œuvre du gouvernement fédéral (17 U.S.C. 105). Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Franklin_Delano_Roosevelt's_Eighth_State_of_the_Union_Address",
+    "full_text_url": "https://en.wikisource.org/wiki/Franklin_Delano_Roosevelt's_Eighth_State_of_the_Union_Address",
+    "excerpt": true,
+    "recommended_wpm": 125
+  },
+  {
+    "slug": "vivekananda-chicago",
+    "language": "en",
+    "title": "Response to Welcome (World's Parliament of Religions)",
+    "title_fr": "Discours au Parlement des religions (« Sœurs et frères d'Amérique »)",
+    "author": "Swami Vivekananda (1893)",
+    "orator": "swami-vivekananda",
+    "date": "1893-09-11",
+    "place": "Parlement mondial des religions, Chicago",
+    "context": "Lors de la séance d'ouverture du premier Parlement mondial des religions, le jeune moine inconnu est ovationné dès ses premiers mots et plaide pour la tolérance universelle.",
+    "level": "intermediate",
+    "category": "classique",
+    "themes": [
+      "humanité",
+      "paix"
+    ],
+    "content": "> [Ton : chaleureux et grave]\n\n[respire] Sisters and Brothers of America,\n\n[respire] It fills my heart with joy unspeakable to rise in response to the warm and cordial welcome which you have given us. [pause] I thank you in the name of the most ancient order of monks in the world; I thank you in the name of the mother of religions; and I thank you in the name of millions and millions of Hindu people of all classes and sects.\n\n[respire] My thanks, also, to some of the speakers on this platform who, referring to the delegates from the Orient, have told you that these men from far-off nations may well claim the honour of bearing to different lands the idea of toleration. [pause] I am proud to belong to a religion which has taught the world both tolerance and universal acceptance. [pause] We believe not only in universal toleration, but we accept all religions as true. [pause] I am proud to belong to a nation which has sheltered the persecuted and the refugees of all religions and all nations of the earth. [pause] I am proud to tell you that we have gathered in our bosom the purest remnant of the Israelites, who came to Southern India and took refuge with us in the very year in which their holy temple was shattered to pieces by Roman tyranny. [pause] I am proud to belong to the religion which has sheltered and is still fostering the remnant of the grand Zoroastrian nation. [silence]",
+    "focus_skills": [
+      "adresse chaleureuse au public",
+      "anaphores (I am proud…)",
+      "prononciation des noms propres"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1902 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1973. Texte tiré des Complete Works of Swami Vivekananda (vol. 1, 1re éd. 1907) : domaine public en Inde et aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_1/Addresses_at_The_Parliament_of_Religions/Response_to_Welcome",
+    "full_text_url": "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_1/Addresses_at_The_Parliament_of_Religions/Response_to_Welcome",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "gandhi-great-trial",
+    "language": "en",
+    "title": "Statement at the Great Trial (oral remarks before the written statement)",
+    "title_fr": "Déclaration au « Grand Procès »",
+    "author": "Mohandas K. Gandhi (1922)",
+    "orator": "mahatma-gandhi",
+    "date": "1922-03-18",
+    "place": "Ahmedabad, Inde",
+    "context": "Jugé pour sédition à cause de trois articles parus dans Young India, Gandhi plaide coupable et demande la peine la plus lourde, au nom de la non-violence. Il est condamné à six ans de prison.",
+    "level": "advanced",
+    "category": "plaidoyer",
+    "themes": [
+      "justice",
+      "liberté",
+      "indépendance"
+    ],
+    "content": "> [Ton : ferme et indigné]\n\n[respire] I wanted to avoid violence. [pause] I want to avoid violence. [pause] Non-violence is the first article of my faith. [pause] It is also the last article of my creed. [pause] But I had to make my choice. [pause] I had either to submit to a system which I considered had done an irreparable harm to my country, or incur the risk of the mad fury of my people bursting forth, when they understood the truth from my lips. [pause] I know that my people have sometimes gone mad. [pause] I am deeply sorry for it, and I am therefore here to submit not to a light penalty but to the highest penalty. [pause] I do not ask for mercy. [pause] I do not plead any extenuating act. [pause] I am here, therefore, to invite and cheerfully submit to the highest penalty that can be inflicted upon me for what in law is a deliberate crime and what appears to me to be the highest duty of a citizen. [pause] The only course open to you, the Judge, is as I am just going to say in my statement, either to resign your post, or inflict on me the severest penalty, if you believe that the system and law you are assisting to administer are good for the people. [pause] I do not expect that kind of conversion, but by the time I have finished with my statement you will perhaps have a glimpse of what is raging within my breast to run this maddest risk which a sane man can run. [silence]",
+    "focus_skills": [
+      "calme et fermeté",
+      "phrases déclaratives courtes",
+      "sincérité du ton"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1948 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 2019. Domaine public en Inde depuis 2009 (60 ans post mortem). Texte tiré d'une brochure publiée aux États-Unis dans les années 1920, reproduite de Young India : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/The_Trial_of_Gandhi",
+    "full_text_url": "https://en.wikisource.org/wiki/The_Trial_of_Gandhi",
+    "excerpt": true,
+    "recommended_wpm": 125
+  },
+  {
+    "slug": "nehru-tryst-with-destiny",
+    "language": "en",
+    "title": "Tryst with Destiny",
+    "title_fr": "Rendez-vous avec le destin",
+    "author": "Jawaharlal Nehru (1947)",
+    "orator": "jawaharlal-nehru",
+    "date": "1947-08-14",
+    "place": "Assemblée constituante, New Delhi",
+    "context": "À la veille de minuit, au moment où l'Inde devient indépendante, Nehru s'adresse à l'Assemblée constituante. Le discours est retransmis à la radio.",
+    "level": "beginner",
+    "category": "inspiration",
+    "themes": [
+      "indépendance",
+      "liberté",
+      "humanité"
+    ],
+    "content": "> [Ton : fier et solennel]\n\n[respire] Long years ago we made a tryst with destiny, and now the time comes when we shall redeem our pledge, not wholly or in full measure, but very substantially.\n\n[respire] At the stroke of the midnight hour, when the world sleeps, India will awake to life and freedom. [pause] A moment comes, which comes but rarely in history, when we step out from the old to the new, when an age ends, and when the soul of a nation, long suppressed, finds utterance. […] The ambition of the greatest man of our generation has been to wipe every tear from every eye. [pause] That may be beyond us, but as long as there are tears and suffering, so long our work will not be over. [silence]",
+    "focus_skills": [
+      "solennité et lenteur",
+      "images poétiques",
+      "pause avant les chutes de phrase"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Inde : vie + 60 ans, domaine public depuis 2025 ; en France, règle de la durée la plus courte (CPI art. L123-12)",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/A_Tryst_With_Destiny",
+    "full_text_url": "https://en.wikisource.org/wiki/A_Tryst_With_Destiny",
+    "excerpt": true,
+    "recommended_wpm": 95
+  },
+  {
+    "slug": "tagore-nationalism",
+    "language": "en",
+    "title": "Nationalism in the West",
+    "title_fr": "Le nationalisme en Occident",
+    "author": "Rabindranath Tagore (1917)",
+    "orator": "rabindranath-tagore",
+    "date": "1917",
+    "place": "Tournée de conférences aux États-Unis (1916-1917)",
+    "context": "En pleine Première Guerre mondiale, Tagore donne aux États-Unis une série de conférences où il oppose la société humaine à la « Nation », machine de pouvoir et de commerce. Le texte paraît en 1917.",
+    "level": "advanced",
+    "category": "inspiration",
+    "themes": [
+      "humanité",
+      "paix",
+      "liberté"
+    ],
+    "content": "> [Ton : chaleureux et grave]\n\n[respire] A nation, in the sense of the political and economic union of a people, is that aspect which a whole population assumes when organized for a mechanical purpose. [pause] Society as such has no ulterior purpose. [pause] It is an end in itself. [pause] It is a spontaneous self-expression of man as a social being. [pause] It is a natural regulation of human relationships, so that men can develop ideals of life in coöperation with one another. [pause] It has also a political side, but this is only for a special purpose. [pause] It is for self-preservation. [pause] It is merely the side of power, not of human ideals. [pause] And in the early days it had its separate place in society, restricted to the professionals. [pause] But when with the help of science and the perfecting of organization this power begins to grow and brings in harvests of wealth, then it crosses its boundaries with amazing rapidity. [pause] For then it goads all its neighbouring societies with greed of material prosperity, and consequent mutual jealousy, and by the fear of each other's growth into powerfulness. [pause] The time comes when it can stop no longer, for the competition grows keener, organization grows vaster, and selfishness attains supremacy. [pause] Trading upon the greed and fear of man, it occupies more and more space in society, and at last becomes its ruling force. […] When this organization of politics and commerce, whose other name is the Nation, becomes all powerful at the cost of the harmony of the higher social life, then it is an evil day for humanity. [pause] When a father becomes a gambler and his obligations to his family take the secondary place in his mind, then he is no longer a man, but an automaton led by the power of greed. [pause] Then he can do things which, in his normal state of mind, he would be ashamed to do. [silence]",
+    "focus_skills": [
+      "ton méditatif",
+      "définitions et raisonnement",
+      "articulation du vocabulaire abstrait"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1941 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 2012. Domaine public en Inde depuis 2002 ; Nationalism publié en 1917 (Macmillan) : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Nationalism/Nationalism_in_the_West",
+    "full_text_url": "https://en.wikisource.org/wiki/Nationalism/Nationalism_in_the_West",
+    "excerpt": true,
+    "recommended_wpm": 125
+  },
+  {
+    "slug": "emmet-speech-from-the-dock",
+    "language": "en",
+    "title": "Speech from the Dock",
+    "title_fr": "Discours depuis le banc des accusés",
+    "author": "Robert Emmet (1803)",
+    "orator": "robert-emmet",
+    "date": "1803-09-19",
+    "place": "Sessions House, Dublin",
+    "context": "Condamné à mort, Emmet répond au tribunal dans un discours improvisé qui se clôt sur la célèbre demande : que nul n'écrive son épitaphe tant que l'Irlande ne sera pas libre. Il en circule plusieurs versions.",
+    "level": "intermediate",
+    "category": "classique",
+    "themes": [
+      "indépendance",
+      "liberté",
+      "courage"
+    ],
+    "content": "> [Ton : fier et solennel]\n\n[respire] Let no man dare, when I am dead, to charge me with dishonour; let no man attaint my memory by believing that I could have engaged in any cause but that of my country’s liberty and independence; or that I could have become the pliant minion of power in the oppression and misery of my countrymen. […] I have but one request to ask at my departure from this world; it is—THE CHARITY OF ITS SILENCE. Let no man write my epitaph; for as no man who knows my motives dare now vindicate them, let not prejudice or ignorance asperse them. [pause] Let them and me rest in obscurity and peace, and my name remain uninscribed, until other times and other men can do justice to my character. [pause] When my country takes her place among the nations of the earth, then, and not till then, let my epitaph be written. [pause] I have done. [silence]",
+    "focus_skills": [
+      "dignité et retenue",
+      "anaphore « Let no man… »",
+      "chute finale ralentie"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1803 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1874. Texte du XIXe siècle : domaine public partout. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Speech_from_the_Dock_(Emmet)",
+    "full_text_url": "https://en.wikisource.org/wiki/Speech_from_the_Dock_(Emmet)",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "pearse-rossa-graveside",
+    "language": "en",
+    "title": "Oration at the Grave of O'Donovan Rossa",
+    "title_fr": "Oraison sur la tombe d'O'Donovan Rossa",
+    "author": "Patrick Pearse (1915)",
+    "orator": "patrick-pearse",
+    "date": "1915-08-01",
+    "place": "Cimetière de Glasnevin, Dublin",
+    "context": "Aux funérailles du vieux révolutionnaire fénian Jeremiah O'Donovan Rossa, Pearse prononce un éloge qui annonce l'insurrection de Pâques, huit mois plus tard.",
+    "level": "intermediate",
+    "category": "inspiration",
+    "themes": [
+      "indépendance",
+      "liberté",
+      "courage"
+    ],
+    "content": "> [Ton : fier et solennel]\n\n[respire] Our foes are strong and wise and wary; but, strong and wise and wary as they are, they cannot undo the miracles of God who ripens in the hearts of young men the seeds sown by the young men of a former generation. [pause] And the seed sown by the young men of ‘65 and ‘67 are coming to their miraculous ripening today. […] Life springs from death: and from the graves of patriot men and women spring living nations. [pause] The Defenders of this Realm have worked well in secret and in the open. [pause] They think that they have pacified Ireland. [pause] They think that they have purchased half of us and intimidated the other half. [pause] They think that they have foreseen everything, think that they have provided against everything; but the fools, the fools, the fools! — they have left us our Fenian dead, and, while Ireland holds these graves, Ireland unfree shall never be at peace. [silence]",
+    "focus_skills": [
+      "crescendo dramatique",
+      "répétition (the fools, the fools, the fools)",
+      "ton prophétique"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1916 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1987. Texte de 1915 : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Speech_at_the_Grave_of_O%E2%80%99Donovan_Rossa",
+    "full_text_url": "https://en.wikisource.org/wiki/Speech_at_the_Grave_of_O%E2%80%99Donovan_Rossa",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "oconnell-mullaghmast",
+    "language": "en",
+    "title": "Speech at Mullaghmast (In Favor of the Repeal of the Union)",
+    "title_fr": "Pour l'abrogation de l'Union (meeting de Mullaghmast)",
+    "author": "Daniel O'Connell (1843)",
+    "orator": "daniel-oconnell",
+    "date": "1843-10-01",
+    "place": "Mullaghmast, comté de Kildare",
+    "context": "Lors de l'un des « meetings monstres » de 1843, O'Connell exalte l'Irlande devant des centaines de milliers de personnes et promet la liberté par des moyens pacifiques.",
+    "level": "intermediate",
+    "category": "classique",
+    "themes": [
+      "indépendance",
+      "liberté",
+      "paix"
+    ],
+    "content": "> [Ton : fier et solennel]\n\n[respire] Let any man run around the horizon with his eye, and tell me if created nature ever produced anything so green and so lovely, so undulating, so teeming with production. [pause] The richest harvests that any land can produce are those reaped in Ireland; and then here are the sweetest meadows, the greenest fields, the loftiest mountains, the purest streams, the noblest rivers, the most capacious harbors—and her water power is equal to turn the machinery of the whole world. my friends, it is a country worth fighting for—it is a country worth dying for […] I will see prosperity again throughout your land—the busy hum of the shuttle and the tinkling of the smithy shall be heard again. [pause] We shall see the nailer employed even until the middle of the night, and the carpenter covering himself with his chips. [pause] I will see prosperity in all its gradations spreading through a happy, contented, religious land. [pause] I will hear the hymn of a happy people go forth at sunrise to God in praise of His mercies—and I will see the evening sun set down among the uplifted hands of a religious and free population. [pause] Every blessing that man can bestow and religion can confer upon the faithful heart shall spread throughout the land. [pause] Stand by me—join with me—I will say be obedient to me, and Ireland shall be free. [silence]",
+    "focus_skills": [
+      "lyrisme et énumérations",
+      "projection de la voix",
+      "appel final au public"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1847 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1918. Texte tiré de The World's Famous Orations, vol. 6 (1906) : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/The_World's_Famous_Orations/Volume_6/In_Favor_of_the_Repeal_of_the_Union",
+    "full_text_url": "https://en.wikisource.org/wiki/The_World's_Famous_Orations/Volume_6/In_Favor_of_the_Repeal_of_the_Union",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "elizabeth-tilbury",
+    "language": "en",
+    "title": "Speech to the Troops at Tilbury",
+    "title_fr": "Discours aux troupes de Tilbury",
+    "author": "Élisabeth Ire d'Angleterre (1588)",
+    "orator": "elizabeth-i",
+    "date": "1588-08-09",
+    "place": "Tilbury, Essex",
+    "context": "Alors que l'Invincible Armada menace l'Angleterre, la reine passe ses troupes en revue et leur affirme qu'elle vivra et mourra parmi elles. Date selon le calendrier julien (19 août grégorien).",
+    "level": "expert",
+    "category": "classique",
+    "themes": [
+      "courage",
+      "indépendance"
+    ],
+    "content": "> [Ton : énergique et résolu]\n\n[respire] My loving people,\n\n[respire] We have been persuaded by some that are careful of our safety, to take heed how we commit ourselves to armed multitudes, for fear of treachery; but I assure you I do not desire to live to distrust my faithful and loving people. [pause] Let tyrants fear, I have always so behaved myself that, under God, I have placed my chiefest strength and safeguard in the loyal hearts and good-will of my subjects; and therefore I am come amongst you, as you see, at this time, not for my recreation and disport, but being resolved, in the midst and heat of the battle, to live and die amongst you all; to lay down for my God, and for my kingdom, and my people, my honour and my blood, even in the dust.\n\n[respire] I know I have the body but of a weak and feeble woman; but I have the heart and stomach of a king, and of a king of England too, and think foul scorn that Parma or Spain, or any prince of Europe, should dare to invade the borders of my realm; to which rather than any dishonour shall grow by me, I myself will take up arms, I myself will be your general, judge, and rewarder of every one of your virtues in the field.\n\n[respire] I know already, for your forwardness you have deserved rewards and crowns; and We do assure you in the word of a prince, they shall be duly paid you. [pause] In the mean time, my lieutenant general shall be in my stead, than whom never prince commanded a more noble or worthy subject; not doubting but by your obedience to my general, by your concord in the camp, and your valour in the field, we shall shortly have a famous victory over those enemies of my God, of my kingdom, and of my people. [silence]",
+    "focus_skills": [
+      "anglais élisabéthain : articulation et rythme",
+      "autorité et noblesse du ton",
+      "phrases longues à découper"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1603 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1674. Texte connu par une lettre de Leonel Sharp publiée en 1691 : domaine public partout. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Speech_to_the_Troops_at_Tilbury",
+    "full_text_url": "https://en.wikisource.org/wiki/Speech_to_the_Troops_at_Tilbury",
+    "excerpt": true,
+    "recommended_wpm": 140
+  },
+  {
+    "slug": "brown-last-speech",
+    "language": "en",
+    "title": "Speech to the Court at His Trial",
+    "title_fr": "Dernier discours au tribunal",
+    "author": "John Brown (1859)",
+    "orator": "john-brown",
+    "date": "1859-11-02",
+    "place": "Charles Town, Virginie (aujourd'hui Virginie-Occidentale)",
+    "context": "Avant le prononcé de sa condamnation à mort, Brown justifie son action au nom de la loi divine et de l'égalité des hommes. Il est exécuté un mois plus tard.",
+    "level": "intermediate",
+    "category": "plaidoyer",
+    "themes": [
+      "abolition",
+      "justice"
+    ],
+    "content": "> [Ton : grave et indigné]\n\n[respire] This court acknowledges, as I suppose, the validity of the law of God. [pause] I see a book kissed here which I suppose to be the Bible, or at least the New Testament. [pause] That teaches me that all things whatsoever I would that men should do to me, I should do even so to them. [pause] It teaches me, further, to \"remember them that are in bonds, as bound with them.\" I endeavored to act up to that instruction. [pause] I say I am yet too young to understand that God is any respecter of persons. [pause] I believe that to have interfered as I have done--as I have always freely admitted I have done--in behalf of His despised poor was not wrong, but right. [pause] Now, if it is deemed necessary that I should forfeit my life for the furtherance of the ends of justice, and mingle my blood further with the blood of my children and with the blood of millions in this slave country whose rights are disregarded by wicked, cruel, and unjust enactments--I submit; so let it be done! [silence]",
+    "focus_skills": [
+      "sobriété et conviction",
+      "citation intégrée",
+      "montée vers la conclusion"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1859 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1930. Texte tiré de The World's Famous Orations, vol. 9 (1906) : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/The_World's_Famous_Orations/Volume_9/His_Speech_to_the_Court_at_His_Trial",
+    "full_text_url": "https://en.wikisource.org/wiki/The_World's_Famous_Orations/Volume_9/His_Speech_to_the_Court_at_His_Trial",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "wilberforce-abolition",
+    "language": "en",
+    "title": "Speech on the Abolition of the Slave Trade",
+    "title_fr": "Discours sur l'abolition de la traite",
+    "author": "William Wilberforce (1789)",
+    "orator": "william-wilberforce",
+    "date": "1789-05-12",
+    "place": "Chambre des communes, Londres",
+    "context": "Dans son premier grand discours abolitionniste, Wilberforce refuse d'accuser les marchands et appelle tout le Parlement à reconnaître sa responsabilité collective.",
+    "level": "intermediate",
+    "category": "plaidoyer",
+    "themes": [
+      "abolition",
+      "justice",
+      "humanité"
+    ],
+    "content": "> [Ton : grave et indigné]\n\n[respire] I wish exceedingly, in the outset, to guard both myself and the House from entering into the subject with any sort of passion. [pause] It is not their passions I shall appeal to—I ask only for their cool and impartial reason; and I wish not to take them by surprize, but to deliberate; point by point, upon every part of this question. [pause] I mean not to accuse any one, but to take the shame upon myself, in common, indeed, with the whole Parliament of Great Britain, for having suffered this horrid trade to be carried on, under their authority. [pause] We are all guilty—we ought all to plead guilty, and not to exculpate ourselves, by throwing the blame on others; and I therefore deprecate every kind of reflection, against the various descriptions of people who are more immediately involved in this wretched business. [silence]",
+    "focus_skills": [
+      "ton mesuré et raisonné",
+      "anglais du XVIIIe siècle",
+      "mise en valeur de « We are all guilty »"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1833 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1904. Brochure imprimée à Londres vers 1789-1791 (Logographic Press) : domaine public partout. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/The_Speech_of_William_Wilberforce,_Esq.,_Representative_for_the_County_of_York,_on_Wednesday_the_13th_of_May,_1789,_on_the_Question_of_the_Abolition_of_the_Slave_Trade",
+    "full_text_url": "https://en.wikisource.org/wiki/The_Speech_of_William_Wilberforce,_Esq.,_Representative_for_the_County_of_York,_on_Wednesday_the_13th_of_May,_1789,_on_the_Question_of_the_Abolition_of_the_Slave_Trade",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "emerson-american-scholar",
+    "language": "en",
+    "title": "The American Scholar",
+    "title_fr": "Le Savant américain",
+    "author": "Ralph Waldo Emerson (1837)",
+    "orator": "ralph-waldo-emerson",
+    "date": "1837-08-31",
+    "place": "Société Phi Beta Kappa, Cambridge, Massachusetts",
+    "context": "Devant les étudiants de Harvard, Emerson appelle les intellectuels américains à s'affranchir de l'Europe et à penser par eux-mêmes ; on a parlé de « déclaration d'indépendance intellectuelle » de l'Amérique.",
+    "level": "expert",
+    "category": "classique",
+    "themes": [
+      "éducation",
+      "indépendance",
+      "liberté"
+    ],
+    "content": "> [Ton : clair et convaincu]\n\n[respire] The scholar is that man who must take up into himself all the ability of the time, all the contributions of the past, all the hopes of the future. [pause] He must be an university of knowledges. [pause] If there be one lesson more than another, which should pierce his ear, it is, The world is nothing, the man is all; in yourself is the law of all nature, and you know not yet how a globule of sap ascends; in yourself slumbers the whole of Reason; it is for you to know all, it is for you to dare all. [pause] Mr. [pause] President and Gentlemen, this confidence in the unsearched might of man belongs, by all motives, by all prophecy, by all preparation, to the American Scholar. [pause] We have listened too long to the courtly muses of Europe. [pause] The spirit of the American freeman is already suspected to be timid, imitative, tame. [pause] Public and private avarice make the air we breathe thick and fat. [pause] The scholar is decent, indolent, complaisant. [pause] See already the tragic consequence. [pause] The mind of this country, taught to aim at low objects, eats upon itself. [pause] There is no work for any but the decorous and the complaisant. [pause] Young men of the fairest promise, who begin life upon our shores, inflated by the mountain winds, shined upon by all the stars of God, find the earth below not in unison with these,—but are hindered from action by the disgust which the principles on which business is managed inspire, and turn drudges, or die of disgust,—some of them suicides. [pause] What is the remedy? [pause] They did not yet see, and thousands of young men as hopeful now crowding to the barriers for the career, do not yet see, that, if the single man plant himself indomitably on his instincts, and there abide, the huge world will come round to him. [pause] Patience,—patience;—with the shades of all the good and great for company; and for solace, the perspective of your own infinite life; and for work, the study and the communication of principles, the making those instincts prevalent, the conversion of the world. [pause] Is it not the chief disgrace in the world, not to be an unit;—not to be reckoned one character;—not to yield that peculiar fruit which each man was created to bear, but to be reckoned in the gross, in the hundred, or the thousand, of the party, the section, to which we belong; and our opinion predicted geographically, as the north, or the south. [pause] Not so, brothers and friends,—please God, ours shall not be so. [pause] We will walk on our own feet; we will work with our own hands; we will speak our own minds. [pause] Then shall man be no longer a name for pity, for doubt, and for sensual indulgence. [pause] The dread of man and the love of man shall be a wall of defence and a wreath of joy around all. [pause] A nation of men will for the first time exist, because each believes himself inspired by the Divine Soul which also inspires all men. [silence]",
+    "focus_skills": [
+      "phrases longues et denses",
+      "ponctuation complexe à respirer",
+      "ton exhortatif final"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1882 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1953. Texte de la 2e édition (Boston, 1838) : publié avant 1931 : domaine public aux États-Unis. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/The_American_Scholar",
+    "full_text_url": "https://en.wikisource.org/wiki/The_American_Scholar",
+    "excerpt": true,
+    "recommended_wpm": 140
+  },
+  {
+    "slug": "faraday-candle",
+    "language": "en",
+    "title": "The Chemical History of a Candle (Lecture I)",
+    "title_fr": "Histoire chimique d'une chandelle (première conférence)",
+    "author": "Michael Faraday (1860)",
+    "orator": "michael-faraday",
+    "date": "1860",
+    "place": "Royal Institution, Londres",
+    "context": "Lors de ses conférences de Noël 1860-1861 destinées aux enfants, Faraday explique toute la science à partir d'une simple bougie. Les conférences sont publiées en 1861.",
+    "level": "intermediate",
+    "category": "classique",
+    "themes": [
+      "science et progrès",
+      "éducation"
+    ],
+    "content": "> [Ton : curieux et posé]\n\n[respire] I PURPOSE, in return for the honour you do us by coming to see what are our proceedings here, to bring before you, in the course of these lectures, the Chemical History of a Candle. [pause] I have taken this subject on a former occasion; and were it left to my own will, I should prefer to repeat it almost every year—so abundant is the interest that attaches itself to the subject, so wonderful are the varieties of outlet which it offers into the various departments of philosophy. [pause] There is not a law under which any part of this universe is governed which does not come into play, and is touched upon in these phenomena. [pause] There is no better, there is no more open door by which you can enter into the study of natural philosophy, than by considering the physical phenomena of a candle. [pause] I trust, therefore, I shall not disappoint you in choosing this for my subject rather than any newer topic, which could not be better, were it even so good. […] I claim the privilege of speaking to juveniles as a juvenile myself. [silence]",
+    "focus_skills": [
+      "ton de vulgarisation bienveillant",
+      "clarté de l'exposé",
+      "phrases longues à découper"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1867 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 1938. Texte publié en 1861 : domaine public partout. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/The_Chemical_History_of_a_Candle/Lecture_I",
+    "full_text_url": "https://en.wikisource.org/wiki/The_Chemical_History_of_a_Candle/Lecture_I",
+    "excerpt": true,
+    "recommended_wpm": 110
+  },
+  {
+    "slug": "george-vi-christmas-1939",
+    "language": "en",
+    "title": "Christmas Broadcast, 1939",
+    "title_fr": "Message de Noël 1939",
+    "author": "George VI (1939)",
+    "orator": "george-vi",
+    "date": "1939-12-25",
+    "place": "Sandringham (radiodiffusion BBC)",
+    "context": "Pour le premier Noël de la guerre, le roi s'adresse à l'Empire par la radio. L'extrait exclut le poème de Minnie Louise Haskins cité en conclusion, encore protégé en France.",
+    "level": "beginner",
+    "category": "inspiration",
+    "themes": [
+      "paix",
+      "courage"
+    ],
+    "content": "> [Ton : grave et apaisé]\n\n[respire] The festival which we all know as Christmas is, above all, the festival of peace and of the home. [pause] Among all free peoples the love of peace is profound, for this alone gives security to the home. [pause] But true peace is in the hearts of men, and it is the tragedy of this time that there are powerful countries whose whole direction and policy are based on aggression and the suppression of all that we hold dear for mankind. […] A new year is at hand. [pause] We cannot tell what it will bring. [pause] If it brings peace how thankful we shall all be. [pause] If it brings continued struggle, we shall remain undaunted. [silence]",
+    "focus_skills": [
+      "débit lent et régulier",
+      "diction radiophonique",
+      "phrases simples et posées"
+    ],
+    "license": "Public Domain",
+    "license_basis": "Auteur mort en 1952 : domaine public en France (70 ans post mortem, art. L123-1 CPI) depuis le 1er janvier 2023. Crown copyright expiré (publié avant 1976, selon Wikisource). Les vers de M. L. Haskins (morte en 1957, protégés en France jusqu'au 1er janvier 2028) sont exclus de l'extrait. Transcription sans apport original (pas de droit voisin sur un texte du domaine public).",
+    "source_label": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Christmas_Message,_1939",
+    "full_text_url": "https://en.wikisource.org/wiki/Christmas_Message,_1939",
+    "excerpt": true,
+    "recommended_wpm": 95
+  }
+]

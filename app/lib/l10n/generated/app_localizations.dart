@@ -639,6 +639,504 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tout fonctionne sur ton téléphone. Le compte et la synchronisation facultatifs arrivent bientôt.'**
   String get profileGuestModeBody;
+
+  /// No description provided for @navSpeeches.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discours'**
+  String get navSpeeches;
+
+  /// No description provided for @navDiction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Diction'**
+  String get navDiction;
+
+  /// No description provided for @navMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moi'**
+  String get navMe;
+
+  /// No description provided for @speechesHeadlineStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta voix, ton '**
+  String get speechesHeadlineStart;
+
+  /// No description provided for @speechesHeadlineWord.
+  ///
+  /// In fr, this message translates to:
+  /// **'rythme'**
+  String get speechesHeadlineWord;
+
+  /// No description provided for @speechesHeadlineEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'.'**
+  String get speechesHeadlineEnd;
+
+  /// No description provided for @speechesReadNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'À lire maintenant'**
+  String get speechesReadNow;
+
+  /// No description provided for @speechesReadNowButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire maintenant'**
+  String get speechesReadNowButton;
+
+  /// No description provided for @speechesOratorsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grands orateurs'**
+  String get speechesOratorsTitle;
+
+  /// No description provided for @speechesSeeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get speechesSeeAll;
+
+  /// No description provided for @speechesAllOrators.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les orateurs'**
+  String get speechesAllOrators;
+
+  /// No description provided for @speechesVoices.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} voix'**
+  String speechesVoices(int count);
+
+  /// No description provided for @speechesExploreTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Explorer'**
+  String get speechesExploreTitle;
+
+  /// No description provided for @speechesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} discours'**
+  String speechesCount(int count);
+
+  /// No description provided for @speechesFooter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Textes du domaine public · hors ligne'**
+  String get speechesFooter;
+
+  /// No description provided for @speechesEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun discours ici'**
+  String get speechesEmptyTitle;
+
+  /// No description provided for @speechesEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Change de niveau ou retire un filtre.'**
+  String get speechesEmptyBody;
+
+  /// No description provided for @speechesEmptyAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer les filtres'**
+  String get speechesEmptyAction;
+
+  /// No description provided for @speechesLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contenu n\'a pas pu être chargé.'**
+  String get speechesLoadError;
+
+  /// No description provided for @speechesRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get speechesRetry;
+
+  /// No description provided for @speechesNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu introuvable'**
+  String get speechesNotFound;
+
+  /// No description provided for @levelHintBeginner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Textes courts, phrases simples'**
+  String get levelHintBeginner;
+
+  /// No description provided for @levelHintIntermediate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrases plus longues, pauses marquées'**
+  String get levelHintIntermediate;
+
+  /// No description provided for @levelHintAdvanced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Périodes amples, contrastes'**
+  String get levelHintAdvanced;
+
+  /// No description provided for @levelHintExpert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue classique, grand souffle'**
+  String get levelHintExpert;
+
+  /// No description provided for @levelProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{read} sur {total} lus'**
+  String levelProgress(int read, int total);
+
+  /// No description provided for @languageFr.
+  ///
+  /// In fr, this message translates to:
+  /// **'FR'**
+  String get languageFr;
+
+  /// No description provided for @languageVo.
+  ///
+  /// In fr, this message translates to:
+  /// **'VO'**
+  String get languageVo;
+
+  /// No description provided for @languageAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get languageAll;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get languageLabel;
+
+  /// No description provided for @filtersButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtres'**
+  String get filtersButton;
+
+  /// No description provided for @filtersClearAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout effacer'**
+  String get filtersClearAll;
+
+  /// No description provided for @filtersRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le filtre {name}'**
+  String filtersRemove(String name);
+
+  /// No description provided for @filtersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtrer les discours'**
+  String get filtersTitle;
+
+  /// No description provided for @filtersTheme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème'**
+  String get filtersTheme;
+
+  /// No description provided for @filtersEra.
+  ///
+  /// In fr, this message translates to:
+  /// **'Époque'**
+  String get filtersEra;
+
+  /// No description provided for @filtersRegion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Région'**
+  String get filtersRegion;
+
+  /// No description provided for @filtersRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type d\'orateur'**
+  String get filtersRole;
+
+  /// No description provided for @filtersReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get filtersReset;
+
+  /// No description provided for @filtersShow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir {count} discours'**
+  String filtersShow(int count);
+
+  /// No description provided for @filtersClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get filtersClose;
+
+  /// No description provided for @eraBefore1789.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant 1789'**
+  String get eraBefore1789;
+
+  /// No description provided for @eraRevolution.
+  ///
+  /// In fr, this message translates to:
+  /// **'Révolution'**
+  String get eraRevolution;
+
+  /// No description provided for @eraNineteenth.
+  ///
+  /// In fr, this message translates to:
+  /// **'XIXe siècle'**
+  String get eraNineteenth;
+
+  /// No description provided for @eraEarlyTwentieth.
+  ///
+  /// In fr, this message translates to:
+  /// **'1900–1945'**
+  String get eraEarlyTwentieth;
+
+  /// No description provided for @eraAfter1945.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après 1945'**
+  String get eraAfter1945;
+
+  /// No description provided for @oratorsKicker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grands orateurs'**
+  String get oratorsKicker;
+
+  /// No description provided for @oratorsHeadlineStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les '**
+  String get oratorsHeadlineStart;
+
+  /// No description provided for @oratorsHeadlineWord.
+  ///
+  /// In fr, this message translates to:
+  /// **'voix'**
+  String get oratorsHeadlineWord;
+
+  /// No description provided for @oratorsHeadlineEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **' qui ont marqué l\'histoire.'**
+  String get oratorsHeadlineEnd;
+
+  /// No description provided for @oratorsSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{orators} orateurs · {speeches} discours du domaine public'**
+  String oratorsSummary(int orators, int speeches);
+
+  /// No description provided for @oratorsSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un orateur, un pays…'**
+  String get oratorsSearchHint;
+
+  /// No description provided for @oratorsRegionAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get oratorsRegionAll;
+
+  /// No description provided for @oratorsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun orateur} =1{1 orateur} other{{count} orateurs}}'**
+  String oratorsCount(int count);
+
+  /// No description provided for @oratorsSortEra.
+  ///
+  /// In fr, this message translates to:
+  /// **'Époque'**
+  String get oratorsSortEra;
+
+  /// No description provided for @oratorsSortAz.
+  ///
+  /// In fr, this message translates to:
+  /// **'A–Z'**
+  String get oratorsSortAz;
+
+  /// No description provided for @oratorsSortLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tri'**
+  String get oratorsSortLabel;
+
+  /// No description provided for @oratorsGenBefore1700.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nés avant 1700'**
+  String get oratorsGenBefore1700;
+
+  /// No description provided for @oratorsGen18.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nés au XVIIIe siècle'**
+  String get oratorsGen18;
+
+  /// No description provided for @oratorsGenEarly19.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nés de 1800 à 1849'**
+  String get oratorsGenEarly19;
+
+  /// No description provided for @oratorsGenLate19.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nés de 1850 à 1899'**
+  String get oratorsGenLate19;
+
+  /// No description provided for @oratorsGen20.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nés au XXe siècle'**
+  String get oratorsGen20;
+
+  /// No description provided for @oratorsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun orateur trouvé'**
+  String get oratorsEmptyTitle;
+
+  /// No description provided for @oratorsEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essaie un autre nom ou un pays.'**
+  String get oratorsEmptyBody;
+
+  /// No description provided for @oratorSpeechesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ses discours'**
+  String get oratorSpeechesTitle;
+
+  /// No description provided for @speechVoBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'VO'**
+  String get speechVoBadge;
+
+  /// No description provided for @speechVoLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'VO anglaise'**
+  String get speechVoLong;
+
+  /// No description provided for @speechMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'~{count} min'**
+  String speechMinutes(int count);
+
+  /// No description provided for @speechSeconds.
+  ///
+  /// In fr, this message translates to:
+  /// **'~{count} s'**
+  String speechSeconds(int count);
+
+  /// No description provided for @speechWords.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} mots'**
+  String speechWords(int count);
+
+  /// No description provided for @speechRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire'**
+  String get speechRead;
+
+  /// No description provided for @speechDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lu'**
+  String get speechDone;
+
+  /// No description provided for @speechExcerpt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Extrait'**
+  String get speechExcerpt;
+
+  /// No description provided for @speechFullText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte intégral'**
+  String get speechFullText;
+
+  /// No description provided for @speechLicense.
+  ///
+  /// In fr, this message translates to:
+  /// **'Licence : {license}'**
+  String speechLicense(String license);
+
+  /// No description provided for @speechSource.
+  ///
+  /// In fr, this message translates to:
+  /// **'Source : {source}'**
+  String speechSource(String source);
+
+  /// No description provided for @speechFavoriteAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get speechFavoriteAdd;
+
+  /// No description provided for @speechFavoriteRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get speechFavoriteRemove;
+
+  /// No description provided for @speechTone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton : {note}'**
+  String speechTone(String note);
+
+  /// No description provided for @markerPause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause'**
+  String get markerPause;
+
+  /// No description provided for @markerSilence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Silence'**
+  String get markerSilence;
+
+  /// No description provided for @markerBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Respire'**
+  String get markerBreath;
+
+  /// No description provided for @navBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get navBack;
 }
 
 class _AppLocalizationsDelegate

@@ -319,4 +319,286 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get profileGuestModeBody =>
       'Tout fonctionne sur ton téléphone. Le compte et la synchronisation facultatifs arrivent bientôt.';
+
+  @override
+  String get navSpeeches => 'Discours';
+
+  @override
+  String get navDiction => 'Diction';
+
+  @override
+  String get navMe => 'Moi';
+
+  @override
+  String get speechesHeadlineStart => 'Ta voix, ton ';
+
+  @override
+  String get speechesHeadlineWord => 'rythme';
+
+  @override
+  String get speechesHeadlineEnd => '.';
+
+  @override
+  String get speechesReadNow => 'À lire maintenant';
+
+  @override
+  String get speechesReadNowButton => 'Lire maintenant';
+
+  @override
+  String get speechesOratorsTitle => 'Grands orateurs';
+
+  @override
+  String get speechesSeeAll => 'Tout voir';
+
+  @override
+  String get speechesAllOrators => 'Tous les orateurs';
+
+  @override
+  String speechesVoices(int count) {
+    return '$count voix';
+  }
+
+  @override
+  String get speechesExploreTitle => 'Explorer';
+
+  @override
+  String speechesCount(int count) {
+    return '$count discours';
+  }
+
+  @override
+  String get speechesFooter => 'Textes du domaine public · hors ligne';
+
+  @override
+  String get speechesEmptyTitle => 'Aucun discours ici';
+
+  @override
+  String get speechesEmptyBody => 'Change de niveau ou retire un filtre.';
+
+  @override
+  String get speechesEmptyAction => 'Retirer les filtres';
+
+  @override
+  String get speechesLoadError => 'Le contenu n\'a pas pu être chargé.';
+
+  @override
+  String get speechesRetry => 'Réessayer';
+
+  @override
+  String get speechesNotFound => 'Contenu introuvable';
+
+  @override
+  String get levelHintBeginner => 'Textes courts, phrases simples';
+
+  @override
+  String get levelHintIntermediate => 'Phrases plus longues, pauses marquées';
+
+  @override
+  String get levelHintAdvanced => 'Périodes amples, contrastes';
+
+  @override
+  String get levelHintExpert => 'Langue classique, grand souffle';
+
+  @override
+  String levelProgress(int read, int total) {
+    return '$read sur $total lus';
+  }
+
+  @override
+  String get languageFr => 'FR';
+
+  @override
+  String get languageVo => 'VO';
+
+  @override
+  String get languageAll => 'Tout';
+
+  @override
+  String get languageLabel => 'Langue';
+
+  @override
+  String get filtersButton => 'Filtres';
+
+  @override
+  String get filtersClearAll => 'Tout effacer';
+
+  @override
+  String filtersRemove(String name) {
+    return 'Retirer le filtre $name';
+  }
+
+  @override
+  String get filtersTitle => 'Filtrer les discours';
+
+  @override
+  String get filtersTheme => 'Thème';
+
+  @override
+  String get filtersEra => 'Époque';
+
+  @override
+  String get filtersRegion => 'Région';
+
+  @override
+  String get filtersRole => 'Type d\'orateur';
+
+  @override
+  String get filtersReset => 'Réinitialiser';
+
+  @override
+  String filtersShow(int count) {
+    return 'Voir $count discours';
+  }
+
+  @override
+  String get filtersClose => 'Fermer';
+
+  @override
+  String get eraBefore1789 => 'Avant 1789';
+
+  @override
+  String get eraRevolution => 'Révolution';
+
+  @override
+  String get eraNineteenth => 'XIXe siècle';
+
+  @override
+  String get eraEarlyTwentieth => '1900–1945';
+
+  @override
+  String get eraAfter1945 => 'Après 1945';
+
+  @override
+  String get oratorsKicker => 'Grands orateurs';
+
+  @override
+  String get oratorsHeadlineStart => 'Les ';
+
+  @override
+  String get oratorsHeadlineWord => 'voix';
+
+  @override
+  String get oratorsHeadlineEnd => ' qui ont marqué l\'histoire.';
+
+  @override
+  String oratorsSummary(int orators, int speeches) {
+    return '$orators orateurs · $speeches discours du domaine public';
+  }
+
+  @override
+  String get oratorsSearchHint => 'Rechercher un orateur, un pays…';
+
+  @override
+  String get oratorsRegionAll => 'Toutes';
+
+  @override
+  String oratorsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orateurs',
+      one: '1 orateur',
+      zero: 'Aucun orateur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get oratorsSortEra => 'Époque';
+
+  @override
+  String get oratorsSortAz => 'A–Z';
+
+  @override
+  String get oratorsSortLabel => 'Tri';
+
+  @override
+  String get oratorsGenBefore1700 => 'Nés avant 1700';
+
+  @override
+  String get oratorsGen18 => 'Nés au XVIIIe siècle';
+
+  @override
+  String get oratorsGenEarly19 => 'Nés de 1800 à 1849';
+
+  @override
+  String get oratorsGenLate19 => 'Nés de 1850 à 1899';
+
+  @override
+  String get oratorsGen20 => 'Nés au XXe siècle';
+
+  @override
+  String get oratorsEmptyTitle => 'Aucun orateur trouvé';
+
+  @override
+  String get oratorsEmptyBody => 'Essaie un autre nom ou un pays.';
+
+  @override
+  String get oratorSpeechesTitle => 'Ses discours';
+
+  @override
+  String get speechVoBadge => 'VO';
+
+  @override
+  String get speechVoLong => 'VO anglaise';
+
+  @override
+  String speechMinutes(int count) {
+    return '~$count min';
+  }
+
+  @override
+  String speechSeconds(int count) {
+    return '~$count s';
+  }
+
+  @override
+  String speechWords(int count) {
+    return '$count mots';
+  }
+
+  @override
+  String get speechRead => 'Lire';
+
+  @override
+  String get speechDone => 'Lu';
+
+  @override
+  String get speechExcerpt => 'Extrait';
+
+  @override
+  String get speechFullText => 'Texte intégral';
+
+  @override
+  String speechLicense(String license) {
+    return 'Licence : $license';
+  }
+
+  @override
+  String speechSource(String source) {
+    return 'Source : $source';
+  }
+
+  @override
+  String get speechFavoriteAdd => 'Ajouter aux favoris';
+
+  @override
+  String get speechFavoriteRemove => 'Retirer des favoris';
+
+  @override
+  String speechTone(String note) {
+    return 'Ton : $note';
+  }
+
+  @override
+  String get markerPause => 'Pause';
+
+  @override
+  String get markerSilence => 'Silence';
+
+  @override
+  String get markerBreath => 'Respire';
+
+  @override
+  String get navBack => 'Retour';
 }

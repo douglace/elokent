@@ -156,5 +156,185 @@
   },
   "onboardingEditChoice": "Modifier",
   "profileGuestModeTitle": "Mode invité hors ligne",
-  "profileGuestModeBody": "Tout fonctionne sur ton téléphone. Le compte et la synchronisation facultatifs arrivent bientôt."
+  "profileGuestModeBody": "Tout fonctionne sur ton téléphone. Le compte et la synchronisation facultatifs arrivent bientôt.",
+  "navSpeeches": "Discours",
+  "navDiction": "Diction",
+  "navMe": "Moi",
+  "speechesHeadlineStart": "Ta voix, ton ",
+  "speechesHeadlineWord": "rythme",
+  "speechesHeadlineEnd": ".",
+  "speechesReadNow": "À lire maintenant",
+  "speechesReadNowButton": "Lire maintenant",
+  "speechesOratorsTitle": "Grands orateurs",
+  "speechesSeeAll": "Tout voir",
+  "speechesAllOrators": "Tous les orateurs",
+  "speechesVoices": "{count} voix",
+  "@speechesVoices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "speechesExploreTitle": "Explorer",
+  "speechesCount": "{count} discours",
+  "@speechesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "speechesFooter": "Textes du domaine public · hors ligne",
+  "speechesEmptyTitle": "Aucun discours ici",
+  "speechesEmptyBody": "Change de niveau ou retire un filtre.",
+  "speechesEmptyAction": "Retirer les filtres",
+  "speechesLoadError": "Le contenu n'a pas pu être chargé.",
+  "speechesRetry": "Réessayer",
+  "speechesNotFound": "Contenu introuvable",
+  "levelHintBeginner": "Textes courts, phrases simples",
+  "levelHintIntermediate": "Phrases plus longues, pauses marquées",
+  "levelHintAdvanced": "Périodes amples, contrastes",
+  "levelHintExpert": "Langue classique, grand souffle",
+  "levelProgress": "{read} sur {total} lus",
+  "@levelProgress": {
+    "placeholders": {
+      "read": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "languageFr": "FR",
+  "languageVo": "VO",
+  "languageAll": "Tout",
+  "languageLabel": "Langue",
+  "filtersButton": "Filtres",
+  "filtersClearAll": "Tout effacer",
+  "filtersRemove": "Retirer le filtre {name}",
+  "@filtersRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersTitle": "Filtrer les discours",
+  "filtersTheme": "Thème",
+  "filtersEra": "Époque",
+  "filtersRegion": "Région",
+  "filtersRole": "Type d'orateur",
+  "filtersReset": "Réinitialiser",
+  "filtersShow": "Voir {count} discours",
+  "@filtersShow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersClose": "Fermer",
+  "eraBefore1789": "Avant 1789",
+  "eraRevolution": "Révolution",
+  "eraNineteenth": "XIXe siècle",
+  "eraEarlyTwentieth": "1900–1945",
+  "eraAfter1945": "Après 1945",
+  "oratorsKicker": "Grands orateurs",
+  "oratorsHeadlineStart": "Les ",
+  "oratorsHeadlineWord": "voix",
+  "oratorsHeadlineEnd": " qui ont marqué l'histoire.",
+  "oratorsSummary": "{orators} orateurs · {speeches} discours du domaine public",
+  "@oratorsSummary": {
+    "placeholders": {
+      "orators": {
+        "type": "int"
+      },
+      "speeches": {
+        "type": "int"
+      }
+    }
+  },
+  "oratorsSearchHint": "Rechercher un orateur, un pays…",
+  "oratorsRegionAll": "Toutes",
+  "oratorsCount": "{count, plural, =0{Aucun orateur} =1{1 orateur} other{{count} orateurs}}",
+  "@oratorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "oratorsSortEra": "Époque",
+  "oratorsSortAz": "A–Z",
+  "oratorsSortLabel": "Tri",
+  "oratorsGenBefore1700": "Nés avant 1700",
+  "oratorsGen18": "Nés au XVIIIe siècle",
+  "oratorsGenEarly19": "Nés de 1800 à 1849",
+  "oratorsGenLate19": "Nés de 1850 à 1899",
+  "oratorsGen20": "Nés au XXe siècle",
+  "oratorsEmptyTitle": "Aucun orateur trouvé",
+  "oratorsEmptyBody": "Essaie un autre nom ou un pays.",
+  "oratorSpeechesTitle": "Ses discours",
+  "speechVoBadge": "VO",
+  "speechVoLong": "VO anglaise",
+  "speechMinutes": "~{count} min",
+  "@speechMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "speechSeconds": "~{count} s",
+  "@speechSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "speechWords": "{count} mots",
+  "@speechWords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "speechRead": "Lire",
+  "speechDone": "Lu",
+  "speechExcerpt": "Extrait",
+  "speechFullText": "Texte intégral",
+  "speechLicense": "Licence : {license}",
+  "@speechLicense": {
+    "placeholders": {
+      "license": {
+        "type": "String"
+      }
+    }
+  },
+  "speechSource": "Source : {source}",
+  "@speechSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "speechFavoriteAdd": "Ajouter aux favoris",
+  "speechFavoriteRemove": "Retirer des favoris",
+  "speechTone": "Ton : {note}",
+  "@speechTone": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "markerPause": "Pause",
+  "markerSilence": "Silence",
+  "markerBreath": "Respire",
+  "navBack": "Retour"
 }

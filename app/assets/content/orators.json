@@ -1,0 +1,512 @@
+[
+  {
+    "slug": "elizabeth-i",
+    "name": "Élisabeth Ire d'Angleterre",
+    "born": 1533,
+    "died": 1603,
+    "country": "Angleterre",
+    "region": "Europe",
+    "role": "chef d'État",
+    "bio": "Fille d'Henri VIII et d'Anne Boleyn, elle règne sur l'Angleterre de 1558 à 1603. Son règne voit la victoire sur l'Invincible Armada et l'essor du théâtre élisabéthain."
+  },
+  {
+    "slug": "patrick-henry",
+    "name": "Patrick Henry",
+    "born": 1736,
+    "died": 1799,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "parlementaire",
+    "bio": "Avocat et orateur virginien, il est l'une des voix les plus ardentes de la Révolution américaine. Il devient ensuite le premier gouverneur de l'État de Virginie."
+  },
+  {
+    "slug": "olympe-de-gouges",
+    "name": "Olympe de Gouges",
+    "born": 1748,
+    "died": 1793,
+    "country": "France",
+    "region": "Europe",
+    "role": "militant",
+    "bio": "Femme de lettres et pionnière du féminisme, elle réclame dès 1791 l'égalité civile et politique des femmes. Elle est guillotinée en 1793 pour ses écrits."
+  },
+  {
+    "slug": "jean-jacques-dessalines",
+    "name": "Jean-Jacques Dessalines",
+    "born": 1758,
+    "died": 1806,
+    "country": "Haïti",
+    "region": "Amériques",
+    "role": "chef d'État",
+    "bio": "Ancien esclave devenu général de l'armée indigène, Jean-Jacques Dessalines mène la guerre victorieuse contre l'expédition française de 1802-1803. Il proclame l'indépendance d'Haïti, première république noire, le 1er janvier 1804."
+  },
+  {
+    "slug": "maximilien-robespierre",
+    "name": "Maximilien de Robespierre",
+    "born": 1758,
+    "died": 1794,
+    "country": "France",
+    "region": "Europe",
+    "role": "parlementaire",
+    "bio": "Avocat d’Arras élu aux États généraux, Robespierre défendit à la Constituante le suffrage universel et l’abolition de la peine de mort. Devenu l’homme fort du Comité de salut public sous la Terreur, il fut guillotiné le 28 juillet 1794."
+  },
+  {
+    "slug": "georges-danton",
+    "name": "Georges Jacques Danton",
+    "born": 1759,
+    "died": 1794,
+    "country": "France",
+    "region": "Europe",
+    "role": "parlementaire",
+    "bio": "Avocat et figure majeure de la Révolution, Danton fut ministre de la Justice en 1792 puis député à la Convention. Célèbre pour sa voix puissante, il fut guillotiné en avril 1794 lors de la lutte entre factions révolutionnaires."
+  },
+  {
+    "slug": "william-wilberforce",
+    "name": "William Wilberforce",
+    "born": 1759,
+    "died": 1833,
+    "country": "Royaume-Uni",
+    "region": "Europe",
+    "role": "parlementaire",
+    "bio": "Député du Yorkshire, il consacre sa carrière à la lutte contre la traite des esclaves, abolie par le Parlement britannique en 1807. Il meurt en 1833, trois jours après le vote de l'abolition de l'esclavage dans l'Empire."
+  },
+  {
+    "slug": "benjamin-constant",
+    "name": "Benjamin Constant",
+    "born": 1767,
+    "died": 1830,
+    "country": "Suisse",
+    "region": "Europe",
+    "role": "penseur ou scientifique",
+    "bio": "Né à Lausanne, Benjamin Constant est écrivain, penseur libéral et député. Il est l'un des grands théoriciens des libertés individuelles et du gouvernement représentatif."
+  },
+  {
+    "slug": "louis-antoine-de-saint-just",
+    "name": "Louis Antoine de Saint-Just",
+    "born": 1767,
+    "died": 1794,
+    "country": "France",
+    "region": "Europe",
+    "role": "parlementaire",
+    "bio": "Plus jeune député de la Convention, Saint-Just se fit connaître par un discours fulgurant sur le jugement du roi. Membre du Comité de salut public, il fut guillotiné avec Robespierre à 26 ans."
+  },
+  {
+    "slug": "daniel-oconnell",
+    "name": "Daniel O'Connell",
+    "born": 1775,
+    "died": 1847,
+    "country": "Irlande",
+    "region": "Europe",
+    "role": "parlementaire",
+    "bio": "Avocat et député surnommé « le Libérateur », il obtient en 1829 l'émancipation des catholiques au Royaume-Uni. Il mène ensuite une campagne de masse non violente pour l'abrogation de l'Acte d'Union avec la Grande-Bretagne."
+  },
+  {
+    "slug": "robert-emmet",
+    "name": "Robert Emmet",
+    "born": 1778,
+    "died": 1803,
+    "country": "Irlande",
+    "region": "Europe",
+    "role": "militant",
+    "bio": "Jeune patriote protestant membre des Irlandais unis, il mène en 1803 un soulèvement avorté contre la domination britannique à Dublin. Condamné pour haute trahison, il est exécuté à 25 ans et devient un martyr de la cause irlandaise."
+  },
+  {
+    "slug": "louis-joseph-papineau",
+    "name": "Louis-Joseph Papineau",
+    "born": 1786,
+    "died": 1871,
+    "country": "Canada (Québec)",
+    "region": "Amériques",
+    "role": "parlementaire",
+    "bio": "Avocat et chef du Parti patriote, Louis-Joseph Papineau préside la Chambre d'assemblée du Bas-Canada et défend les droits de la majorité canadienne-française face au pouvoir colonial. Exilé après les rébellions de 1837-1838, il revient ensuite à la vie publique."
+  },
+  {
+    "slug": "alphonse-de-lamartine",
+    "name": "Alphonse de Lamartine",
+    "born": 1790,
+    "died": 1869,
+    "country": "France",
+    "region": "Europe",
+    "role": "chef d'État",
+    "bio": "Poète romantique devenu député, Lamartine fut l’une des voix de la révolution de février 1848. Membre du gouvernement provisoire et ministre des Affaires étrangères, il contribua à fonder la Deuxième République."
+  },
+  {
+    "slug": "michael-faraday",
+    "name": "Michael Faraday",
+    "born": 1791,
+    "died": 1867,
+    "country": "Royaume-Uni",
+    "region": "Europe",
+    "role": "penseur ou scientifique",
+    "bio": "Fils de forgeron devenu l'un des plus grands physiciens et chimistes du XIXe siècle, il découvre l'induction électromagnétique. Excellent vulgarisateur, il crée les conférences de Noël de la Royal Institution destinées aux jeunes."
+  },
+  {
+    "slug": "sojourner-truth",
+    "name": "Sojourner Truth",
+    "born": 1797,
+    "died": 1883,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "militant",
+    "bio": "Née esclave dans l'État de New York sous le nom d'Isabella Baumfree, elle s'enfuit en 1826 et devient prédicatrice itinérante. Elle milite toute sa vie pour l'abolition de l'esclavage et les droits des femmes."
+  },
+  {
+    "slug": "john-brown",
+    "name": "John Brown",
+    "born": 1800,
+    "died": 1859,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "militant",
+    "bio": "Abolitionniste radical, il combat les partisans de l'esclavage au Kansas puis attaque en 1859 l'arsenal fédéral de Harpers Ferry pour armer les esclaves. Capturé et pendu, il devient un symbole à la veille de la guerre de Sécession."
+  },
+  {
+    "slug": "victor-hugo",
+    "name": "Victor Hugo",
+    "born": 1802,
+    "died": 1885,
+    "country": "France",
+    "region": "Europe",
+    "role": "parlementaire",
+    "bio": "Poète, romancier et dramaturge, Victor Hugo fut aussi représentant du peuple sous la Deuxième République puis sénateur. Exilé pendant dix-neuf ans pour s’être opposé à Napoléon III, il fit de la tribune un combat contre la misère, la peine de mort et la guerre."
+  },
+  {
+    "slug": "ralph-waldo-emerson",
+    "name": "Ralph Waldo Emerson",
+    "born": 1803,
+    "died": 1882,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "penseur ou scientifique",
+    "bio": "Ancien pasteur devenu essayiste et conférencier, il est le chef de file du transcendantalisme américain. Ses essais, dont Self-Reliance, prônent la confiance en soi et l'indépendance intellectuelle."
+  },
+  {
+    "slug": "abraham-lincoln",
+    "name": "Abraham Lincoln",
+    "born": 1809,
+    "died": 1865,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "chef d'État",
+    "bio": "Avocat autodidacte de l'Illinois devenu le 16e président des États-Unis, il dirige l'Union pendant la guerre de Sécession. Il fait adopter l'abolition de l'esclavage avant d'être assassiné en avril 1865."
+  },
+  {
+    "slug": "elizabeth-cady-stanton",
+    "name": "Elizabeth Cady Stanton",
+    "born": 1815,
+    "died": 1902,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "penseur ou scientifique",
+    "bio": "Organisatrice de la convention de Seneca Falls (1848), elle rédige la Déclaration des sentiments, acte fondateur du féminisme américain. Théoricienne du mouvement, elle travaille un demi-siècle aux côtés de Susan B. Anthony."
+  },
+  {
+    "slug": "frederick-douglass",
+    "name": "Frederick Douglass",
+    "born": 1818,
+    "died": 1895,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "militant",
+    "bio": "Né esclave dans le Maryland, il s'évade en 1838 et devient le plus célèbre orateur abolitionniste de son temps. Écrivain, journaliste et diplomate, il défend aussi le droit de vote des femmes."
+  },
+  {
+    "slug": "susan-b-anthony",
+    "name": "Susan B. Anthony",
+    "born": 1820,
+    "died": 1906,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "militant",
+    "bio": "Institutrice quaker devenue figure centrale du mouvement suffragiste américain, elle cofonde la National Woman Suffrage Association. Le 19e amendement, qui donne le droit de vote aux femmes en 1920, est souvent appelé « amendement Anthony »."
+  },
+  {
+    "slug": "louis-pasteur",
+    "name": "Louis Pasteur",
+    "born": 1822,
+    "died": 1895,
+    "country": "France",
+    "region": "Europe",
+    "role": "penseur ou scientifique",
+    "bio": "Chimiste et biologiste, Louis Pasteur réfuta la génération spontanée et mit au point le vaccin contre la rage. Il fonda en 1888 l’institut qui porte son nom."
+  },
+  {
+    "slug": "louise-michel",
+    "name": "Louise Michel",
+    "born": 1830,
+    "died": 1905,
+    "country": "France",
+    "region": "Europe",
+    "role": "militant",
+    "bio": "Institutrice et militante révolutionnaire, Louise Michel prit part à la Commune de Paris en 1871. Déportée en Nouvelle-Calédonie, elle consacra le reste de sa vie à l’éducation et aux causes ouvrières et anarchistes."
+  },
+  {
+    "slug": "jules-ferry",
+    "name": "Jules Ferry",
+    "born": 1832,
+    "died": 1893,
+    "country": "France",
+    "region": "Europe",
+    "role": "chef d'État",
+    "bio": "Avocat et député républicain, Jules Ferry fut ministre de l’Instruction publique puis président du Conseil sous la Troisième République. Il attacha son nom aux lois qui rendirent l’école primaire gratuite, obligatoire et laïque."
+  },
+  {
+    "slug": "leon-gambetta",
+    "name": "Léon Gambetta",
+    "born": 1838,
+    "died": 1882,
+    "country": "France",
+    "region": "Europe",
+    "role": "parlementaire",
+    "bio": "Avocat et orateur républicain, Gambetta organisa la défense nationale en 1870 après la chute du Second Empire. Député puis président du Conseil, il fut l’un des fondateurs de la Troisième République."
+  },
+  {
+    "slug": "arthur-buies",
+    "name": "Arthur Buies",
+    "born": 1840,
+    "died": 1901,
+    "country": "Canada (Québec)",
+    "region": "Amériques",
+    "role": "penseur ou scientifique",
+    "bio": "Journaliste, pamphlétaire et conférencier, Arthur Buies est une grande voix libérale du Québec du XIXe siècle. Il milite pour l'instruction, le progrès et la colonisation des régions."
+  },
+  {
+    "slug": "chief-joseph",
+    "name": "Chef Joseph (Hinmatóowyalahtq̓it)",
+    "born": 1840,
+    "died": 1904,
+    "country": "États-Unis (nation Nez-Percé)",
+    "region": "Amériques",
+    "role": "chef militaire ou religieux",
+    "bio": "Chef d'une bande nez-percé de la vallée de la Wallowa (Oregon), il conduit en 1877 la fuite de son peuple sur près de 1 900 km pour échapper à la déportation. Il passe la fin de sa vie à plaider pour le retour des siens sur leurs terres."
+  },
+  {
+    "slug": "emile-zola",
+    "name": "Émile Zola",
+    "born": 1840,
+    "died": 1902,
+    "country": "France",
+    "region": "Europe",
+    "role": "penseur ou scientifique",
+    "bio": "Romancier naturaliste, auteur des Rougon-Macquart, Émile Zola s’engagea avec fracas dans l’affaire Dreyfus par sa lettre « J’accuse… ! » en 1898. Ses cendres furent transférées au Panthéon en 1908."
+  },
+  {
+    "slug": "honore-mercier",
+    "name": "Honoré Mercier",
+    "born": 1840,
+    "died": 1894,
+    "country": "Canada (Québec)",
+    "region": "Amériques",
+    "role": "parlementaire",
+    "bio": "Avocat et journaliste, Honoré Mercier fonde le Parti national après la pendaison de Louis Riel. Il est premier ministre du Québec de 1887 à 1891 et défend l'autonomie des provinces."
+  },
+  {
+    "slug": "georges-clemenceau",
+    "name": "Georges Clemenceau",
+    "born": 1841,
+    "died": 1929,
+    "country": "France",
+    "region": "Europe",
+    "role": "chef d'État",
+    "bio": "Médecin devenu député radical, Clemenceau fut un redoutable orateur et un défenseur de Dreyfus. Président du Conseil de 1917 à 1920, il fut surnommé « le Père la Victoire »."
+  },
+  {
+    "slug": "anatole-france",
+    "name": "Anatole France",
+    "born": 1844,
+    "died": 1924,
+    "country": "France",
+    "region": "Europe",
+    "role": "penseur ou scientifique",
+    "bio": "Écrivain et membre de l’Académie française, Anatole France s’engagea aux côtés de Zola pendant l’affaire Dreyfus. Il reçut le prix Nobel de littérature en 1921."
+  },
+  {
+    "slug": "hubertine-auclert",
+    "name": "Hubertine Auclert",
+    "born": 1848,
+    "died": 1914,
+    "country": "France",
+    "region": "Europe",
+    "role": "militant",
+    "bio": "Journaliste et militante, Hubertine Auclert fut l’une des premières suffragistes françaises et fonda le journal La Citoyenne. Elle consacra sa vie à réclamer pour les femmes le droit de vote et l’égalité civile."
+  },
+  {
+    "slug": "booker-t-washington",
+    "name": "Booker T. Washington",
+    "born": 1856,
+    "died": 1915,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "penseur ou scientifique",
+    "bio": "Né esclave en Virginie, il fonde en 1881 l'institut de Tuskegee, en Alabama, pour la formation des Afro-Américains. Éducateur et auteur de l'autobiographie Up from Slavery, il est l'une des figures noires les plus influentes de son époque."
+  },
+  {
+    "slug": "woodrow-wilson",
+    "name": "Woodrow Wilson",
+    "born": 1856,
+    "died": 1924,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "chef d'État",
+    "bio": "Universitaire devenu 28e président des États-Unis (1913-1921), il engage son pays dans la Première Guerre mondiale. Ses Quatorze Points inspirent la Société des Nations et lui valent le prix Nobel de la paix 1919."
+  },
+  {
+    "slug": "emmeline-pankhurst",
+    "name": "Emmeline Pankhurst",
+    "born": 1858,
+    "died": 1928,
+    "country": "Royaume-Uni",
+    "region": "Europe",
+    "role": "militant",
+    "bio": "Fondatrice de la Women's Social and Political Union en 1903, elle mène les suffragettes britanniques vers l'action directe. Plusieurs fois emprisonnée, elle voit les Britanniques obtenir l'égalité de vote quelques semaines après sa mort, en 1928."
+  },
+  {
+    "slug": "theodore-roosevelt",
+    "name": "Theodore Roosevelt",
+    "born": 1858,
+    "died": 1919,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "chef d'État",
+    "bio": "26e président des États-Unis (1901-1909), il incarne une présidence énergique, réformatrice et tournée vers la protection de la nature. Il reçoit le prix Nobel de la paix en 1906 pour sa médiation dans la guerre russo-japonaise."
+  },
+  {
+    "slug": "henri-bergson",
+    "name": "Henri Bergson",
+    "born": 1859,
+    "died": 1941,
+    "country": "France",
+    "region": "Europe",
+    "role": "penseur ou scientifique",
+    "bio": "Philosophe de la durée et de l’intuition, Henri Bergson enseigna au Collège de France et entra à l’Académie française. Il reçut le prix Nobel de littérature en 1927."
+  },
+  {
+    "slug": "jean-jaures",
+    "name": "Jean Jaurès",
+    "born": 1859,
+    "died": 1914,
+    "country": "France",
+    "region": "Europe",
+    "role": "parlementaire",
+    "bio": "Professeur de philosophie devenu député du Tarn, Jean Jaurès fut le grand tribun du socialisme français et le fondateur de L’Humanité. Défenseur de Dreyfus et apôtre de la paix, il fut assassiné à Paris le 31 juillet 1914, à la veille de la guerre."
+  },
+  {
+    "slug": "rabindranath-tagore",
+    "name": "Rabindranath Tagore",
+    "born": 1861,
+    "died": 1941,
+    "country": "Inde",
+    "region": "Asie",
+    "role": "penseur ou scientifique",
+    "bio": "Poète, romancier, musicien et pédagogue bengali, il est en 1913 le premier non-Européen à recevoir le prix Nobel de littérature. Il fonde l'université de Visva-Bharati et critique le nationalisme agressif de son temps."
+  },
+  {
+    "slug": "henri-pirenne",
+    "name": "Henri Pirenne",
+    "born": 1862,
+    "died": 1935,
+    "country": "Belgique",
+    "region": "Europe",
+    "role": "penseur ou scientifique",
+    "bio": "Historien belge de renommée internationale, Henri Pirenne est l'auteur d'une monumentale Histoire de Belgique. Pour avoir refusé de collaborer avec l'occupant, il est déporté en Allemagne de 1916 à 1918."
+  },
+  {
+    "slug": "pierre-de-coubertin",
+    "name": "Pierre de Coubertin",
+    "born": 1863,
+    "died": 1937,
+    "country": "France",
+    "region": "Europe",
+    "role": "penseur ou scientifique",
+    "bio": "Pédagogue et historien, Pierre de Coubertin fut l’initiateur des Jeux olympiques modernes en 1894. Il présida le Comité international olympique jusqu’en 1925 et consacra ensuite ses forces à la réforme de l’éducation."
+  },
+  {
+    "slug": "swami-vivekananda",
+    "name": "Swami Vivekananda",
+    "born": 1863,
+    "died": 1902,
+    "country": "Inde",
+    "region": "Asie",
+    "role": "chef militaire ou religieux",
+    "bio": "Moine hindou bengali, disciple de Ramakrishna, il fait connaître le Vedanta et le yoga en Occident. Il fonde la Mission Ramakrishna, encore active aujourd'hui dans l'éducation et l'action sociale."
+  },
+  {
+    "slug": "mahatma-gandhi",
+    "name": "Mohandas K. Gandhi",
+    "born": 1869,
+    "died": 1948,
+    "country": "Inde",
+    "region": "Asie",
+    "role": "militant",
+    "bio": "Avocat formé à Londres, il développe en Afrique du Sud la résistance non violente (satyagraha) avant de prendre la tête du mouvement indépendantiste indien. Il est assassiné en 1948, quelques mois après l'indépendance de l'Inde."
+  },
+  {
+    "slug": "leon-blum",
+    "name": "Léon Blum",
+    "born": 1872,
+    "died": 1950,
+    "country": "France",
+    "region": "Europe",
+    "role": "chef d'État",
+    "bio": "Critique littéraire puis dirigeant du Parti socialiste, Léon Blum devint en 1936 le premier socialiste à présider le Conseil des ministres, à la tête du Front populaire. Déporté pendant la guerre, il présida encore le gouvernement provisoire à la fin de 1946."
+  },
+  {
+    "slug": "patrick-pearse",
+    "name": "Patrick Pearse",
+    "born": 1879,
+    "died": 1916,
+    "country": "Irlande",
+    "region": "Europe",
+    "role": "militant",
+    "bio": "Enseignant, poète et défenseur de la langue irlandaise, il fonde l'école Saint Enda's à Dublin. Il proclame la République irlandaise lors de l'insurrection de Pâques 1916 et est fusillé par les Britanniques."
+  },
+  {
+    "slug": "franklin-d-roosevelt",
+    "name": "Franklin D. Roosevelt",
+    "born": 1882,
+    "died": 1945,
+    "country": "États-Unis",
+    "region": "Amériques",
+    "role": "chef d'État",
+    "bio": "Seul président américain élu quatre fois (1933-1945), il combat la Grande Dépression avec le New Deal. Il conduit ensuite les États-Unis dans la Seconde Guerre mondiale et meurt quelques semaines avant la victoire."
+  },
+  {
+    "slug": "jawaharlal-nehru",
+    "name": "Jawaharlal Nehru",
+    "born": 1889,
+    "died": 1964,
+    "country": "Inde",
+    "region": "Asie",
+    "role": "chef d'État",
+    "bio": "Compagnon de lutte de Gandhi, il devient en 1947 le premier Premier ministre de l'Inde indépendante et le reste jusqu'à sa mort. Il bâtit les institutions démocratiques du pays et promeut le non-alignement."
+  },
+  {
+    "slug": "george-vi",
+    "name": "George VI",
+    "born": 1895,
+    "died": 1952,
+    "country": "Royaume-Uni",
+    "region": "Europe",
+    "role": "chef d'État",
+    "bio": "Monté sur le trône en 1936 après l'abdication de son frère Édouard VIII, il surmonte un bégaiement sévère pour s'adresser à son peuple par la radio. Il incarne la résistance britannique pendant la Seconde Guerre mondiale."
+  },
+  {
+    "slug": "joseph-kasa-vubu",
+    "name": "Joseph Kasa-Vubu",
+    "born": 1915,
+    "died": 1969,
+    "country": "RD Congo",
+    "region": "Afrique",
+    "role": "chef d'État",
+    "bio": "Dirigeant de l'Abako, Joseph Kasa-Vubu est l'un des pionniers du nationalisme congolais. Il devient en 1960 le premier président de la République du Congo et le reste jusqu'en 1965."
+  },
+  {
+    "slug": "patrice-lumumba",
+    "name": "Patrice Lumumba",
+    "born": 1925,
+    "died": 1961,
+    "country": "RD Congo",
+    "region": "Afrique",
+    "role": "chef d'État",
+    "bio": "Militant de l'indépendance et fondateur du Mouvement national congolais, Patrice Lumumba devient en juin 1960 le premier Premier ministre du Congo indépendant. Renversé quelques mois plus tard, il est assassiné au Katanga en janvier 1961 et reste une figure majeure du panafricanisme."
+  }
+]

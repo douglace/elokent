@@ -4,31 +4,23 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/onboarding_screen.dart';
 import '../../features/exercises/presentation/exercises_screen.dart';
-import '../../features/home/presentation/home_screen.dart';
 import '../../features/progress/presentation/profile_screen.dart';
 import '../../features/speeches/presentation/speeches_screen.dart';
-import '../../features/speeches/presentation/studio_screen.dart';
+import '../../features/speeches/data/catalog_providers.dart';
+import '../../features/speeches/presentation/orator_screen.dart';
+import '../../features/speeches/presentation/orators_screen.dart';
+import '../../features/speeches/presentation/speech_detail_screen.dart';
+import '../../features/speeches/presentation/speech_widgets.dart';
 import '../../features/teleprompter/presentation/teleprompter_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../data/local_providers.dart';
-import '../widgets/elokent_bottom_nav.dart';
-
-const String _demoSpeechContent = '''
-> [Ton : calme, posé et bienveillant]
-
-[respire] Avant même le premier mot, [pause] il y a le **silence**. [silence]
-Beaucoup pensent qu'il faut parler vite pour paraître sûr de soi. [pause] C'est l'**inverse**.
-
-[respire] Quand tu ralentis, tu offres à tes idées le temps d'exister. [pause] Quand tu articules chaque fin de phrase, ta voix devient **claire**, **stable** et **rassurante**.
-
-[respire] Aujourd'hui, n'essaie pas d'impressionner. [pause] Essaie simplement d'être **présent** [pause] — un mot après l'autre. [silence]
-''';
+import '../widgets/elokent_floating_nav.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(preferencesProvider, (_, _) => refresh.value++);
   final router = GoRouter(
-    initialLocation: '/today',
+    initialLocation: '/speeches',
     refreshListenable: refresh,
     redirect: (_, state) {
       final preferences = ref.read(preferencesProvider);
@@ -54,7 +46,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           next.path != '/onboarding') {
         return next.toString();
       }
-      return '/today';
+      return '/speeches';
     },
     routes: [
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
@@ -66,15 +58,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/today',
-                builder: (context, state) => const HomeScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/academy',
+                path: '/speeches',
                 builder: (context, state) => const SpeechesScreen(),
               ),
             ],
@@ -82,15 +66,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/studio',
-                builder: (context, state) => const StudioScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/training',
+                path: '/diction',
                 builder: (context, state) => const ExercisesScreen(),
               ),
             ],
@@ -98,22 +74,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/progress',
+                path: '/me',
                 builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),
         ],
       ),
+      // Les fiches s'ouvrent par-dessus les onglets, sans barre de navigation.
+      GoRoute(
+        path: '/speeches/:slug',
+        builder: (context, state) =>
+            SpeechDetailScreen(slug: state.pathParameters['slug']!),
+      ),
+      GoRoute(path: '/orators', builder: (_, _) => const OratorsScreen()),
+      GoRoute(
+        path: '/orators/:slug',
+        builder: (context, state) =>
+            OratorScreen(slug: state.pathParameters['slug']!),
+      ),
       GoRoute(
         path: '/teleprompter/:slug',
-        builder: (context, state) {
-          return const TeleprompterScreen(
-            title: 'Oser poser sa voix',
-            author: 'Elokent (Original)',
-            content: _demoSpeechContent,
-          );
-        },
+        builder: (context, state) =>
+            _SpeechTeleprompter(slug: state.pathParameters['slug']!),
       ),
     ],
   );
@@ -121,6 +104,37 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   ref.onDispose(refresh.dispose);
   return router;
 });
+
+class _SpeechTeleprompter extends ConsumerWidget {
+  const _SpeechTeleprompter({required this.slug});
+
+  final String slug;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return CatalogBuilder(
+      builder: (context, catalog) {
+        final speech = catalog.speech(slug);
+        if (speech == null) {
+          return Scaffold(
+            appBar: AppBar(),
+            body: EmptyState(
+              icon: Icons.search_off_rounded,
+              title: AppLocalizations.of(context)!.speechesNotFound,
+            ),
+          );
+        }
+        return TeleprompterScreen(
+          title: speech.title,
+          author: speech.author,
+          content: speech.content,
+          initialWpm: speech.wpm,
+          onFinished: (seconds) => markSpeechRead(ref, speech, seconds),
+        );
+      },
+    );
+  }
+}
 
 class _AppShellScaffold extends StatelessWidget {
   const _AppShellScaffold({required this.navigationShell});
@@ -132,8 +146,9 @@ class _AppShellScaffold extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
+      extendBody: true,
       body: navigationShell,
-      bottomNavigationBar: ElokentBottomNavBar(
+      bottomNavigationBar: ElokentFloatingNav(
         selectedIndex: navigationShell.currentIndex,
         onSelected: (index) {
           navigationShell.goBranch(
@@ -143,30 +158,14 @@ class _AppShellScaffold extends StatelessWidget {
         },
         items: [
           ElokentNavItem(
-            icon: Icons.wb_sunny_outlined,
-            selectedIcon: Icons.wb_sunny_rounded,
-            label: l10n.navToday,
+            icon: Icons.menu_book_rounded,
+            label: l10n.navSpeeches,
           ),
           ElokentNavItem(
-            icon: Icons.school_outlined,
-            selectedIcon: Icons.school_rounded,
-            label: l10n.navAcademy,
+            icon: Icons.record_voice_over_rounded,
+            label: l10n.navDiction,
           ),
-          ElokentNavItem(
-            icon: Icons.mic_none_rounded,
-            selectedIcon: Icons.mic_rounded,
-            label: l10n.navStudio,
-          ),
-          ElokentNavItem(
-            icon: Icons.graphic_eq_outlined,
-            selectedIcon: Icons.graphic_eq_rounded,
-            label: l10n.navTraining,
-          ),
-          ElokentNavItem(
-            icon: Icons.insights_outlined,
-            selectedIcon: Icons.insights_rounded,
-            label: l10n.navProgress,
-          ),
+          ElokentNavItem(icon: Icons.person_rounded, label: l10n.navMe),
         ],
       ),
     );
