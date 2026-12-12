@@ -24,11 +24,11 @@ Expérience simple, épurée, sans distraction. Gratuit, sans publicité, sans c
 
 | Onglet | Rôle |
 | --- | --- |
-| Discours | Catalogue par niveau → fiche du discours → prompteur |
+| Discours | Catalogue des grands orateurs et textes Elokent : niveau, orateur, thème, époque, région, type, langue → fiche → prompteur |
 | Diction | Phrases difficiles par niveau → lecture guidée |
 | Moi | Favoris, discours lus, phrases travaillées, enregistrements, réglages |
 
-**Onboarding** (premier lancement uniquement) : une seule question, « Quel lecteur es-tu ? », avec les quatre niveaux. Le choix présélectionne le niveau affiché dans Discours et Diction ; il se change à tout moment.
+**Onboarding** (premier lancement uniquement, 3 écrans courts, « Passer » toujours visible) : bienvenue autour des grands orateurs ; choix du niveau en lisant une vraie phrase de chaque niveau ; thèmes préférés et option « discours en anglais (VO) ». Le niveau présélectionne Discours et Diction ; tout se change dans Moi.
 
 ## Niveaux de lecture
 
@@ -41,9 +41,9 @@ Expérience simple, épurée, sans distraction. Gratuit, sans publicité, sans c
 
 ## Discours et prompteur
 
-**Catalogue** : filtre de niveau, cartes avec titre, auteur, durée estimée, coche « lu » et favori. Une carte « Continuer » permet de reprendre une lecture interrompue.
+**Catalogue** : carte « À lire maintenant » ou « Continuer » ; carrousel **Grands orateurs** (fiche orateur : dates, rôle, bio courte, ses discours) ; filtres combinables **Thème**, **Époque** (Révolution, XIXe, 1900–1945, après 1945, calculée depuis la date), **Région**, **Type d'orateur** et **Langue** (FR / VO) ; parcours de niveaux ; cartes avec titre, orateur, durée, coche « lu », favori et pastille « VO » pour l'anglais.
 
-**Fiche** : contexte, compétences travaillées, durée, vitesse conseillée, aperçu du texte annoté, un bouton **Lire**.
+**Fiche** : orateur, date et lieu, contexte, thèmes, compétences travaillées, durée, vitesse conseillée, aperçu du texte annoté, mention « Extrait » et lien **Texte intégral**, licence ; un bouton **Lire**.
 
 **Prompteur** :
 - Fond sombre, texte centré, bande de focus ; décompte de 3 s au lancement.
@@ -66,7 +66,8 @@ Persistance locale uniquement : niveau choisi, favoris, discours lus, phrases tr
 
 ## Contenu de lancement
 
-- **Discours** : au moins 12 (3 par niveau). Existants : 8 dans `content/fr/speeches.json` (2 par niveau) ; 4 à rédiger ou à sourcer dans le domaine public.
+- **Discours** : 66 au catalogue, dont 60 extraits de **grands orateurs** du domaine public (33 en français, 27 en anglais VO, 1588–1960, 51 orateurs : chefs d'État, parlementaires, militantes et militants, penseurs et scientifiques) et 6 textes Elokent. Français : `content/fr/speeches.json` ; anglais : `content/en/speeches.json` ; orateurs : `content/orators.json`. Sources, fondement juridique et textes écartés : [registre des grands orateurs](content/recherche-grands-orateurs.md).
+- **Droits** : domaine public strict (auteur mort avant 1956, ou durée plus courte du pays d'origine hors UE). Les grands discours encore protégés (King, Churchill, de Gaulle, Mandela, Kennedy…) sont listés à part pour une demande de licence ultérieure ; relecture juridique avant la publication sur les stores.
 - **Phrases difficiles** : au moins 24 (6 par niveau), dans `content/fr/tongue_twisters.json` (format : [CONTENT_FORMAT.md](CONTENT_FORMAT.md)). Les 3 virelangues de `exercises.json` y migrent.
 - Sources et licences vérifiées pour chaque contenu.
 
