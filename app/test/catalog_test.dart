@@ -8,6 +8,7 @@ import 'support/memory_store.dart';
 Speech speech(
   String slug, {
   String language = 'fr',
+  String category = 'classique',
   String? orator,
   String? date,
   List<String> themes = const [],
@@ -18,6 +19,7 @@ Speech speech(
   author: slug,
   context: '',
   level: Level.beginner,
+  category: category,
   content: 'Un deux trois.',
   license: 'Public Domain',
   orator: orator,
@@ -90,7 +92,7 @@ void main() {
           date: '1851-05-29',
           themes: ['égalité'],
         ),
-        speech('elokent'),
+        speech('elokent', category: 'ia'),
       ],
     );
     List<String> slugs(SpeechFilters f) =>
@@ -109,6 +111,7 @@ void main() {
 
     test('les critères se combinent', () {
       const all = SpeechFilters(language: SpeechLanguage.all);
+      expect(slugs(all.toggleCategory('ia')), ['elokent']);
       expect(slugs(all.toggleTheme('justice')), ['misere']);
       expect(slugs(all.toggleEra(Era.nineteenth)), ['misere', 'woman']);
       expect(slugs(all.toggleRegion('Amériques')), ['woman']);
@@ -151,9 +154,19 @@ void main() {
       if (item.orator != null) {
         expect(catalog.orator(item.orator), isNotNull, reason: item.slug);
       }
+      expect(Catalog.categories, contains(item.category), reason: item.slug);
       expect(Catalog.themes, containsAll(item.themes), reason: item.slug);
       expect(item.words, greaterThan(20), reason: item.slug);
     }
+    final aiSpeeches = catalog.speeches.where((s) => s.isAi).toList();
+    expect(aiSpeeches.length, 24);
+    final audio = catalog.speeches.where((s) => s.hasAudio);
+    expect(audio.length, 30);
+    expect(audio.where((s) => s.isAi).length, 10);
+    expect(audio.where((s) => s.orator != null).length, 10);
+    expect(audio.where((s) => s.category == 'manga').length, 10);
+    expect(aiSpeeches.every((s) => !s.excerpt), isTrue);
+    expect(aiSpeeches.every((s) => s.words >= 250), isTrue);
     for (final orator in catalog.orators) {
       expect(Catalog.regions, contains(orator.region));
       expect(Catalog.roles, contains(orator.role));

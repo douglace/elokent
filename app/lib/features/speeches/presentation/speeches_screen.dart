@@ -6,7 +6,14 @@ import '../../../core/data/local_providers.dart';
 import '../../../core/domain/models.dart';
 import '../../../core/theme/elokent_theme.dart';
 import '../../../core/widgets/elo_mascot.dart';
+import '../../../core/widgets/elokent_surface_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../diction/data/diction_providers.dart';
+import '../../pedagogy/data/pedagogy_providers.dart';
+import '../../pedagogy/domain/daily_coach.dart';
+import '../../pedagogy/domain/learning_paths.dart';
+import '../../pedagogy/domain/pedagogy_models.dart';
+import '../../pedagogy/presentation/daily_session_sheet.dart';
 import '../data/catalog_providers.dart';
 import '../domain/catalog.dart';
 import 'filter_sheet.dart';
@@ -104,6 +111,18 @@ class _Catalogue extends ConsumerWidget {
     final list = pool.where((speech) => speech.level == level).toList();
     final preferred =
         ref.watch(preferencesProvider).valueOrNull?.themes ?? const <String>[];
+    final preferences =
+        ref.watch(preferencesProvider).valueOrNull ?? const Preferences();
+    final sessions = ref.watch(sessionsProvider).valueOrNull ?? const [];
+    final twisters = ref.watch(tongueTwistersProvider).valueOrNull ?? const [];
+    final tips = ref.watch(tipsProvider).valueOrNull ?? const <Tip>[];
+    final dailyPlan = buildDailySessionPlan(
+      catalog: catalog,
+      twisters: twisters,
+      tips: tips,
+      sessions: sessions,
+      preferences: preferences,
+    );
     final featuredItems = _featuredList(list, read: read, preferred: preferred);
     final orators = catalog.oratorsIn(pool, preferred: preferred);
 
@@ -120,61 +139,72 @@ class _Catalogue extends ConsumerWidget {
           onProfile: () => context.go('/me'),
         ),
         const SizedBox(height: 14),
-        const _HeroBannerCard(),
+        _HeroBannerCard(
+          onDailySession: dailyPlan == null
+              ? null
+              : () => showDailySessionSheet(
+                  context,
+                  plan: dailyPlan,
+                  catalog: catalog,
+                ),
+          onStudio: () => context.push('/studio'),
+        ),
         if (featuredItems.isNotEmpty) ...[
           const SizedBox(height: 16),
           _FeaturedCarousel(speeches: featuredItems, catalog: catalog),
         ],
-        SectionHeader(
-          icon: Icons.workspace_premium_rounded,
-          title: l10n.speechesOratorsTitle,
-          trailing: TextButton(
-            style: TextButton.styleFrom(
-              foregroundColor: isDark ? palette.brand : ElokentColors.lightBrand,
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              minimumSize: const Size(44, 36),
-            ),
-            onPressed: () => context.go('/orators'),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  l10n.speechesSeeAll,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: isDark ? palette.brand : ElokentColors.lightBrand,
-                    fontWeight: FontWeight.w800,
+        if (orators.isNotEmpty) ...[
+          SectionHeader(
+            icon: Icons.workspace_premium_rounded,
+            title: l10n.speechesOratorsTitle,
+            trailing: TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: isDark ? palette.brand : ElokentColors.lightBrand,
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                minimumSize: const Size(44, 36),
+              ),
+              onPressed: () => context.go('/orators'),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    l10n.speechesSeeAll,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: isDark ? palette.brand : ElokentColors.lightBrand,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 2),
-                const Icon(Icons.chevron_right_rounded, size: 18),
+                  const SizedBox(width: 2),
+                  const Icon(Icons.chevron_right_rounded, size: 18),
+                ],
+              ),
+            ),
+          ),
+          SizedBox(
+            height:
+                (164.0 * MediaQuery.textScalerOf(context).scale(1.0).clamp(1.0, 1.45))
+                    .ceilToDouble(),
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              clipBehavior: Clip.none,
+              children: [
+                for (final (index, orator)
+                    in orators.take(_carouselLimit).indexed)
+                  _OratorPastelCard(
+                    index: index,
+                    orator: orator,
+                    onTap: () => context.push('/orators/${orator.slug}'),
+                  ),
+                if (orators.length > _carouselLimit)
+                  _AllOratorsCard(
+                    extraCount: orators.length - _carouselLimit,
+                    totalCount: orators.length,
+                    onTap: () => context.go('/orators'),
+                  ),
               ],
             ),
           ),
-        ),
-        SizedBox(
-          height:
-              (164.0 * MediaQuery.textScalerOf(context).scale(1.0).clamp(1.0, 1.45))
-                  .ceilToDouble(),
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            clipBehavior: Clip.none,
-            children: [
-              for (final (index, orator)
-                  in orators.take(_carouselLimit).indexed)
-                _OratorPastelCard(
-                  index: index,
-                  orator: orator,
-                  onTap: () => context.push('/orators/${orator.slug}'),
-                ),
-              if (orators.length > _carouselLimit)
-                _AllOratorsCard(
-                  extraCount: orators.length - _carouselLimit,
-                  totalCount: orators.length,
-                  onTap: () => context.go('/orators'),
-                ),
-            ],
-          ),
-        ),
+        ],
         SectionHeader(
           icon: Icons.check_circle_outline_rounded,
           title: l10n.speechesExploreTitle,
@@ -198,6 +228,32 @@ class _Catalogue extends ConsumerWidget {
                 (SpeechLanguage.en, l10n.languageVo),
                 (SpeechLanguage.all, l10n.languageAll),
               ],
+            ),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                backgroundColor: filters.category == 'ia'
+                    ? (isDark ? palette.brand : ElokentColors.lightBrand)
+                    : palette.surface,
+                foregroundColor: filters.category == 'ia'
+                    ? Colors.white
+                    : (isDark ? palette.text : ElokentColors.lightText),
+                side: BorderSide(
+                  color: (isDark ? palette.brand : ElokentColors.lightBrand)
+                      .withValues(alpha: filters.category == 'ia' ? 1.0 : 0.45),
+                  width: 1.4,
+                ),
+                minimumSize: const Size(48, 44),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(999),
+                ),
+              ),
+              onPressed: () => setFilters(filters.toggleCategory('ia')),
+              icon: const Icon(Icons.auto_awesome_rounded, size: 17),
+              label: Text(l10n.speechesQuickAi),
             ),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
@@ -236,6 +292,11 @@ class _Catalogue extends ConsumerWidget {
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
+              if (filters.category case final value?)
+                _ActiveFilter(
+                  label: categoryLabel(l10n, value),
+                  onRemove: () => setFilters(filters.toggleCategory(value)),
+                ),
               if (filters.theme case final value?)
                 _ActiveFilter(
                   label: capitalize(value),
@@ -255,6 +316,11 @@ class _Catalogue extends ConsumerWidget {
                 _ActiveFilter(
                   label: capitalize(value),
                   onRemove: () => setFilters(filters.toggleRole(value)),
+                ),
+              if (filters.skill case final value?)
+                _ActiveFilter(
+                  label: skillLabel(value),
+                  onRemove: () => setFilters(filters.toggleSkill(value)),
                 ),
               TextButton(
                 onPressed: () => setFilters(filters.cleared()),
@@ -309,7 +375,34 @@ class _Catalogue extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: 12),
               child: SpeechCard(speech: speech, catalog: catalog),
             ),
-        const SizedBox(height: 8),
+        const SectionHeader(
+          icon: Icons.route_rounded,
+          title: 'Parcours guidés',
+        ),
+        SizedBox(
+          height:
+              (152.0 * MediaQuery.textScalerOf(context).scale(1.0).clamp(1.0, 1.45))
+                  .ceilToDouble(),
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            children: [
+              for (final path in curatedLearningPaths)
+                _LearningPathCard(
+                  path: path,
+                  catalog: catalog,
+                  readSlugs: read,
+                  onTap: () => showLearningPathSheet(
+                    context,
+                    path: path,
+                    catalog: catalog,
+                    readSlugs: read,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
         Text(
           l10n.speechesFooter,
           textAlign: TextAlign.center,
@@ -497,9 +590,12 @@ class _HeaderCircleButton extends StatelessWidget {
   }
 }
 
-/// Bannière Hero éditoriale : « Ta voix, ton rythme. » + illustration atmosphérique.
+/// Bannière Hero éditoriale : « Ta voix, ton rythme. » + accès Séance 5 min & Studio.
 class _HeroBannerCard extends StatelessWidget {
-  const _HeroBannerCard();
+  const _HeroBannerCard({this.onDailySession, this.onStudio});
+
+  final VoidCallback? onDailySession;
+  final VoidCallback? onStudio;
 
   @override
   Widget build(BuildContext context) {
@@ -568,10 +664,10 @@ class _HeroBannerCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+              padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
               child: FractionallySizedBox(
                 alignment: Alignment.centerLeft,
-                widthFactor: 0.68,
+                widthFactor: 0.78,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
@@ -581,14 +677,105 @@ class _HeroBannerCard extends StatelessWidget {
                       word: l10n.speechesHeadlineWord,
                       end: l10n.speechesHeadlineEnd,
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 6),
                     Text(
                       l10n.speechesHeroSubtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: palette.textSecondary,
-                        height: 1.35,
+                        height: 1.3,
                       ),
                     ),
+                    if (onDailySession != null || onStudio != null) ...[
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          if (onDailySession != null)
+                            Material(
+                              color: palette.brandSoft,
+                              borderRadius: BorderRadius.circular(999),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(999),
+                                onTap: onDailySession,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 5,
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.bolt_rounded,
+                                        size: 14,
+                                        color: palette.brand,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Flexible(
+                                        child: Text(
+                                          'Séance guidée · 5 min',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                color: palette.brand,
+                                                fontWeight: FontWeight.w800,
+                                              ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          if (onStudio != null)
+                            Material(
+                              color: palette.surface,
+                              borderRadius: BorderRadius.circular(999),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(999),
+                                onTap: onStudio,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(
+                                      color: palette.brand.withValues(
+                                        alpha: 0.4,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.edit_note_rounded,
+                                        size: 14,
+                                        color: palette.brand,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        'Studio',
+                                        style: theme.textTheme.labelSmall
+                                            ?.copyWith(
+                                              color: palette.text,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -1117,6 +1304,81 @@ class _ActiveFilter extends StatelessWidget {
       deleteButtonTooltipMessage: l10n.filtersRemove(label),
       deleteIcon: const Icon(Icons.close_rounded, size: 16),
       materialTapTargetSize: MaterialTapTargetSize.padded,
+    );
+  }
+}
+
+class _LearningPathCard extends StatelessWidget {
+  const _LearningPathCard({
+    required this.path,
+    required this.catalog,
+    required this.readSlugs,
+    required this.onTap,
+  });
+
+  final LearningPath path;
+  final Catalog catalog;
+  final Set<String> readSlugs;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final palette = context.elokentColors;
+    final speeches = path.resolveSpeeches(catalog);
+    final done = speeches.where((s) => readSlugs.contains(s.slug)).length;
+
+    return Container(
+      width: 232,
+      margin: const EdgeInsets.only(right: 12),
+      child: ElokentSurfaceCard(
+        padding: const EdgeInsets.all(14),
+        borderRadius: 20,
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  skillIcon(path.focusSkill),
+                  size: 16,
+                  color: palette.brand,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    '${levelLabel(l10n, path.level)} · $done/${speeches.length}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: palette.brand,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              path.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 4),
+            Expanded(
+              child: Text(
+                path.subtitle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

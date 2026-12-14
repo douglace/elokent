@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/domain/models.dart';
 import '../../../core/theme/elokent_theme.dart';
 import '../../../core/widgets/elokent_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../pedagogy/domain/pedagogy_models.dart';
 import '../data/catalog_providers.dart';
 import '../domain/catalog.dart';
 import 'speech_labels.dart';
@@ -104,6 +106,15 @@ class _FilterSheet extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  group(l10n.filtersCategory, [
+                    for (final value in Catalog.categories)
+                      option(
+                        label: categoryLabel(l10n, value),
+                        icon: categoryIcon(value),
+                        selected: filters.category == value,
+                        whenTapped: filters.toggleCategory(value),
+                      ),
+                  ]),
                   group(l10n.filtersTheme, [
                     for (final value in Catalog.themes)
                       option(
@@ -112,6 +123,16 @@ class _FilterSheet extends ConsumerWidget {
                         selected: filters.theme == value,
                         whenTapped: filters.toggleTheme(value),
                       ),
+                  ]),
+                  group('Compétence travaillée', [
+                    for (final value in Skill.values)
+                      if (value != Skill.improvisation)
+                        option(
+                          label: skillLabel(value),
+                          icon: skillIcon(value),
+                          selected: filters.skill == value,
+                          whenTapped: filters.toggleSkill(value),
+                        ),
                   ]),
                   group(l10n.filtersEra, column: true, [
                     for (final value in Era.values)

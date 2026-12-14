@@ -76,6 +76,32 @@ Color regionColor(BuildContext context, String region) {
       : color;
 }
 
+String categoryLabel(AppLocalizations l10n, String category) =>
+    switch (category) {
+      'ia' => l10n.categoryIa,
+      'classique' => l10n.categoryClassique,
+      'plaidoyer' => l10n.categoryPlaidoyer,
+      'inspiration' => l10n.categoryInspiration,
+      'storytelling' => l10n.categoryStorytelling,
+      'professionnel' => l10n.categoryProfessionnel,
+      'esprit' => l10n.categoryEsprit,
+      _ => capitalize(category),
+    };
+
+const _categoryIcons = {
+  'ia': Icons.auto_awesome_rounded,
+  'manga': Icons.menu_book_rounded,
+  'classique': Icons.account_balance_outlined,
+  'plaidoyer': Icons.gavel_outlined,
+  'inspiration': Icons.wb_sunny_outlined,
+  'storytelling': Icons.auto_stories_outlined,
+  'professionnel': Icons.business_center_outlined,
+  'esprit': Icons.psychology_outlined,
+};
+
+IconData categoryIcon(String category) =>
+    _categoryIcons[category] ?? Icons.category_outlined;
+
 const _themeIcons = {
   'liberté': Icons.flag_outlined,
   'justice': Icons.balance_outlined,
@@ -89,6 +115,12 @@ const _themeIcons = {
   'abolition': Icons.link_off_rounded,
   'science et progrès': Icons.lightbulb_outline_rounded,
   'humanité': Icons.favorite_border_rounded,
+  'écologie': Icons.eco_outlined,
+  'leadership': Icons.groups_outlined,
+  'travail et vocation': Icons.work_outline_rounded,
+  'numérique et IA': Icons.memory_rounded,
+  'résilience': Icons.terrain_outlined,
+  'liens et société': Icons.diversity_3_outlined,
 };
 
 IconData themeIcon(String theme) => _themeIcons[theme] ?? Icons.label_outline;

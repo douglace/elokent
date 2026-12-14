@@ -68,6 +68,11 @@ class ElokentPalette extends ThemeExtension<ElokentPalette> {
   final Color warning;
   final Color error;
 
+  // Les couleurs de fond pastel ont besoin d’un premier plan plus sombre.
+  Color get readingBrand => background.computeLuminance() > 0.5 ? brandStrong : brand;
+  Color readingInk(Color tone) => Color.lerp(tone, text,
+      background.computeLuminance() > 0.5 ? 0.48 : 0.15)!;
+
   static const light = ElokentPalette(
     brand: ElokentColors.lightBrand,
     brandStrong: ElokentColors.lightBrandStrong,

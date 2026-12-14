@@ -70,18 +70,37 @@ Future<void> toggleFavorite(WidgetRef ref, String slug) async {
   ref.invalidate(favoritesProvider);
 }
 
-Future<void> markSpeechRead(
+/// Nombre de lectures terminées par discours (`slug -> count`).
+final speechPracticeCountsProvider = FutureProvider<Map<String, int>>((
+  ref,
+) async {
+  final sessions = await ref.watch(sessionsProvider.future);
+  final counts = <String, int>{};
+  for (final session in sessions) {
+    if (session.kind == SessionKind.lesson &&
+        session.status == SessionStatus.completed) {
+      counts[session.sourceId] = (counts[session.sourceId] ?? 0) + 1;
+    }
+  }
+  return counts;
+});
+
+Future<String> markSpeechRead(
   WidgetRef ref,
   Speech speech,
   int seconds, {
   int? rating,
+  String? sessionId,
+  String? notes,
 }) async {
   final now = DateTime.now();
+  final id =
+      sessionId ?? 'speech-${speech.slug}-${now.millisecondsSinceEpoch}';
   await ref
       .read(localStoreProvider)
       .saveSession(
         PracticeSession(
-          id: 'speech-${speech.slug}',
+          id: id,
           kind: SessionKind.lesson,
           sourceId: speech.slug,
           status: SessionStatus.completed,
@@ -89,8 +108,11 @@ Future<void> markSpeechRead(
           completedAt: now,
           localDate: now.toIso8601String().substring(0, 10),
           activeSeconds: seconds,
+          skills: speech.skills,
           optionalRating: rating,
+          notes: notes,
         ),
       );
   ref.invalidate(sessionsProvider);
+  return id;
 }

@@ -64,6 +64,27 @@ Beaucoup pensent qu'il faut parler vite pour paraître sûr de soi.
 ''';
 
 void main() {
+  for (final brightness in Brightness.values) {
+    testWidgets('Le prompteur suit le thème $brightness', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(brightness: brightness),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('fr'),
+          home: const TeleprompterScreen(
+            title: 'Test',
+            author: 'Elokent',
+            content: _sampleSpeech,
+          ),
+        ),
+      );
+      expect(
+        Theme.of(tester.element(find.byType(Scaffold))).brightness,
+        brightness,
+      );
+    });
+  }
   test('encodePcm16Wav produces valid RIFF WAVE header', () {
     final pcm = Uint8List(3200);
     final wav = encodePcm16Wav(pcm, sampleRate: 16000);

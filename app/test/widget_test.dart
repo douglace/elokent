@@ -20,7 +20,7 @@ void main() {
     expect(find.bySemanticsLabel('Moi'), findsOneWidget);
     expect(find.text('Grands orateurs'), findsOneWidget);
     expect(find.text('À LIRE MAINTENANT'), findsOneWidget);
-    expect(find.text('39 discours'), findsOneWidget);
+    expect(find.text('73 discours'), findsOneWidget);
 
     await tester.tap(find.bySemanticsLabel('Diction'));
     await tester.pumpAndSettle();
@@ -31,21 +31,34 @@ void main() {
     await launchApp(tester);
 
     await tapVisible(tester, find.text('Tout'));
-    expect(find.text('66 discours'), findsOneWidget);
+    expect(find.text('100 discours'), findsOneWidget);
 
     await tapVisible(tester, find.text('Filtres'));
-    await tester.tap(find.text('Abolition'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Abolition'));
     final button = find.textContaining('Voir ');
     final shown = tester.widget<Text>(button).data!;
-    expect(shown, isNot('Voir 66 discours'));
+    expect(shown, isNot('Voir 100 discours'));
     await tester.tap(button);
     await tester.pumpAndSettle();
 
     expect(find.text(shown.replaceFirst('Voir ', '')), findsOneWidget);
     expect(find.text('Filtres · 1'), findsOneWidget);
     await tapVisible(tester, find.text('Tout effacer'));
-    expect(find.text('66 discours'), findsOneWidget);
+    expect(find.text('100 discours'), findsOneWidget);
+  });
+
+  testWidgets('le raccourci Discours IA filtre la catégorie IA', (
+    tester,
+  ) async {
+    await launchApp(tester);
+
+    await tapVisible(tester, find.text('Discours IA'));
+    expect(find.text('24 discours'), findsOneWidget);
+    expect(find.text('Grands orateurs'), findsNothing);
+    expect(find.text('Filtres · 1'), findsOneWidget);
+
+    await tapVisible(tester, find.text('Discours IA'));
+    expect(find.text('73 discours'), findsOneWidget);
   });
 
   testWidgets('du catalogue au prompteur, puis discours marqué lu', (

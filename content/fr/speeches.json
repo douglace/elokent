@@ -121,7 +121,8 @@
     "source_label": "Wikisource",
     "source_url": "https://fr.wikisource.org/wiki/Discours_%C3%A0_l%E2%80%99Assembl%C3%A9e_l%C3%A9gislative_1849-1851_LA_MIS%C3%88RE",
     "full_text_url": "https://fr.wikisource.org/wiki/Discours_%C3%A0_l%E2%80%99Assembl%C3%A9e_l%C3%A9gislative_1849-1851_LA_MIS%C3%88RE",
-    "excerpt": true
+    "excerpt": true,
+    "audio": true
   },
   {
     "slug": "olympe-de-gouges-declaration-preambule",
@@ -149,7 +150,8 @@
     "source_label": "Wikisource",
     "source_url": "https://fr.wikisource.org/wiki/D%C3%A9claration_des_droits_de_la_femme_et_de_la_citoyenne",
     "full_text_url": "https://fr.wikisource.org/wiki/D%C3%A9claration_des_droits_de_la_femme_et_de_la_citoyenne",
-    "excerpt": true
+    "excerpt": true,
+    "audio": true
   },
   {
     "slug": "jaures-discours-a-la-jeunesse",
@@ -234,7 +236,8 @@
     "source_label": "Wikisource",
     "source_url": "https://fr.wikisource.org/wiki/Discours_de_Jean_Jaur%C3%A8s_pour_l'abolition_de_la_peine_de_mort",
     "full_text_url": "https://fr.wikisource.org/wiki/Discours_de_Jean_Jaur%C3%A8s_pour_l'abolition_de_la_peine_de_mort",
-    "excerpt": true
+    "excerpt": true,
+    "audio": true
   },
   {
     "slug": "hugo-congres-de-la-paix",
@@ -347,7 +350,8 @@
     "source_label": "Wikisource",
     "source_url": "https://fr.wikisource.org/wiki/La_Patrie_en_danger_(Danton)/Texte_entier",
     "full_text_url": "https://fr.wikisource.org/wiki/La_Patrie_en_danger_(Danton)/Texte_entier",
-    "excerpt": true
+    "excerpt": true,
+    "audio": true
   },
   {
     "slug": "lamartine-drapeau-tricolore",
@@ -375,7 +379,8 @@
     "source_label": "Wikisource",
     "source_url": "https://fr.wikisource.org/wiki/Discours_%C3%A0_l%E2%80%99H%C3%B4tel_de_Ville_du_25_f%C3%A9vrier_1848",
     "full_text_url": "https://fr.wikisource.org/wiki/Discours_%C3%A0_l%E2%80%99H%C3%B4tel_de_Ville_du_25_f%C3%A9vrier_1848",
-    "excerpt": true
+    "excerpt": true,
+    "audio": true
   },
   {
     "slug": "ferry-egalite-d-education",
@@ -432,7 +437,8 @@
     "source_label": "Wikisource",
     "source_url": "https://fr.wikisource.org/wiki/%C3%89galit%C3%A9_sociale_et_politique_de_la_femme_et_de_l%E2%80%99homme",
     "full_text_url": "https://fr.wikisource.org/wiki/%C3%89galit%C3%A9_sociale_et_politique_de_la_femme_et_de_l%E2%80%99homme",
-    "excerpt": true
+    "excerpt": true,
+    "audio": true
   },
   {
     "slug": "gambetta-bordeaux-1871",
@@ -516,7 +522,8 @@
     "source_label": "Wikisource",
     "source_url": "https://fr.wikisource.org/wiki/%C3%89loge_fun%C3%A8bre_d%E2%80%99%C3%89mile_Zola",
     "full_text_url": "https://fr.wikisource.org/wiki/%C3%89loge_fun%C3%A8bre_d%E2%80%99%C3%89mile_Zola",
-    "excerpt": true
+    "excerpt": true,
+    "audio": true
   },
   {
     "slug": "zola-a-la-jeunesse",
@@ -544,7 +551,8 @@
     "source_label": "Wikisource",
     "source_url": "https://fr.wikisource.org/wiki/%C3%80_la_jeunesse_(Zola)",
     "full_text_url": "https://fr.wikisource.org/wiki/%C3%80_la_jeunesse_(Zola)",
-    "excerpt": true
+    "excerpt": true,
+    "audio": true
   },
   {
     "slug": "coubertin-prague-1925",
@@ -630,7 +638,8 @@
     "source_label": "Wikisource",
     "source_url": "https://fr.wikisource.org/wiki/M%C3%A9moires_de_Louise_Michel/Appendice_I",
     "full_text_url": "https://fr.wikisource.org/wiki/M%C3%A9moires_de_Louise_Michel/Appendice_I",
-    "excerpt": true
+    "excerpt": true,
+    "audio": true
   },
   {
     "slug": "saint-just-jugement-du-roi",
@@ -886,7 +895,8 @@
     "source_label": "Wikisource",
     "source_url": "https://fr.wikisource.org/wiki/Acte_de_l'Ind%C3%A9pendance_de_la_R%C3%A9publique_d'Ha%C3%AFti",
     "full_text_url": "https://fr.wikisource.org/wiki/Acte_de_l'Ind%C3%A9pendance_de_la_R%C3%A9publique_d'Ha%C3%AFti",
-    "excerpt": true
+    "excerpt": true,
+    "audio": true
   },
   {
     "slug": "papineau-assemblee-saint-laurent-1837",
@@ -1032,5 +1042,721 @@
     "source_url": "https://fr.wikisource.org/wiki/%C5%92uvres_politiques_(Constant)/De_la_libert%C3%A9_des_Anciens_compar%C3%A9e_%C3%A0_celle_des_Modernes",
     "full_text_url": "https://fr.wikisource.org/wiki/%C5%92uvres_politiques_(Constant)/De_la_libert%C3%A9_des_Anciens_compar%C3%A9e_%C3%A0_celle_des_Modernes",
     "excerpt": true
+  },
+  {
+    "slug": "ia-commencer-avant-detre-pret",
+    "language": "fr",
+    "title": "Commencer avant d'être prêt",
+    "author": "Elokent IA",
+    "context": "Discours complet d'inspiration (exorde, récit court, règle de trois et péroraison). Conçu pour travailler un débit calme, des fins de phrases nettes et la force des silences courts.",
+    "level": "beginner",
+    "category": "ia",
+    "themes": [
+      "courage",
+      "résilience"
+    ],
+    "content": "> [Ton : calme, proche et chaleureux]\n\n[respire] Combien d'idées dorment encore dans un tiroir, [pause] simplement parce que nous attendons d'être **prêts** ? [silence]\n\nJe me suis posé cette question pendant des années. [pause] Chaque fois qu'un projet me tenait à cœur, je trouvais une bonne raison d'attendre lundi prochain. [pause] Il me manquait encore une formation, un livre, un conseil, un peu plus d'assurance. [pause] Je voulais entrer en scène en ayant déjà gagné la partie.\n\n[respire] Un jour, un artisan âgé m'a regardé hésiter devant une planche de bois. [pause] Il m'a dit une phrase que je n'ai jamais oubliée : [pause] « Le premier coup de rabot n'est jamais parfait. [pause] Mais tant que la lame reste posée sur l'établi, **rien** ne commence. » [silence]\n\n> [Ton : posé et encourageant]\n\n[respire] Ce jour-là, j'ai compris **trois vérités simples** que j'aimerais partager avec vous.\n\n[respire] Premièrement, la confiance ne précède pas l'action : [pause] elle **naît** de l'action. [pause] On ne devient pas solide en réfléchissant au bord de la piscine ; [pause] on devient solide en entrant dans l'eau.\n\n[respire] Deuxièmement, un petit pas réel vaut toujours mieux qu'un grand plan immobile. [pause] Dix minutes tenues chaque matin transforment une année entière. [pause] La régularité est une force discrète, [pause] mais elle finit toujours par déplacer des montagnes.\n\n[respire] Troisièmement, personne ne se souvient de vos hésitations du début. [pause] Les gens se souviennent de votre **élan**, de votre sincérité et du chemin que vous avez osé ouvrir. [silence]\n\n> [Ton : lumineux et résolu]\n\n[respire] Vous n'avez pas besoin d'avoir toutes les réponses aujourd'hui. [pause] Vous avez seulement besoin de la première phrase, du premier geste, du premier essai.\n\n[respire] Alors ce soir, ne vous demandez plus si vous êtes enfin prêt. [pause] Demandez-vous quel **premier pas** vous pouvez faire dès demain matin. [silence] Car c'est en marchant que la route se dessine [pause] — et que votre voix trouve sa **vraie** mesure. [silence]",
+    "focus_skills": [
+      "Débit posé",
+      "Règle de trois",
+      "Respiration"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false,
+    "audio": true
+  },
+  {
+    "slug": "ia-le-droit-a-lerreur",
+    "language": "fr",
+    "title": "Éloge du premier brouillon",
+    "author": "Elokent IA",
+    "context": "Discours complet à visée pédagogique (exorde, narration, confirmation en trois temps et péroraison). Idéal pour poser son articulation et apprendre à assumer des silences tranquilles.",
+    "level": "beginner",
+    "category": "ia",
+    "themes": [
+      "éducation",
+      "courage"
+    ],
+    "content": "> [Ton : curieux et bienveillant]\n\n[respire] À l'école, nous avons presque tous appris à avoir peur du **stylo rouge**. [silence]\nUne faute soulignée, une hésitation au tableau, une réponse à côté : [pause] et soudain, l'envie de lever la main disparaît.\n\n[respire] Pourtant, regardez autour de vous. [pause] Aucun pont n'a été dessiné sans ratures. [pause] Aucun musicien n'a joué juste dès le premier matin. [pause] Aucun enfant n'a appris à marcher en s'interdisant de tomber. [silence]\n\n[respire] Quand nous confondons l'erreur avec l'échec, nous fermons la porte de l'apprentissage. [pause] Car le premier brouillon n'est pas l'ennemi du chef-d'œuvre : [pause] il en est la **condition**. [pause]\n\n> [Ton : clair et structuré]\n\n[respire] Réhabiliter le droit à l'erreur, c'est retrouver **trois libertés essentielles**.\n\n[respire] D'abord, la liberté d'**essayer**. [pause] Quand on sait que l'imperfection est permise, l'esprit s'ouvre. [pause] On teste une hypothèse, on tente une tournure, on ose poser une question simple devant les autres.\n\n[respire] Ensuite, la liberté de **comprendre**. [pause] Une erreur regardée sans honte est une boussole précieuse. [pause] Elle ne dit pas : « tu n'y arriveras jamais ». [pause] Elle dit simplement : « voici l'endroit précis où tu peux progresser ».\n\n[respire] Enfin, la liberté d'**encourager**. [pause] Dans une classe, dans une équipe, dans une famille, la manière dont nous accueillons la maladresse de l'autre décide souvent de son courage futur. [pause] Un regard patient vaut mille reproches. [silence]\n\n> [Ton : chaleureux et ferme]\n\n[respire] Nous admirons souvent les versions finales, polies et brillantes. [pause] Mais la vraie beauté humaine se cache dans les pages raturées, dans les répétitions maladroites, dans cette persévérance silencieuse qui refuse d'abandonner.\n\n[respire] Alors, soyez exigeants avec votre effort, [pause] mais soyez **généreux** avec vos débuts. [silence] Aimez vos premiers brouillons : [pause] c'est exactement là que votre talent est en train de naître. [silence]",
+    "focus_skills": [
+      "Articulation",
+      "Silences",
+      "Nuance"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false,
+    "audio": true
+  },
+  {
+    "slug": "ia-merci-a-ceux-qui-transmettent",
+    "language": "fr",
+    "title": "Hommage à ceux qui transmettent",
+    "author": "Elokent IA",
+    "context": "Discours épidictique complet pour une cérémonie ou une remise de diplômes. Parfait pour travailler la chaleur vocale, les pauses expressives et l'adresse sincère au public.",
+    "level": "beginner",
+    "category": "ia",
+    "themes": [
+      "éducation",
+      "liens et société"
+    ],
+    "content": "> [Ton : chaleureux, souriant et solennel]\n\n[respire] Mesdames, Messieurs, chers amis. [pause]\nCe soir, nos regards se tournent naturellement vers celles et ceux qui franchissent une étape importante. [pause] Et c'est justice. [silence]\n\n[respire] Mais avant d'applaudir l'arrivée, [pause] je voudrais prendre quelques minutes pour remercier celles et ceux qui ont tenu la **lampe** sur le chemin. [silence]\n\n[respire] Chacun de nous porte dans sa mémoire un visage précis. [pause] Un enseignant qui a pris cinq minutes après la sonnerie pour réexpliquer un exercice. [pause] Une formatrice qui a cru en notre potentiel alors que nous doutions de tout. [pause] Un parent, un voisin, un aîné qui nous a appris un geste juste avec une patience infinie.\n\n> [Ton : doux et reconnaissant]\n\n[respire] Transmettre est l'un des métiers les plus discrets du monde, [pause] et pourtant c'est le plus **durable**. [pause]\n\n[respire] Merci pour votre **exigence**. [pause] Vous ne nous avez pas flattés pour nous faire plaisir ; [pause] vous nous avez poussés un peu plus loin parce que vous saviez que nous en étions capables.\n\n[respire] Merci pour votre **patience**. [pause] Vous avez répété sans vous lasser, accueilli nos doutes sans moquerie, et transformé nos hésitations en points d'appui.\n\n[respire] Merci surtout pour votre **confiance**. [pause] Il suffit parfois d'une seule personne qui vous regarde en disant « tu peux le faire » [pause] pour changer la trajectoire d'une vie entière. [silence]\n\n> [Ton : ouvert et inspirant]\n\n[respire] On oublie parfois la date exacte d'un cours ou le détail d'une formule. [pause] Mais on n'oublie jamais la voix qui nous a donné le goût d'apprendre, ni la main qui nous a aidés à nous tenir debout.\n\n[respire] À notre tour, désormais, de ne pas garder ce cadeau pour nous seuls. [pause] La plus belle manière de vous dire merci, [pause] c'est de devenir demain des passeurs à notre tour. [silence]\n\n[respire] Du fond du cœur : [pause] **merci** pour ce que vous avez semé en nous. [silence]",
+    "focus_skills": [
+      "Chaleur vocale",
+      "Pauses expressives",
+      "Présence"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false,
+    "audio": true
+  },
+  {
+    "slug": "ia-ecouter-avant-de-repondre",
+    "language": "fr",
+    "title": "L'art oublié d'écouter vraiment",
+    "author": "Elokent IA",
+    "context": "Discours délibératif complet sur la qualité de nos échanges quotidiens. Structure claire (question d'ouverture, constat, trois gestes concrets et appel final) pour maîtriser les silences.",
+    "level": "beginner",
+    "category": "ia",
+    "themes": [
+      "liens et société",
+      "paix"
+    ],
+    "content": "> [Ton : curieux, posé et complice]\n\n[respire] Soyons honnêtes un instant. [pause]\nLorsque quelqu'un vous parle, combien de secondes faut-il avant que vous ne prépariez déjà votre **réponse** ? [silence]\n\nTrois secondes ? [pause] Cinq secondes ? [pause]\nNous vivons dans un monde où tout le monde veut parler, commenter, réagir vite. [pause] Les mots circulent sans arrêt, mais les vraies rencontres deviennent **rares**.\n\n[respire] Nous croyons souvent qu'écouter, c'est simplement se taire en attendant son tour. [pause] Ce n'est pas vrai. [silence] Attendre son tour, c'est rester enfermé dans sa propre tête. [pause] Écouter vraiment, c'est ouvrir une porte à l'autre.\n\n> [Ton : calme et concret]\n\n[respire] Bonne nouvelle : [pause] cette qualité n'est pas réservée aux sages. [pause] Elle tient en **trois gestes simples** que nous pouvons pratiquer dès aujourd'hui.\n\n[respire] Le premier geste, c'est de **poser le téléphone**. [pause] Pas retourné sur la table, pas en veille dans la main : [pause] hors de vue. [pause] Ce petit mouvement dit silencieusement à votre interlocuteur : « en ce moment, tu es plus important que mes notifications ».\n\n[respire] Le deuxième geste, c'est d'accepter deux secondes de **silence** quand l'autre a fini sa phrase. [pause] Ne comblez pas le vide trop vite. [pause] Souvent, c'est dans ces deux secondes-là que la personne ose ajouter ce qu'elle avait vraiment sur le cœur.\n\n[respire] Le troisième geste, c'est de **reformuler** avant de conseiller. [pause] Avant de proposer une solution, demandez simplement : « si je te comprends bien, c'est cela qui te pèse ? » [pause] Se sentir compris apaise déjà la moitié d'une inquiétude. [silence]\n\n> [Ton : doux et convaincant]\n\n[respire] Une grande partie de nos tensions ne viennent pas de la haine, [pause] mais de la précipitation. [pause] Quand on écoute à moitié, on juge vite et on blesse sans le vouloir.\n\n[respire] Alors aujourd'hui, offrez à une personne autour de vous le plus beau luxe de notre époque : [pause] votre **attention entière**. [silence] Vous verrez comme une vraie écoute peut rendre une conversation — et parfois une journée — plus **paisible**. [silence]",
+    "focus_skills": [
+      "Silences",
+      "Débit posé",
+      "Questions rhétoriques"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false,
+    "audio": true
+  },
+  {
+    "slug": "ia-un-arbre-pour-demain",
+    "language": "fr",
+    "title": "Planter un arbre dont on ne verra pas l'ombre",
+    "author": "Elokent IA",
+    "context": "Discours délibératif complet construit autour d'une métaphore filée (proverbe, constat, vision et engagement). Travaille les images oratoires, la respiration calme et le crescendo doux.",
+    "level": "beginner",
+    "category": "ia",
+    "themes": [
+      "écologie",
+      "humanité"
+    ],
+    "content": "> [Ton : contemplatif et posé]\n\n[respire] Un proverbe ancien dit qu'une société grandit lorsque les anciens plantent des arbres [pause] dont ils savent qu'ils ne connaîtront jamais l'**ombre**. [silence]\n\n[respire] Cette image me touche profondément, parce qu'elle va à l'encontre de tout ce que notre époque nous pousse à faire. [pause] Aujourd'hui, nous voulons des résultats immédiats, des livraisons en vingt-quatre heures, des réponses en un clic. [pause] La nature, elle, ne connaît pas la précipitation. [pause] Un chêne ne négocie pas avec le calendrier.\n\n[respire] Regardons pourtant l'état de notre maison commune. [pause] Les étés deviennent plus brûlants, les rivières s'essoufflent, les forêts reculent. [pause] Face à l'ampleur du défi, deux pièges nous guettent : [pause] l'indifférence qui dit « cela attendra », [pause] et le découragement qui murmure « à quoi bon ? ». [silence]\n\n> [Ton : ferme et apaisant]\n\n[respire] Ni l'un ni l'autre ne sont dignes de nous. [pause] Protéger le vivant ne demande pas d'être parfait du jour au lendemain ; [pause] cela demande de choisir **consciemment** le camp de la durée.\n\n[respire] Chaque geste répété compte quand il devient collectif. [pause] Réparer au lieu de jeter. [pause] Préférer ce qui dure à ce qui brille un soir. [pause] Défendre un espace vert dans son quartier, soutenir ceux qui cultivent la terre avec respect, apprendre aux enfants le nom des oiseaux autant que celui des marques.\n\n[respire] Ces choix ne font pas de bruit. [pause] Mais comme les racines sous la terre, [pause] ils tiennent le sol ensemble quand vient l'orage. [silence]\n\n> [Ton : ample et plein d'espoir]\n\n[respire] Nous ne possédons pas cette planète ; [pause] nous en sommes les **gardiens de passage**. [pause] D'autres marcheront après nous sur ces mêmes chemins, respireront cet air, chercheront un peu de fraîcheur sous les branches.\n\n[respire] Alors, plantons dès aujourd'hui ce qui nous dépassera. [pause] Agissons avec patience, avec joie et avec **responsabilité**. [silence] L'avenir ne nous demande pas de tout sauver seuls : [pause] il nous demande de ne pas détourner les yeux. [silence]",
+    "focus_skills": [
+      "Images oratoires",
+      "Respiration",
+      "Crescendo doux"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false,
+    "audio": true
+  },
+  {
+    "slug": "ia-trouver-sa-place-au-travail",
+    "language": "fr",
+    "title": "Redonner du sens à nos lundis matin",
+    "author": "Elokent IA",
+    "context": "Discours professionnel complet de type keynote accessible (scène vécue, diagnostic, trois piliers concrets et conclusion). Idéal pour travailler la clarté, l'intonation et la règle de trois.",
+    "level": "beginner",
+    "category": "ia",
+    "themes": [
+      "travail et vocation",
+      "leadership"
+    ],
+    "content": "> [Ton : vif, souriant et accessible]\n\n[respire] Observez les visages dans les transports un lundi matin à huit heures. [pause]\nOn dirait parfois que tout le monde se rend à une punition collective. [silence]\n\n[respire] Pourtant, nous passons près d'un tiers de notre vie éveillée à travailler. [pause] Ce n'est pas un détail. [pause] Le travail n'est pas seulement un salaire à la fin du mois : [pause] c'est un lieu où nous donnons notre temps, notre énergie et une part de notre **fierté**.\n\n[respire] Quand le sens disparaît, la fatigue double. [pause] On enchaîne les tâches sans savoir à qui elles servent. [pause] On répond à des messages sans voir le résultat concret de son effort. [pause] Et peu à peu, l'envie s'éteint. [silence]\n\n> [Ton : clair, structuré et dynamique]\n\n[respire] Alors comment redonner du souffle à nos journées de travail ? [pause] Qu'on dirige une équipe ou qu'on débute son métier, le sens repose sur **trois piliers très concrets**.\n\n[respire] Le premier pilier, c'est l'**utilité**. [pause] Savoir précisément quelle vie, quel client, quel collègue bénéficie de ce que nous faisons aujourd'hui. [pause] Un geste devient noble dès qu'on voit le visage qu'il aide.\n\n[respire] Le deuxième pilier, c'est la **progression**. [pause] Un métier vivant est un métier où l'on continue d'apprendre, où l'on a le droit de poser des questions, d'améliorer une méthode et de grandir avec le temps.\n\n[respire] Le troisième pilier, c'est le **respect du collectif**. [pause] On ne se lève pas avec entrain pour des chiffres sur un écran ; [pause] on se lève avec entrain pour une équipe où la parole est franche, où le merci n'est pas oublié, et où chacun connaît sa place. [silence]\n\n> [Ton : chaleureux et mobilisateur]\n\n[respire] Aucun métier n'est magique tous les jours. [pause] Il y aura toujours des dossiers difficiles et des semaines chargées. [pause] Mais lorsque l'utilité, l'apprentissage et le respect sont réunis, la fatigue devient une **bonne** fatigue.\n\n[respire] Cette semaine, prenez cinq minutes pour rappeler à un collègue pourquoi son travail compte vraiment. [pause] Et rappelez-vous pourquoi le vôtre a de la valeur. [silence] C'est ainsi qu'on réenchante un lundi matin : [pause] un geste clair après l'autre. [silence]",
+    "focus_skills": [
+      "Clarté",
+      "Règle de trois",
+      "Intonation"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false,
+    "audio": true
+  },
+  {
+    "slug": "ia-reprendre-le-temps-aux-ecrans",
+    "language": "fr",
+    "title": "Reprendre notre attention aux écrans",
+    "author": "Elokent IA",
+    "context": "Discours délibératif complet construit selon la séquence motivée d'Alan Monroe (Attention, Besoin, Satisfaction, Visualisation, Action). Excellent pour les contrastes rythmiques et les questions rhétoriques.",
+    "level": "intermediate",
+    "category": "ia",
+    "themes": [
+      "numérique et IA",
+      "liberté"
+    ],
+    "content": "> [Ton : direct, intriguant et posé]\n\n[respire] Avant de venir ici aujourd'hui, combien de fois avez-vous déverrouillé votre téléphone sans même savoir ce que vous cherchiez ? [silence]\n\n[respire] Ne répondez pas à voix haute. [pause] Nous connaissons tous ce geste automatique : [pause] cinq secondes d'attente dans un ascenseur, un feu rouge un peu long, une pause entre deux dossiers, [pause] et déjà notre main plonge dans la poche comme guidée par un aimant.\n\n[respire] On nous répète que ces outils sont gratuits. [pause] Ce n'est pas vrai. [silence] Nous les payons avec la monnaie la plus précieuse et la moins renouvelable de notre existence : [pause] notre **attention**.\n\n> [Ton : analytique et lucide]\n\n[respire] Regardons ce qui se passe en silence. [pause] Des milliers d'ingénieurs talentueux travaillent chaque jour pour que nous restions une minute de plus, une vidéo de plus, un défilement de plus. [pause] Et que perdons-nous en échange ? [pause] Nous perdons le fil des livres que nous ne terminons plus. [pause] Nous perdons l'ennui fertile où naissent nos meilleures idées. [pause] Nous perdons surtout cette présence entière auprès des gens que nous aimons, quand nos corps sont dans la pièce mais que nos esprits dérivent ailleurs. [silence]\n\n[respire] Pourtant, il ne s'agit pas de rejeter la technologie ni de rêver d'un passé qui n'existe plus. [pause] Le numérique est un formidable serviteur. [pause] Le problème commence le jour où le serviteur devient le **maître**.\n\n> [Ton : constructif et énergique]\n\n[respire] Alors, comment reprendre la main sans tout casser ? [pause] Non pas par la culpabilité, mais par une **hygiène choisie**. [pause]\n\n[respire] Commençons par créer des sanctuaires. [pause] La première demi-heure du matin, sans écran, pour laisser notre propre pensée s'éveiller avant le bruit du monde. [pause] Les repas en commun, sans notification, pour redécouvrir le goût des vraies conversations. [pause] Et le soir, un téléphone qui dort hors de la chambre, pour rendre au sommeil sa paix naturelle.\n\n[respire] Ensuite, passons du réflexe à l'**intention**. [pause] Avant d'ouvrir une application, posons-nous une question toute simple : « Est-ce moi qui choisis d'entrer ici, ou est-ce l'ennui qui m'y pousse ? » [silence]\n\n> [Ton : lumineux et mobilisateur]\n\n[respire] Imaginez ce que devient une semaine quand vous récupérez ne serait-ce qu'une heure par jour. [pause] Une heure pour lire, pour marcher, pour apprendre un art, pour appeler un ami, ou simplement pour regarder le ciel sans rien produire. [pause] Sur une année, ce sont plus de trois cent cinquante heures de vie rendues à vous-même.\n\n[respire] Votre attention est le territoire de votre **liberté intérieure**. [pause] Ne la laissez plus en libre-service. [silence] Ce soir, avant de vous coucher, choisissez un seul petit rendez-vous hors écran pour demain matin [pause] — et tenez-le comme une promesse faite à vous-même. [silence]",
+    "focus_skills": [
+      "Contraste rythmique",
+      "Questions rhétoriques",
+      "Silences"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false,
+    "audio": true
+  },
+  {
+    "slug": "ia-diriger-sans-ecraser",
+    "language": "fr",
+    "title": "Le courage d'un leadership qui écoute",
+    "author": "Elokent IA",
+    "context": "Discours professionnel complet bâti sur la Sparkline de Nancy Duarte (oscillation entre « ce qui est » et « ce qui pourrait être »). Travaille l'antithèse, l'autorité calme et les variations de ton.",
+    "level": "intermediate",
+    "category": "ia",
+    "themes": [
+      "leadership",
+      "travail et vocation"
+    ],
+    "content": "> [Ton : posé, franc et assuré]\n\n[respire] Pendant longtemps, nous avons confondu le chef avec celui qui parle le plus fort dans la salle. [silence]\nCelui qui tranche sans hésiter, qui a toujours une réponse prête, qui ne montre jamais le moindre doute. [pause] Cette caricature a fait beaucoup de bruit, [pause] et elle a brisé beaucoup d'équipes.\n\n[respire] Regardez comment fonctionnent encore trop d'organisations aujourd'hui. [pause] En réunion, le responsable parle pendant quarante minutes, puis demande à la fin : « Des questions ? » [pause] Personne ne bouge. [pause] Non pas parce que tout le monde est d'accord, [pause] mais parce que chacun a compris que le désaccord coûte trop cher. [silence]\n\n> [Ton : ouvert et visionnaire]\n\n[respire] Maintenant, imaginez un autre modèle. [pause] Imaginez une équipe où la personne qui dirige pose la première question au lieu d'imposer la première réponse. [pause] Où l'on peut dire « je vois un risque ici » sans craindre d'être mis à l'écart. [pause] Où l'intelligence de dix personnes n'est plus réduite à l'ego d'une seule. [silence]\n\n> [Ton : ferme et analytique]\n\n[respire] Certains me diront : « Mais écouter prend du temps ! En temps de crise, il faut décider vite ! » [pause] C'est vrai, [pause] un responsable doit savoir trancher. [pause] L'écoute n'est pas la mollesse, et la bienveillance n'est pas l'absence d'exigence.\n\n[respire] Mais réfléchissons : [pause] qu'est-ce qui fait perdre le plus de temps ? [pause] Dix minutes d'écoute sincère avant une décision, [pause] ou six mois passés à réparer une erreur que quelqu'un dans la salle avait vue venir dès le premier jour ? [silence]\n\n[respire] Un leadership solide repose sur **trois actes de courage**.\n\n[respire] Le courage de dire **« je ne sais pas encore »**, pour inviter les compétences autour de la table à s'exprimer pleinement.\n\n[respire] Le courage de **protéger la parole franche**, en remerciant publiquement celui qui signale un problème au lieu de le faire taire.\n\n[respire] Et le courage de **porter la responsabilité** quand cela échoue, tout en partageant la lumière quand cela réussit. [silence]\n\n> [Ton : chaleureux et inspirant]\n\n[respire] On obéit par peur à un chef qui écrase ; [pause] mais dès qu'il tourne le dos, l'élan retombe. [pause] On s'engage avec fierté aux côtés d'un leader qui écoute, qui éclaire le cap et qui fait grandir ceux qui marchent avec lui.\n\n[respire] La vraie autorité ne se mesure pas au silence que vous imposez autour de vous. [pause] Elle se mesure à la **qualité des voix** que vous osez faire éclore. [silence] Demain, dans votre prochaine réunion, essayez ceci : [pause] parlez en dernier [pause] — et écoutez comme si la meilleure idée de la pièce ne venait pas de vous. [silence]",
+    "focus_skills": [
+      "Variations de ton",
+      "Antithèse",
+      "Autorité calme"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false,
+    "audio": true
+  },
+  {
+    "slug": "ia-la-ville-que-nous-pouvons-batir",
+    "language": "fr",
+    "title": "Réconcilier nos villes avec le vivant",
+    "author": "Elokent IA",
+    "context": "Discours délibératif complet mêlant narration sensible, anaphore et projection vers l'avenir. Conçu pour travailler la coloration descriptive de la voix et le crescendo progressif.",
+    "level": "intermediate",
+    "category": "ia",
+    "themes": [
+      "écologie",
+      "liens et société"
+    ],
+    "content": "> [Ton : descriptif, sensible et calme]\n\n[respire] Fermez les yeux une seconde et souvenez-vous de votre rue un après-midi de juillet. [silence]\nL'asphalte qui renvoie la chaleur comme un four. [pause] Les façades minérales qui retiennent la fièvre jusqu'au milieu de la nuit. [pause] Le grondement continu des moteurs, si habituel que nous ne l'entendons même plus, [pause] jusqu'au jour où nous entrons dans un parc et que nos épaules se relâchent d'un seul coup.\n\n[respire] Pendant un siècle, nous avons dessiné nos villes pour la vitesse et pour le béton. [pause] Nous avons recouvert les rivières, repoussé les arbres en bordure, découpé nos quartiers en couloirs où l'on passe sans jamais s'arrêter. [pause] Nous avons gagné quelques minutes sur nos trajets, [pause] mais nous avons perdu une part de notre **respiration**. [silence]\n\n> [Ton : engagé et lumineux]\n\n[respire] Pourtant, la ville n'est pas condamnée à être l'ennemie de la nature. [pause] Une autre architecture est déjà à notre portée, [pause] à condition de changer la question que nous posons aux urbanistes.\n\n[respire] Ne demandons plus seulement : « Combien de voitures peuvent traverser cette avenue ? » [pause] Demandons : « Un enfant de huit ans peut-il y marcher seul en sécurité ? Une personne âgée peut-elle y trouver un banc à l'ombre tous les cent mètres ? » [silence]\n\n[respire] **Une ville réconciliée avec le vivant**, c'est une cour d'école où le bitume cède la place à la terre, aux arbres et aux jeux d'eau. [pause]\n**Une ville réconciliée avec le vivant**, c'est une place de quartier où l'on entend à nouveau les oiseaux au matin et les rires des voisins le soir. [pause]\n**Une ville réconciliée avec le vivant**, c'est une cité qui rafraîchit ses habitants en été, qui absorbe la pluie lors des orages, et qui redonne à chacun le plaisir simple de marcher. [silence]\n\n> [Ton : ferme et pragmatique]\n\n[respire] On entend parfois que verdir nos villes serait un luxe coûteux ou un rêve de poètes. [pause] C'est exactement l'inverse : [pause] c'est une question de **santé publique** et de bon sens économique. [pause] Chaque arbre planté fait baisser la température d'une rue. [pause] Chaque espace partagé rompt l'isolement et fait vivre les commerces de proximité.\n\n> [Ton : ample et rassembleur]\n\n[respire] Nos villes racontent ce que nous aimons. [pause] Si elles ne laissent de place qu'à la hâte, nous vivrons dans la hâte. [pause] Si elles accueillent la fraîcheur, la rencontre et le vivant, elles deviendront des lieux où l'on ne fait plus seulement passer : [pause] des lieux où l'on **habite** vraiment.\n\n[respire] Bâtissons des villes à hauteur d'enfant, à rythme de pas et à l'ombre des arbres. [silence] L'avenir urbain ne sera pas plus gris : [pause] il sera plus **vert**, plus **calme** et plus **humain**. [silence]",
+    "focus_skills": [
+      "Descriptions vivantes",
+      "Anaphore",
+      "Crescendo"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false,
+    "audio": true
+  },
+  {
+    "slug": "ia-repartir-apres-lechec",
+    "language": "fr",
+    "title": "Ce que nos chutes nous apprennent debout",
+    "author": "Elokent IA",
+    "context": "Discours complet de storytelling (scène vécue, point de bascule, leçon universelle et appel). Parfait pour travailler la vulnérabilité assumée, les changements de rythme et l'émotion maîtrisée.",
+    "level": "intermediate",
+    "category": "ia",
+    "themes": [
+      "résilience",
+      "courage"
+    ],
+    "content": "> [Ton : intime, narratif et posé]\n\n[respire] Il y a cinq ans, un mardi de novembre, j'ai fermé la porte d'un projet auquel j'avais consacré trois années de ma vie. [silence]\n\n[respire] Je me souviens du bruit exact de la clé dans la serrure. [pause] Ce n'était pas seulement un bureau que je quittais ; [pause] c'était l'image que j'avais de moi-même. [pause] Pendant des semaines, j'ai évité les questions polies des amis : « Alors, comment avance ton projet ? » [pause] Chaque fois, je sentais la gorge se nouer.\n\n[respire] Nous vivons dans une culture qui adore raconter les réussites en ligne droite. [pause] On montre le trophée, la courbe qui monte, le sourire sur la photo. [pause] Mais on coupe au montage les nuits de doute, les refus polis et les portes qui se referment. [silence]\n\n> [Ton : plus tendu, puis apaisé]\n\n[respire] Le pire moment, après un échec, n'est pas la perte elle-même. [pause] C'est la petite voix intérieure qui chuchote : « Tu t'es trompé, donc tu ne vaux rien. » [pause]\nJ'ai cru cette voix pendant deux mois. [pause]\n\n[respire] Et puis un matin, j'ai ouvert un cahier neuf et j'ai écrit deux colonnes. [pause] À gauche : ce que j'avais perdu. [pause] À droite : ce que j'avais appris et que personne ne pourrait jamais m'enlever. [pause] La colonne de droite a pris trois pages. [silence]\n\n> [Ton : clair, solide et chaleureux]\n\n[respire] J'ai découvert ce matin-là que l'échec est un professeur sévère, [pause] mais extraordinairement honnête.\n\n[respire] Il m'a appris à distinguer ce qui dépend de moi [pause] de ce qui dépend du vent. [pause]\nIl m'a appris qui sont les alliés véritables : [pause] ceux qui répondent au téléphone quand vous n'avez plus rien à offrir. [pause]\nEt il m'a appris une vérité libératrice : [pause] **vous n'êtes pas votre chute**. [silence] Une chute est un événement dans votre histoire ; [pause] elle n'est jamais votre identité.\n\n[respire] Regardez l'art japonais du *kintsugi*, qui répare les bols brisés avec de la laque d'or. [pause] On ne cache pas la fissure ; [pause] on la rend visible, parce que l'objet réparé porte désormais une histoire plus riche qu'avant. [silence]\n\n> [Ton : inspirant et résolu]\n\n[respire] Si certains d'entre vous traversent aujourd'hui un hiver difficile, [pause] un refus, une rupture, un plan qui s'effondre : [pause] prenez le temps de souffler, [pause] mais ne confondez pas un chapitre sombre avec la fin du livre.\n\n[respire] On ne mesure pas la force d'une personne au fait qu'elle ne tombe jamais. [pause] On la mesure à la dignité avec laquelle elle ramasse ce qui compte, [pause] relève la tête [pause] et recommence — plus lucide, plus humble et plus **vivante**. [silence]",
+    "focus_skills": [
+      "Storytelling",
+      "Émotion maîtrisée",
+      "Silences"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false,
+    "audio": true
+  },
+  {
+    "slug": "ia-toast-aux-amities-qui-durent",
+    "language": "fr",
+    "title": "À ceux qui restent quand la fête s'éteint",
+    "author": "Elokent IA",
+    "context": "Discours épidictique complet de célébration (toast, mariage ou anniversaire). Allie humour fin, souvenir concret, éloge sincère et vœu final pour travailler la chaleur et le rythme souriant.",
+    "level": "intermediate",
+    "category": "ia",
+    "themes": [
+      "liens et société",
+      "humanité"
+    ],
+    "content": "> [Ton : souriant, complice et léger]\n\n[respire] Mes chers amis, [pause] promettons-nous une chose ce soir : [pause] je vais essayer de ne pas pleurer avant la troisième minute, [pause] et vous allez essayer de ne pas regarder vos montres avant la quatrième. [silence]\n\n[respire] Quand on prend la parole dans une fête comme celle-ci, on est toujours tenté de faire de grands discours sur la vie, le destin et les étoiles. [pause] Mais au fond, ce qui nous réunit autour de cette table tient à quelque chose de beaucoup plus simple, [pause] et infiniment plus précieux : [pause] le **temps partagé**.\n\n[respire] Il y a dix ans, nous étions encore persuadés que nous avions tout compris. [pause] Nous avions peu de moyens, des appartements trop petits, des horaires improbables, [pause] et pourtant des soirées capables de refaire le monde jusqu'à deux heures du matin autour d'un plat de pâtes un peu trop cuit. [pause] Certains visages sourient déjà : [pause] oui, je parle bien de ce fameux dîner de novembre où le chauffage nous avait lâchés et où nous avions mangé en manteau. [silence]\n\n> [Ton : plus tendre et sincère]\n\n[respire] Les années ont passé. [pause] Les agendas se sont remplis, les villes nous ont parfois éloignés, les responsabilités ont grandi. [pause] C'est là que l'on reconnaît les liens qui comptent vraiment.\n\n[respire] Il est facile d'être là quand la musique joue fort et que tout réussit. [pause] Mais la véritable amitié — comme le véritable amour — se mesure à une autre heure : [pause] celle où la salle se vide, où il faut ranger les chaises, ou traverser un mardi gris sans fanfare. [silence]\n\n[respire] Vous êtes celles et ceux qui répondent présent sans faire de grands discours. [pause] Ceux qui devinent une fatigue derrière un simple « ça va ». [pause] Ceux avec qui l'on peut se taire dix minutes sans malaise, [pause] et rire dix secondes plus tard comme si nous avions encore vingt ans.\n\n> [Ton : chaleureux et solennel]\n\n[respire] Dans un monde qui va vite et qui remplace tout si facilement, [pause] durer ensemble est un petit miracle quotidien. [pause] Ce n'est pas un hasard ; [pause] c'est une attention, une fidélité et une joie choisie jour après jour.\n\n[respire] Alors ce soir, levons nos verres. [pause] Aux souvenirs qui nous font encore rire aux larmes. [pause] Aux épreuves que nous avons traversées côte à côte. [pause] Et surtout, aux années qui viennent, pour qu'elles nous trouvent toujours aussi **proches**, aussi **curieux** et aussi **fidèles**. [silence]\n\n[respire] À vous tous, [pause] et à la beauté de marcher ensemble ! [silence]",
+    "focus_skills": [
+      "Chaleur vocale",
+      "Humour fin",
+      "Pauses dramatiques"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-egalite-des-chances-a-lecole",
+    "language": "fr",
+    "title": "L'école ne prédit pas un destin, elle l'ouvre",
+    "author": "Elokent IA",
+    "context": "Plaidoyer citoyen complet suivant la dispositio classique en cinq parties (exorde, narration, confirmation, réfutation et péroraison). Travaille l'anaphore, la gravité du ton et l'argumentation.",
+    "level": "intermediate",
+    "category": "ia",
+    "themes": [
+      "éducation",
+      "égalité"
+    ],
+    "content": "> [Ton : grave, posé et déterminé]\n\n[respire] Mesdames, Messieurs. [pause]\nRegardez une cour de maternelle un matin de rentrée. [silence]\nTous les enfants y portent la même curiosité intacte, la même soif de nommer le monde, la même confiance dans ce qu'ils pourront devenir. [pause] Aucun d'eux ne sait encore ce qu'est un code postal, ni le poids d'un carnet d'adresses.\n\n[respire] Pourtant, quinze ans plus tard, les chemins se sont déjà séparés. [pause] Trop souvent, la réussite scolaire épouse encore le dessin des inégalités de naissance. [pause] Là où l'école devrait corriger les hasards de la vie, [pause] il arrive qu'elle les enregistre en silence. [silence]\n\n> [Ton : analytique et ferme]\n\n[respire] Cette situation n'est pas une fatalité de la nature : [pause] c'est un **choix collectif** que nous pouvons renverser.\n\n[respire] **Une école vraiment juste**, c'est d'abord une école qui donne plus de temps, plus de stabilité et plus de moyens là où les débuts sont plus fragiles. [pause]\n**Une école vraiment juste**, c'est une école qui ne trie pas trop tôt des enfants en deux colonnes — ceux qui pensent et ceux qui exécutent — mais qui reconnaît la noblesse égale de l'esprit et de la main. [pause]\n**Une école vraiment juste**, c'est enfin une école qui protège, forme et respecte ses enseignants, car aucun bâtiment neuf ne remplacera jamais un professeur disponible et soutenu. [silence]\n\n> [Ton : lucide, face aux objections]\n\n[respire] J'entends déjà l'objection habituelle : « Chercher l'égalité ferait baisser le niveau ! » [pause] Quelle erreur profonde ! [silence] L'exigence et l'égalité ne sont pas ennemies ; [pause] elles sont **inséparables**.\n\n[respire] Abaisser nos attentes envers certains élèves sous prétexte qu'ils viennent de milieux modestes, voilà la vraie injustice. [pause] Offrir à chacun des règles claires, des livres riches, un accompagnement solide et la certitude qu'il est capable d'exceller : [pause] voilà ce qui élève le niveau d'une nation tout entière.\n\n> [Ton : ample et vibrant]\n\n[respire] Songez à tous les talents qui dorment aujourd'hui dans nos salles de classe : [pause] les médecins, les artisans, les chercheurs, les artistes, les citoyens de demain. [pause] Combien de vocations se perdront simplement faute d'une main tendue au bon moment ?\n\n[respire] La promesse républicaine tient en une phrase simple : [pause] l'origine d'un enfant ne doit jamais décider de la taille de ses rêves. [silence] Faisons de chaque école non pas un miroir qui reflète les inégalités d'hier, [pause] mais une **porte ouverte** sur la liberté de demain. [silence]",
+    "focus_skills": [
+      "Anaphore",
+      "Gravité du ton",
+      "Structure argumentative"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-ia-au-service-de-lhumain",
+    "language": "fr",
+    "title": "L'intelligence artificielle : outil ou miroir ?",
+    "author": "Elokent IA",
+    "context": "Conférence complète en six mouvements (exorde, narration, partition, confirmation, réfutation, péroraison) sur les enjeux humains de l'IA. Travaille l'antithèse, la nuance et le crescendo.",
+    "level": "advanced",
+    "category": "ia",
+    "themes": [
+      "numérique et IA",
+      "science et progrès",
+      "humanité"
+    ],
+    "content": "> [Ton : posé, clair et captivant]\n\n[respire] Mesdames, Messieurs. [pause]\nChaque fois qu'une grande invention entre dans l'Histoire, l'humanité se divise aussitôt en deux camps : [pause] ceux qui annoncent le paradis pour demain matin, [pause] et ceux qui prédisent la fin du monde avant le soir. [silence]\n\n[respire] Il en fut ainsi lorsque l'imprimerie a multiplié les livres au quinzième siècle. [pause] Il en fut ainsi lorsque l'électricité a transformé les ateliers et les nuits. [pause] Aujourd'hui, devant l'essor fulgurant de l'intelligence artificielle, le même débat revient — plus rapide, plus vertigineux, plus intime aussi, car cette machine ne prolonge plus seulement la force de nos bras : [pause] elle imite le mouvement de notre **langage**.\n\n[respire] Je ne viens pas devant vous en prophète apeuré, ni en vendeur de miracles. [pause] Je viens poser une question simple, mais décisive : [pause] **quelle place voulons-nous garder au jugement humain** ? [silence]\n\n> [Ton : analytique et nuancé]\n\n[respire] Commençons par reconnaître ce que cette technologie rend déjà possible. [pause] Elle aide des médecins à repérer plus tôt une anomalie sur une image radiologique. [pause] Elle traduit des savoirs dans des langues oubliées. [pause] Elle libère des chercheurs de mois entiers de calculs fastidieux pour les rendre à l'intuition et à la découverte. [pause] Refuser de voir ces promesses serait aveugle.\n\n[respire] Mais admirer la vitesse d'un outil ne dispense jamais de regarder où il mène. [pause] Car une machine peut prédire le mot le plus probable ; [pause] elle ne peut ni **répondre de ses actes**, ni porter un remords, ni ressentir la dignité d'une personne assise face à elle. [silence]\n\n[respire] Le danger le plus subtil de l'intelligence artificielle n'est pas qu'elle devienne trop humaine. [pause] Le danger, c'est que par paresse ou par recherche de rendement, **nous** devenions trop mécaniques : [pause] que nous confions à des scores automatiques le tri des candidats, l'évaluation d'un élève ou la décision d'un juge ; [pause] que nous cessions d'écrire, de douter, de chercher nos mots, sous prétexte qu'un programme répond plus vite que nous.\n\n> [Ton : ferme, face aux objections]\n\n[respire] On nous objecte souvent : « Le progrès technique ne s'arrête pas ; il faut s'adapter ou disparaître ! » [pause] Cet argument confond deux choses : [pause] la **vitesse** d'une innovation et la **direction** d'une société. [silence]\nNous n'avons jamais laissé la chimie sans règles, l'aviation sans normes de sécurité, ni la médecine sans éthique. [pause] Poser des limites claires n'étouffe pas le génie humain : [pause] cela lui donne un **cadre digne de confiance**.\n\n[respire] Exigeons donc trois garanties simples et fermes. [pause] La **transparence**, pour savoir toujours quand une machine parle ou décide. [pause] La **responsabilité**, pour qu'un être humain réponde en dernier ressort de toute décision qui engage une vie. [pause] Et l'**éducation**, pour que chaque citoyen apprenne à questionner un algorithme au lieu de le croire sur parole. [silence]\n\n> [Ton : ample et résolu]\n\n[respire] Au fond, l'intelligence artificielle est un **miroir** tendu devant nous. [pause] Si nous l'utilisons pour concentrer la richesse, standardiser la pensée et accélérer la défiance, elle amplifiera nos pires travers. [pause] Si nous l'utilisons pour soigner mieux, instruire plus largement et rendre du temps à la rencontre humaine, elle deviendra l'un des plus beaux alliés de notre siècle.\n\n[respire] Les machines savent désormais calculer, classer et résumer. [pause] Mais choisir ce qui est **juste**, ce qui est **beau** et ce qui est **vrai** reste notre métier irremplaçable. [silence] Ne cédons jamais ce privilège : [pause] restons les **auteurs** de notre propre avenir. [silence]",
+    "focus_skills": [
+      "Antithèse",
+      "Nuance",
+      "Crescendo"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-plaidoirie-pour-la-presomption-dinnocence",
+    "language": "fr",
+    "title": "Défendre la justice contre la vitesse du soupçon",
+    "author": "Elokent IA",
+    "context": "Plaidoirie judiciaire complète (exorde solennel, exposition, réfutation de l'émotion instantanée, démonstration juridique et péroraison). Conçue pour la projection vocale, les gradations et les silences tendus.",
+    "level": "advanced",
+    "category": "ia",
+    "themes": [
+      "justice",
+      "liberté",
+      "démocratie"
+    ],
+    "content": "> [Ton : grave, solennel et maîtrisé]\n\n[respire] Madame la Présidente, Mesdames et Messieurs du jury. [silence]\nAvant même que cette audience ne s'ouvre, un premier procès avait déjà eu lieu. [pause] Il s'est tenu sans dossier complet, sans serment, sans témoin entendu, sans contradictoire. [pause] Il s'est tenu en quelques heures sur des écrans, dans le vacarme des commentaires et la certitude des indignations immédiates. [silence]\n\n[respire] Dehors, le verdict semblait déjà gravé dans le marbre. [pause] Ici, entre ces murs, nous avons un devoir infiniment plus exigeant : [pause] faire taire la rumeur pour écouter la **preuve**.\n\n[respire] Je sais combien la présomption d'innocence peut paraître froide, presque irritante, lorsque l'émotion publique réclame un coupable avant le coucher du soleil. [pause] Elle demande de la lenteur dans un monde qui vit à la seconde. [pause] Elle demande du doute dans une époque qui adore les sentences définitives.\n\n> [Ton : rigoureux et incisif]\n\n[respire] Pourtant, réfléchissons un instant à ce qui protège chacun d'entre nous — vous, moi, nos enfants, nos voisins — contre l'arbitraire. [pause] Ce n'est pas l'opinion du jour. [pause] C'est cette règle humble et magnifique : [pause] **nul n'est coupable tant que sa faute n'a pas été établie avec certitude devant un tribunal impartial**. [silence]\n\n[respire] Regardons ce que contient réellement un dossier lorsqu'on cesse de le lire à travers le prisme du soupçon. [pause] Une coïncidence n'est pas une preuve. [pause] Une maladresse dans un interrogatoire n'est pas un aveu. [pause] Une indignation sincère, même partagée par cent mille voix, n'a jamais établi la matérialité d'un fait.\n\n[respire] L'Histoire judiciaire porte assez de cicatrices pour nous enseigner la prudence. [pause] Chaque erreur judiciaire qui a brisé une vie innocente a commencé de la même manière : [pause] par une certitude trop rapide, par un doute écarté d'un revers de main, par la peur de décevoir la foule. [silence]\n\n> [Ton : ferme, en réfutation directe]\n\n[respire] On nous répond parfois : « À force de trop protéger les accusés, la justice devient impuissante ! » [pause] Mesdames et Messieurs, c'est exactement le contraire. [pause]\nUne justice qui condamne sans preuve certaine ne protège personne : [pause] elle ajoute une injustice nouvelle à la douleur première, tout en laissant parfois la vérité véritable échapper à la lumière.\n\n[respire] La force de la loi ne réside pas dans sa brutalité ; [pause] elle réside dans sa **rigueur**. [pause] Quand un tribunal résiste à la pression de la rue et vérifie chaque pièce, chaque alibi, chaque nuance, la décision qu'il rend — qu'elle condamne ou qu'elle acquitte — devient **respectable**. [silence]\n\n> [Ton : sobre, profond et vibrant]\n\n[respire] Dans quelques instants, vous allez vous retirer pour délibérer en votre âme et conscience. [pause] La porte se refermera sur le bruit du dehors. [pause] Il ne restera dans cette salle que les faits, le droit et votre courage.\n\n[respire] Ne jugez pas sur une rumeur. [pause] Ne jugez pas sur une apparence. [pause] Ne jugez pas pour rassurer l'impatience de l'époque. [silence]\n\n[respire] Souvenez-vous que le jour où le doute ne profite plus à l'accusé, [pause] la liberté cesse d'appartenir à tous. [pause] Rendez à la justice son visage le plus noble : [pause] celui de la **lucidité** et de l'**indépendance**. [silence]",
+    "focus_skills": [
+      "Projection vocale",
+      "Gradation",
+      "Silences"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-place-des-femmes-dans-la-science",
+    "language": "fr",
+    "title": "Rendre aux femmes leur place dans la science",
+    "author": "Elokent IA",
+    "context": "Plaidoyer complet mêlant récit historique, anaphore centrale, réfutation des préjugés et péroraison mobilisatrice. Idéal pour travailler l'anaphore soutenue, le souffle long et l'indignation maîtrisée.",
+    "level": "advanced",
+    "category": "ia",
+    "themes": [
+      "droits des femmes",
+      "science et progrès",
+      "égalité"
+    ],
+    "content": "> [Ton : clair, posé et pénétrant]\n\n[respire] Demandez autour de vous de citer cinq grands scientifiques qui ont changé l'histoire du monde. [silence]\nLes noms jaillissent aussitôt : Galilée, Newton, Pasteur, Einstein, Darwin. [pause] Puis, après une légère hésitation, presque toujours un seul nom féminin : Marie Curie. [pause] Comme si, pendant quatre siècles, la moitié de l'humanité avait regardé les étoiles sans jamais rien comprendre à leurs lois.\n\n[respire] Ce silence n'est pas celui de la nature. [pause] C'est celui de la **mémoire**. [silence]\n\n[respire] Les historiens des sciences ont donné un nom à cet effacement : l'effet Matilda. [pause] Des générations de femmes ont calculé des trajectoires spatiales, photographié la structure de l'ADN, découvert la matière noire ou écrit les premiers algorithmes de l'histoire informatique — [pause] tandis que leurs noms disparaissaient en bas de page, derrière le crédit d'un collègue ou d'un directeur de laboratoire.\n\n> [Ton : montant en intensité, rythmé]\n\n[respire] Et aujourd'hui encore, le mur invisible n'a pas disparu ; [pause] il a simplement changé de forme. [pause]\nRegardez ce qui se joue dès l'adolescence. [pause] À dix ans, filles et garçons aiment les mathématiques avec la même ardeur. [pause] À dix-huit ans, un fossé s'est creusé dans les filières d'ingénierie, de physique et d'informatique.\n\n[respire] **Ce n'est pas le talent qui manque** : les résultats scolaires le prouvent chaque année. [pause]\n**Ce n'est pas l'envie qui manque** : la curiosité n'a jamais eu de genre. [pause]\n**Ce qui manque**, ce sont des modèles visibles, des environnements de travail accueillants, des financements équitables et la certitude tranquille qu'une jeune femme n'aura pas à prouver deux fois plus pour être écoutée autant. [silence]\n\n> [Ton : incisif, face aux objections]\n\n[respire] Certains haussent les épaules et murmurent : « Après tout, ce sont des choix personnels ! Si moins de femmes choisissent ces métiers, respectons leur liberté. » [pause]\nMais appelle-t-on vraiment « choix libre » une route où chaque panneau vous suggère, depuis l'enfance, que cette salle n'a pas été construite pour vous ? [silence]\n\n[respire] Quand un laboratoire, un conseil scientifique ou une équipe qui conçoit les technologies de demain se prive de la moitié des regards humains, ce ne sont pas seulement les femmes qui perdent. [pause] C'est la **science elle-même** qui s'appauvrit. [pause] Des essais médicaux incomplets, des systèmes de sécurité mal calibrés, des questions de recherche jamais posées : [pause] l'exclusion coûte cher à tout le monde.\n\n> [Ton : large, inspiré et résolu]\n\n[respire] Nous savons exactement ce qu'il faut faire pour tourner cette page. [pause] Remettre dans nos manuels scolaires les noms et les visages des pionnières oubliées. [pause] Ouvrir largement les portes du mentorat et de la recherche. [pause] Mesurer avec honnêteté l'accès aux bourses, aux chaires et aux responsabilités.\n\n[respire] Demain, lorsqu'une petite fille regardera le ciel, un microscope ou une ligne de code, [pause] elle ne devra plus se demander si elle a le droit d'entrer dans cette pièce. [silence] Elle saura que la vérité scientifique n'appartient à aucun privilège : [pause] elle appartient à tous les esprits qui osent **chercher**. [silence]",
+    "focus_skills": [
+      "Anaphore",
+      "Souffle long",
+      "Indignation maîtrisée"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-sauver-le-debat-democratique",
+    "language": "fr",
+    "title": "Réapprendre le désaccord sans devenir ennemis",
+    "author": "Elokent IA",
+    "context": "Tribune civique complète construite sur la Sparkline de Duarte et la réfutation du cynisme. Parfaite pour travailler le contraste rythmique, la nuance et l'autorité calme.",
+    "level": "advanced",
+    "category": "ia",
+    "themes": [
+      "démocratie",
+      "paix",
+      "liberté"
+    ],
+    "content": "> [Ton : lucide, calme et direct]\n\n[respire] Observez la manière dont nous discutons aujourd'hui des sujets qui engagent notre avenir commun. [silence]\nEn quelques minutes, une divergence d'opinion devient une querelle morale. [pause] Celui qui doute est aussitôt soupçonné de mauvaise foi. [pause] Celui qui nuance est accusé de faiblesse. [pause] Et au bout de la soirée, chacun repart enfermé dans sa certitude, plus convaincu encore que l'autre camp ne mérite même plus d'être écouté.\n\n[respire] Nous avons pourtant une chance immense : [pause] vivre dans une société où l'on peut contredire sans craindre la prison. [pause] Mais une démocratie ne meurt pas seulement sous les coups des tyrans ; [pause] elle s'éteint aussi quand les citoyens perdent l'art de **se parler**. [silence]\n\n> [Ton : ferme et réfléchi]\n\n[respire] Clarifions un malentendu fréquent. [pause] La démocratie n'est pas le régime où tout le monde pense la même chose. [pause] Une société sans désaccord n'est pas une société apaisée : [pause] c'est un cimetière ou une dictature.\n\n[respire] Le conflit d'idées est la respiration même de la liberté. [pause] Ce qui nous menace aujourd'hui, ce n'est pas le désaccord : [pause] c'est le **mépris**. [silence] Quand on cesse de discuter un argument pour attaquer la personne qui le porte, le débat disparaît et laisse place au vacarme.\n\n[respire] Or, pourquoi le vacarme l'emporte-t-il si souvent ? [pause] Parce que la colère voyage plus vite que la nuance. [pause] Parce qu'une formule blessante obtient plus d'applaudissements qu'une analyse patiente. [pause] Et parce qu'il est toujours plus confortable de s'indigner entre semblables que de se confronter à une objection intelligente.\n\n> [Ton : ouvert, puis exigeant]\n\n[respire] On entend parfois des voix cyniques dire : « À quoi bon débattre poliment quand les autres crient ? La modération est devenue naïve ! » [pause]\nJe ne crois pas un instant à cette résignation. [silence] Tenir bon sur la précision des faits, refuser l'insulte, résumer fidèlement la thèse de son adversaire avant de la réfuter : [pause] ce n'est pas de la faiblesse, c'est la forme la plus haute de **force intellectuelle**.\n\n[respire] Imaginez ce qui change dès qu'une assemblée, une rédaction ou un dîner de famille retrouve trois règles simples. [pause]\nPremièrement, **attaquer les idées, jamais la dignité des personnes**. [pause]\nDeuxièmement, **accepter qu'un adversaire puisse avoir raison sur un point précis** sans que tout votre camp ne s'effondre. [pause]\nTroisièmement, **chercher non pas qui gagne la dispute, mais quelle solution sert le mieux l'intérêt général**. [silence]\n\n> [Ton : ample et rassembleur]\n\n[respire] Nous n'avons pas à nous ressembler pour faire société. [pause] Nous n'avons pas à effacer nos convictions profondes pour vivre en paix. [pause] Nous avons seulement à nous souvenir que l'adversaire politique d'aujourd'hui reste le concitoyen avec lequel nous partageons la même école, le même hôpital et le même avenir.\n\n[respire] La prochaine fois qu'un débat s'échauffe autour de vous, refusez la facilité du sarcasme. [pause] Posez une vraie question. [pause] Écoutez une vraie réponse. [silence] C'est dans ce courage tranquille que la **démocratie** retrouve sa grandeur. [silence]",
+    "focus_skills": [
+      "Contraste rythmique",
+      "Nuance",
+      "Autorité calme"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-travailler-sans-se-perdre",
+    "language": "fr",
+    "title": "Contre l'épuisement érigé en vertu",
+    "author": "Elokent IA",
+    "context": "Plaidoyer social et professionnel complet (exorde incisif, constat, trois arguments, réfutation et péroraison). Travaille l'ironie mesurée, les variations de ton et la règle de trois.",
+    "level": "advanced",
+    "category": "ia",
+    "themes": [
+      "travail et vocation",
+      "résilience",
+      "humanité"
+    ],
+    "content": "> [Ton : vif, légèrement ironique et lucide]\n\n[respire] Écoutez comment nous répondons désormais quand un ami nous demande : « Comment vas-tu ? » [silence]\nRarement « je vais bien ». [pause] Presque toujours : « Débordé ! Sous l'eau ! Je n'ai pas une minute à moi ! » [pause] Et étrangement, nous prononçons ces mots avec un mélange de fatigue… et de fierté secrète.\n\n[respire] Comme si l'épuisement était devenu la preuve officielle de notre importance. [pause] Comme si un agenda saturé remplaçait la valeur réelle de ce que nous accomplissons. [silence]\n\n[respire] Il est temps de regarder en face ce culte silencieux de l'urgence permanente. [pause] Des courriels envoyés à vingt-trois heures, des pauses déjeuner avalées devant un écran, des vacances où l'on garde un œil inquiet sur la messagerie : [pause] nous appelons cela de l'engagement, alors que c'est souvent le symptôme d'une organisation qui confond **agitation** et **efficacité**.\n\n> [Ton : sérieux, structuré et convaincant]\n\n[respire] Car l'épuisement chronique ne fait pas de meilleurs professionnels ; [pause] il détruit méthodiquement trois ressources que nulle entreprise ne peut acheter.\n\n[respire] Il détruit d'abord la **lucidité**. [pause] Un esprit privé de repos réagit au lieu de réfléchir. [pause] Il traite les urgences minuscules en oubliant les décisions essentielles, et finit par courir très vite dans la mauvaise direction.\n\n[respire] Il détruit ensuite la **créativité**. [pause] Les grandes percées, les solutions élégantes, les intuitions justes ne naissent presque jamais à la dixième heure de réunion consécutive. [pause] Elles naissent dans les marges : une marche, une lecture, une respiration qui laisse le cerveau relier ce qu'il a appris.\n\n[respire] Il détruit enfin la **vie autour du travail**. [pause] La patience envers ses enfants, la présence envers ses proches, la santé du corps qu'on croit inépuisable jusqu'au jour où il dit stop sans prévenir. [silence]\n\n> [Ton : ferme, face aux objections]\n\n[respire] Je connais la réplique : « Dans un monde compétitif, ceux qui lèvent le pied se font dépasser ! » [pause]\nRegardons les faits avec sang-froid. [pause] Un athlète de haut niveau qui supprimerait ses jours de récupération battrait-il plus de records ? [pause] Non : il se blesserait avant la finale. [silence]\nCe que nous comprenons parfaitement pour les muscles d'un coureur, pourquoi persistons-nous à l'ignorer pour l'esprit humain ?\n\n[respire] Défendre le droit au souffle n'est pas faire l'éloge de la paresse. [pause] J'aime le travail bien fait, l'effort exigeant, la joie de mener un projet difficile jusqu'au bout. [pause] Précisément parce que j'aime ce travail, je refuse qu'il soit réduit à une course de vitesse sans ligne d'arrivée.\n\n> [Ton : chaleureux et déterminé]\n\n[respire] Redéfinissons ce que nous admirons. [pause] Cessons d'applaudir celui qui répond à minuit pour applaudir l'équipe qui s'organise avec assez de clarté pour finir à l'heure. [pause] Protégeons le temps de concentration profonde autant que le temps de repos véritable.\n\n[respire] Vous n'êtes pas une machine que l'on remplace quand le moteur chauffe. [pause] Votre métier mérite votre talent, votre rigueur et votre passion — [pause] mais il ne mérite jamais votre **effacement**. [silence] Travaillons avec excellence, [pause] et vivons **entiers**. [silence]",
+    "focus_skills": [
+      "Ironie mesurée",
+      "Règle de trois",
+      "Variations de ton"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-promesse-dune-generation-climat",
+    "language": "fr",
+    "title": "Nous ne sommes pas la génération du renoncement",
+    "author": "Elokent IA",
+    "context": "Discours complet d'assemblée combinant séquence de Monroe, Sparkline ascendante et anaphore finale. Conçu pour développer la projection vocale, le crescendo et le souffle engagé.",
+    "level": "advanced",
+    "category": "ia",
+    "themes": [
+      "écologie",
+      "courage",
+      "indépendance"
+    ],
+    "content": "> [Ton : direct, grave et lucide]\n\n[respire] Mesdames, Messieurs. [pause]\nChaque fois que l'on parle du climat et de la transition écologique, un même mot finit par tomber sur la table comme une pierre : [pause] le **sacrifice**. [silence]\n\n[respire] On nous présente l'avenir comme un choix brutal entre deux impasses : [pause] continuer à brûler les ressources de la Terre jusqu'à l'étouffement, [pause] ou accepter une vie grise, réduite, faite uniquement d'interdits et de peur.\n\n[respire] Ce récit est faux, [pause] et il est dangereux — parce qu'aucun peuple ne s'est jamais mis en mouvement par la seule peur. [silence] Les peuples se mettent en mouvement lorsqu'ils aperçoivent un horizon qui vaut la peine d'être bâti.\n\n> [Ton : ferme et concret]\n\n[respire] Regardons la réalité sans la maquiller. [pause] Les sécheresses qui frappent nos récoltes, les inondations qui emportent nos routes, les vagues de chaleur qui menacent les plus vulnérables ne sont plus des scénarios lointains : [pause] elles coûtent déjà des milliards, des terres et des vies.\n\n[respire] Mais regardons aussi ce que signifie véritablement transformer notre modèle. [pause] Isoler des logements mal chauffés, ce n'est pas un sacrifice : [pause] c'est rendre de la dignité et du pouvoir d'achat à des millions de familles. [pause] Développer des énergies propres produites localement, ce n'est pas un recul : [pause] c'est conquérir notre **indépendance** face aux crises géopolitiques. [pause] Relocaliser des savoir-faire, réparer, innover dans des transports sobres et fiables, ce n'est pas revenir à la bougie : [pause] c'est entrer dans le vingt-et-unième siècle avec intelligence. [silence]\n\n> [Ton : incisif, face au fatalisme]\n\n[respire] J'entends les sceptiques soupirer : « C'est trop grand, trop tard, et les autres pays n'avancent pas assez vite ! » [pause]\nSouvenons-nous d'une leçon constante de l'Histoire : [pause] ceux qui attendent que tout le monde commence avant eux finissent toujours par subir les choix des autres. [pause] Ceux qui osent inventer les premiers tracent les standards de demain et ouvrent la voie.\n\n[respire] Non, nous ne pouvons pas tout changer en un seul vote ni en un seul matin. [pause] Mais nous pouvons choisir la trajectoire, année après année, métier après métier, commune après commune — avec la ténacité de ceux qui savent que chaque dixième de degré évité protège des millions d'êtres humains. [silence]\n\n> [Ton : crescendo ample et déterminé]\n\n[respire] **Nous ne sommes pas la génération du renoncement.** [pause]\n**Nous sommes la génération de l'invention** : celle qui va réapprendre à bâtir sans détruire, à produire sans gaspiller, à voyager sans asphyxier le ciel. [pause]\n**Nous sommes la génération du courage tranquille** : celle qui refuse à la fois le déni aveugle et le désespoir immobile. [pause]\n**Nous sommes la génération de la fidélité** : fidèle à la terre qui nous nourrit et aux enfants qui nous demanderont demain ce que nous avons fait quand nous savions. [silence]\n\n[respire] Ne laissons personne nous voler l'espérance. [pause] Faisons de cette transition non pas une punition subie, [pause] mais la plus grande aventure industrielle, scientifique et humaine de notre temps. [silence]",
+    "focus_skills": [
+      "Crescendo",
+      "Anaphore",
+      "Projection vocale"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-oraison-pour-la-paix-fragile",
+    "language": "fr",
+    "title": "La paix n'est jamais un acquis, c'est un métier",
+    "author": "Elokent IA",
+    "context": "Grand discours délibératif solennel suivant la dispositio cicéronienne complète en six mouvements. Conçu pour le niveau Expert : souffle long, périodes amples, antithèses et gravité soutenue.",
+    "level": "expert",
+    "category": "ia",
+    "themes": [
+      "paix",
+      "humanité",
+      "justice"
+    ],
+    "content": "> [Ton : solennel, grave et ample]\n\n[respire] Mesdames, Messieurs, chers concitoyens. [silence]\nIl est une illusion douce qui menace tous les peuples lorsqu'ils ont connu plusieurs décennies sans canon à leurs frontières : [pause] croire que la paix est l'état naturel du monde, une sorte de climat clément qui durerait par sa propre force, sans surveillance et sans labeur. [silence]\n\n[respire] L'Histoire, hélas, dément chaque matin cette confiance paresseuse. [pause] La guerre n'a besoin, pour revenir, que d'une poignée d'orgueils blessés, d'un mensonge répété assez fort et d'une lassitude générale qui laisse faire. [pause] La paix, elle, exige une vigilance de chaque instant ; [pause] elle ressemble moins à un monument de pierre qu'à une digue que l'on entretient ensemble, pierre après pierre, saison après saison.\n\n[respire] Aujourd'hui, alors que les tensions se durcissent aux quatre coins de la planète et que le vocabulaire de la force regagne du terrain dans les discours publics, je voudrais réfléchir avec vous à ce que coûte réellement la paix, à ce qui la menace au dedans comme au dehors, et au métier patient qu'elle nous impose. [silence]\n\n> [Ton : posé, analytique et rigoureux]\n\n[respire] Regardons d'abord comment la paix se défait bien avant le premier coup de feu. [pause] Elle commence à se fissurer le jour où l'on cesse de voir dans l'autre peuple des visages, des mères, des artisans, des enfants qui craignent les mêmes nuits que nous, pour n'y plus voir qu'une masse anonyme, une menace ou une caricature. [pause] Car personne ne détruit aisément celui dont il reconnaît encore l'humanité. [pause] Avant d'armer les mains, la haine commence toujours par appauvrir les mots. [silence]\n\n[respire] Elle se fissure ensuite lorsque l'injustice s'installe dans la durée sans recours. [pause] On confond trop souvent la paix véritable avec le simple silence des armes. [pause] Mais un ordre bâti sur l'humiliation, sur la spoliation ou sur l'impunité n'est pas la paix : [pause] c'est une trêve armée où la colère accumule sa puissance dans l'ombre. [pause] Il n'y a pas de paix durable sans **justice**, ni de sécurité solide quand le droit s'arrête là où commence l'intérêt du plus fort.\n\n[respire] Elle se fissure enfin lorsque les institutions patiemment construites au lendemain des tragédies du siècle dernier sont raillées comme des chimères inutiles. [pause] Certes, la diplomatie est lente ; certes, le droit international est imparfait, souvent bafoué, parfois frustrant dans ses compromis. [pause] Mais demandons-nous avec honnêteté : [pause] quel monde surgit lorsque la table des négociations est renversée ? [pause] Un monde où seules parlent la peur et la ruine. [silence]\n\n> [Ton : ferme, en réfutation lucide]\n\n[respire] J'entends les esprits qui se disent réalistes objecter aussitôt : « Vos paroles sont généreuses, mais face à ceux qui ne respectent que la force, vouloir la paix serait de la capitulation ! » [silence]\nNe nous méprenons pas. [pause] La paix que j'invoque devant vous n'a rien d'une faiblesse résignée, ni d'une complaisance envers l'oppression. [pause] Savoir protéger les siens, tenir ses engagements, nommer clairement l'agression lorsqu'elle se produit : cela fait partie intégrante de la responsabilité. [pause] Mais la lucidité exige aussi de ne jamais laisser la peur dicter toute notre politique, ni oublier qu'une guerre finit toujours, tôt ou tard, par ramener des survivants épuisés autour d'une table — avec des tombes en plus et de la confiance en moins.\n\n[respire] Le vrai courage politique n'est pas celui qui flatte les colères faciles devant les caméras. [pause] Le vrai courage consiste à maintenir ouverts les chemins du dialogue quand tout pousse à les refermer, à défendre le droit lorsqu'il gêne nos propres intérêts, et à préparer la réconciliation au cœur même des crises. [silence]\n\n> [Ton : ample, vibrant et solennel]\n\n[respire] Mesdames, Messieurs, la paix ne se décide pas seulement dans les palais où siègent les chefs d'État. [pause] Elle commence dans les livres d'histoire que nous transmettons à nos enfants, dans la manière dont nous accueillons l'étranger, dans notre refus quotidien de relayer la haine qui rapporte des clics mais brûle la confiance civile.\n\n[respire] **C'est un métier difficile**, que de bâtir la paix : il ne promet ni triomphe spectaculaire ni gloire rapide. [pause]\n**C'est un métier ingrat**, souvent moqué par les cyniques et combattu par les marchands de peur. [pause]\n**Mais c'est le seul métier** qui permette aux générations futures d'hériter d'écoles plutôt que de ruines, de chants plutôt que de deuils, et d'un horizon ouvert plutôt que de frontières fermées. [silence]\n\n[respire] N'attendons jamais que le silence soit brisé pour en mesurer le prix. [pause] Soyons dès aujourd'hui, avec lucidité et constance, les **artisans obstinés** d'une paix juste. [silence]",
+    "focus_skills": [
+      "Souffle long",
+      "Périodes amples",
+      "Solennité"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-eloges-de-la-liberte-de-penser",
+    "language": "fr",
+    "title": "Ce que coûte la liberté de penser à contre-courant",
+    "author": "Elokent IA",
+    "context": "Conférence académique et philosophique complète (exorde, narration historique, confirmation, réfutation, digression et péroraison). Travaille les phrases longues, l'antithèse et la maîtrise du silence.",
+    "level": "expert",
+    "category": "ia",
+    "themes": [
+      "liberté",
+      "démocratie",
+      "courage"
+    ],
+    "content": "> [Ton : calme, élégant et pénétrant]\n\n[respire] Mesdames, Messieurs. [pause]\nChacun aime la liberté d'expression en principe ; [pause] la véritable épreuve commence à l'instant précis où quelqu'un l'utilise pour défendre une idée qui nous déplaît. [silence]\n\n[respire] Pendant des siècles, la censure portait un uniforme reconnaissable : un roi qui interdisait un livre, un tribunal qui condamnait un savant, un pouvoir qui fermait un journal au petit matin. [pause] Face à cet ennemi visible, le courage savait où regarder. [pause] Mais l'Histoire nous apprend que la liberté de penser ne disparaît pas uniquement sous la menace des cachots ; [pause] elle s'érode plus silencieusement encore sous le poids du **conformisme**. [silence]\n\n[respire] Souvenez-vous de ce que remarquait déjà Tocqueville en observant les sociétés modernes : [pause] là où l'opinion majoritaire devient toute-puissante, point n'est besoin de frapper le corps de celui qui pense autrement ; [pause] il suffit de le laisser seul, de lui retirer l'estime, de faire autour de sa voix un cercle de froid. [pause] Peu d'hommes résistent longtemps à la solitude morale.\n\n> [Ton : structuré, profond et incisif]\n\n[respire] Or, pourquoi une société entière a-t-elle besoin — non pas par charité envers les marginaux, mais par intérêt vital pour elle-même — de protéger ceux qui pensent à contre-courant ? [pause] Pour **trois raisons fondamentales**.\n\n[respire] Premièrement, parce que l'unanimité est presque toujours le masque de l'erreur qui s'ignore. [pause] Toutes les vérités que nous jugeons aujourd'hui évidentes — la rotation de la Terre, l'abolition de l'esclavage, l'égalité civique des femmes, l'origine microbienne des maladies — ont commencé par être des hérésies minoritaires, jugées absurdes ou scandaleuses par les meilleurs esprits de leur siècle. [pause] Faire taire la minorité aujourd'hui, c'est peut-être condamner au silence la découverte qui nous sauvera demain. [silence]\n\n[respire] Deuxièmement, parce que même lorsqu'une opinion dissidente se trompe, elle rend encore un service irremplaçable à la vérité. [pause] Une conviction qui n'est jamais contestée s'endort ; [pause] elle cesse d'être une pensée vivante pour devenir une formule répétée par habitude. [pause] C'est au frottement de l'objection sincère que nos principes retrouvent leur vigueur, leur précision et leur preuve.\n\n[respire] Troisièmement, parce que la liberté intérieure ne se divise pas. [pause] Une communauté qui apprend à ses jeunes esprits à vérifier ce qu'il est prudent de dire avant de chercher ce qu'il est juste de penser forme peut-être des citoyens obéissants, [pause] mais elle tue l'invention, la probité et la grandeur d'âme. [silence]\n\n> [Ton : nuancé, en réfutation]\n\n[respire] On m'objectera — et cette objection mérite toute notre attention — que la parole n'est pas innocente, qu'elle peut blesser, diffamer, propager le mensonge ou appeler à la violence. [pause] C'est exact. [pause] La liberté de penser n'a jamais été le droit de calomnier son voisin ni d'inciter à la haine ; [pause] la loi commune trace légitimement cette frontière claire. [pause] Mais entre le délit que la justice sanctionne et l'opinion qui dérange nos habitudes, il existe un espace immense qui appartient tout entier à la **discussion libre**. [silence]\n\n[respire] Confondre un argument inconfortable avec une agression, c'est préparer une société fragile, incapable de supporter la complexité du réel. [pause] Car le réel, lui, ne demande jamais notre permission avant de contredire nos certitudes.\n\n> [Ton : contemplatif, puis majestueux]\n\n[respire] Je pense souvent à ces bibliothèques où dorment, côte à côte sur la même étagère, des auteurs qui se sont combattus toute leur vie. [pause] Aucun n'a effacé l'autre ; [pause] et c'est précisément de leur dialogue à travers les siècles que naît notre intelligence commune. [pause] Une civilisation se reconnaît à sa capacité d'héberger des voix contraires sans se briser.\n\n[respire] Alors, ayons le double courage qu'exige une vraie liberté d'esprit. [pause] Le courage de **parler** quand le silence serait plus confortable. [pause] Et le courage, plus rare encore, de **défendre le droit de parler** de celui dont les idées nous irritent. [silence]\n\n[respire] Ne demandons jamais au monde de nous renvoyer seulement l'écho de notre propre voix : [pause] c'est dans le vent contraire que l'esprit apprend à **tenir debout**. [silence]",
+    "focus_skills": [
+      "Souffle long",
+      "Antithèse",
+      "Maîtrise du silence"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-la-science-et-lhumilite",
+    "language": "fr",
+    "title": "Devant l'inconnu : grandeur et humilité de la science",
+    "author": "Elokent IA",
+    "context": "Discours épidictique complet de réception académique ou de leçon inaugurale (exorde, récit, trois mouvements méditatifs et péroraison lyrique). Travaille les périodes amples, la cadence ternaire et la nuance.",
+    "level": "expert",
+    "category": "ia",
+    "themes": [
+      "science et progrès",
+      "éducation",
+      "humanité"
+    ],
+    "content": "> [Ton : noble, calme et émerveillé]\n\n[respire] Mesdames, Messieurs, chers collègues, chers étudiants. [silence]\nIl y a quelque chose d'émouvant à entrer pour la première fois dans un amphithéâtre où tant d'esprits avant nous ont cherché à arracher au monde un peu de sa clarté. [pause] Sur ces bancs se sont succédé des générations qui ne connaissaient ni nos instruments, ni nos calculs, ni la vitesse de nos réseaux — [pause] mais qui portaient en elles exactement la même étincelle que nous : [pause] le refus tranquille de se contenter de l'apparence.\n\n[respire] On imagine souvent la science comme une forteresse de certitudes froides, peuplée de gens qui savent tout et ne doutent jamais. [pause] Quiconque a passé ne serait-ce qu'une saison dans un laboratoire sait que c'est tout le contraire. [silence] La science n'est pas le royaume de l'arrogance ; [pause] elle est l'école la plus sévère et la plus belle de l'**humilité**.\n\n> [Ton : posé, ample et contemplatif]\n\n[respire] Regardez comment avance réellement la connaissance humaine. [pause] Elle commence toujours par un aveu que notre orgueil déteste : « Ici, je ne comprends pas encore. » [pause] Tant qu'un peuple croit tout savoir, il stagne ; [pause] le jour où il ose regarder l'étendue de son ignorance sans rougir, la grande aventure de la recherche commence.\n\n[respire] Car la méthode scientifique repose sur **trois disciplines morales** qui dépassent de loin les murs de l'université. [pause]\nLa première est la **probité devant les faits**. [pause] Une hypothèse peut être séduisante, élégante, applaudie par nos pairs et chérie pendant dix ans ; [pause] si une seule expérience rigoureuse la contredit, le savant véritable s'incline devant le réel et recommence. [pause] Quelle leçon dans un monde où tant d'opinions préfèrent tordre les faits plutôt que de corriger leurs préjugés ! [silence]\n\n[respire] La deuxième discipline est la **patience**. [pause] Nous vivons dans un temps qui réclame des résultats trimestriels et des percées annoncées avant même d'être vérifiées. [pause] Mais la nature ne se presse pas pour complaire à nos agendas. [pause] Derrière chaque vaccin qui sauve des millions d'enfants, derrière chaque télescope qui éclaire la naissance des galaxies, il y a des années d'essais silencieux, de carnets raturés, d'équipes anonymes qui ont tenu bon sans garantie de succès.\n\n[respire] La troisième discipline est la **fraternité du savoir**. [pause] Aucun chercheur, fût-il le plus génial, ne bâtit seul. [pause] Nous écrivons tous sur les épaules de géants — et plus encore sur les épaules d'une multitude d'artisans patients qui, de Bagdad à Bologne, de Paris à Kyoto, ont mesuré, traduit, corrigé et transmis ce flambeau fragile à travers les guerres et les siècles. [silence]\n\n> [Ton : grave, lucide et exigeant]\n\n[respire] Mais la grandeur de la science nous oblige aussi à une vigilance sans faiblesse. [pause] Car la connaissance accroît notre puissance, et la puissance ne porte pas en elle-même sa propre sagesse. [pause] La même physique qui éclaire nos villes peut les réduire en cendres ; [pause] la même biologie qui guérit nos maladies peut, sans conscience, franchir des seuils irréversibles.\n\n[respire] C'est pourquoi la science ne doit jamais rompre son alliance avec les lettres, la philosophie, l'histoire et l'éthique. [pause] Savoir **comment** faire une chose est l'œuvre de l'intelligence ; [pause] discerner **si** nous devons la faire reste l'œuvre de la conscience. [silence]\n\n> [Ton : lumineux, ample et inspiré]\n\n[respire] À vous, jeunes chercheurs et étudiants qui ouvrez aujourd'hui vos premiers cahiers, je ne souhaite pas une route facile ni des réponses immédiates. [pause] Je vous souhaite l'émerveillement intact devant une énigme qui résiste. [pause] Je vous souhaite des maîtres exigeants qui vous apprennent à douter avec méthode, et des compagnons de route assez francs pour contredire vos plus belles théories.\n\n[respire] Gardez toujours devant les yeux cette double boussole : [pause] l'**audace** de croire que l'esprit humain peut comprendre les lois de l'univers, [pause] et l'**humilité** de savoir que chaque réponse ouvre dix questions plus vastes encore. [silence] Car c'est au bord de l'inconnu que l'humanité révèle sa plus pure **grandeur**. [silence]",
+    "focus_skills": [
+      "Périodes amples",
+      "Rythme ternaire",
+      "Nuance"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-souverainete-et-dignite-des-peuples",
+    "language": "fr",
+    "title": "Bâtir sa propre voix dans le concert des nations",
+    "author": "Elokent IA",
+    "context": "Discours délibératif complet de haute tenue sur l'émancipation, la dignité collective et la coopération internationale. Combine dispositio classique, Sparkline et gradation oratoire.",
+    "level": "expert",
+    "category": "ia",
+    "themes": [
+      "indépendance",
+      "égalité",
+      "justice"
+    ],
+    "content": "> [Ton : noble, ferme et inspiré]\n\n[respire] Mesdames, Messieurs, chers amis. [silence]\nL'indépendance d'un peuple ne s'achève pas le jour où un drapeau monte dans le ciel ni le matin où un traité est signé. [pause] Ce jour-là n'est qu'un commencement. [silence] La véritable souveraineté se conquiert plus lentement, plus silencieusement, dans la capacité d'une nation à instruire sa jeunesse, à nourrir ses habitants, à rendre une justice égale et à parler au monde d'égal à égal — sans arrogance et sans soumission.\n\n[respire] Trop longtemps, l'ordre international s'est écrit avec des peuples qui parlent et des peuples que l'on commente ; [pause] des nations qui fixent les règles du commerce, de la finance ou de la recherche, et d'autres auxquelles on demande seulement de fournir leurs matières premières et d'applaudir des décisions prises loin de leurs rivages. [pause] Ce déséquilibre n'appartient pas seulement au passé : [pause] il continue de peser sur les destinées de milliards de femmes et d'hommes.\n\n> [Ton : lucide, exigeant et structuré]\n\n[respire] Mais la lucidité nous commande de tenir ensemble **deux vérités exigeantes**, sans jamais sacrifier l'une à l'autre. [pause]\nLa première vérité s'adresse au monde : [pause] la coopération véritable ne peut naître que du **respect mutuel**. [pause] On ne bâtit pas un partenariat durable sur la condescendance, sur des dettes qui étouffent l'avenir, ni sur des leçons données de haut sans écouter les réalités du terrain. [pause] Chaque nation, quelle que soit sa taille ou son histoire, a droit à la pleine dignité dans les instances où se joue le sort commun de la planète. [silence]\n\n[respire] La seconde vérité s'adresse à nous-mêmes — et elle demande autant de courage : [pause] la souveraineté n'est jamais un alibi pour excuser nos propres manquements. [pause] Un peuple n'est véritablement libre au dehors que lorsqu'il est **juste au dedans**. [pause] Là où la corruption détourne les ressources publiques, là où les écoles manquent de livres, là où la presse ne peut plus enquêter librement, c'est notre propre force que nous affaiblissons avant même que quiconque ne vienne nous menacer. [silence]\n\n> [Ton : ferme, en réfutation]\n\n[respire] Certains voudraient nous enfermer dans une fausse alternative : [pause] soit le repli solitaire qui se méfie de tout étranger, [pause] soit la dépendance résignée qui imite des modèles conçus ailleurs. [pause]\nNous refusons ces deux prisons ! [silence]\nS'ouvrir au monde n'est pas se renier, à condition d'y entrer avec des racines profondes, une économie qui transforme ses propres richesses et une jeunesse formée aux sciences comme aux arts.\n\n[respire] **Bâtir sa propre voix**, c'est investir dans l'énergie, l'agriculture et l'université avant le prestige éphémère. [pause]\n**Bâtir sa propre voix**, c'est unir nos forces entre voisins au lieu de laisser les frontières anciennes diviser nos marchés et nos talents. [pause]\n**Bâtir sa propre voix**, c'est enfin croire en notre génie propre — celui de nos ingénieurs, de nos médecins, de nos écrivains, de nos entrepreneuses qui inventent chaque jour des solutions dont le monde entier a besoin. [silence]\n\n> [Ton : ample, solennel et mobilisateur]\n\n[respire] Le vingt-et-unième siècle ne sera pacifique que s'il devient véritablement **pluriel**. [pause] Le concert des nations n'a rien à gagner à n'entendre qu'un seul instrument jouer plus fort que tous les autres ; [pause] sa richesse vient de l'harmonie de voix libres, singulières et souveraines.\n\n[respire] Ne demandons la permission à personne pour être ambitieux, intègres et solidaires. [pause] Tenons-nous debout dans notre histoire, tendus vers l'avenir, la main ouverte à tous ceux qui choisissent le respect et fermée à toute domination. [silence] Car la dignité d'un peuple ne se quémande pas : [pause] elle se **prouve**, elle se **bâtit** et elle **rayonne**. [silence]",
+    "focus_skills": [
+      "Projection vocale",
+      "Anaphore",
+      "Gradation"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-serment-des-batisseurs-numeriques",
+    "language": "fr",
+    "title": "Le serment qui manque aux architectes du numérique",
+    "author": "Elokent IA",
+    "context": "Discours complet de remise de diplômes destiné aux futurs ingénieurs, designers et créateurs technologiques (exorde, récit, trois responsabilités, réfutation et serment final). Travaille l'autorité calme, l'anaphore et le crescendo.",
+    "level": "expert",
+    "category": "ia",
+    "themes": [
+      "numérique et IA",
+      "leadership",
+      "justice"
+    ],
+    "content": "> [Ton : chaleureux, puis grave et captivant]\n\n[respire] Chers diplômés, Mesdames, Messieurs. [silence]\nDans quelques minutes, vous allez quitter cette salle avec un titre que vous avez gagné au prix de nuits courtes, d'équations obstinées et de projets recommencés jusqu'à l'aube. [pause] Soyez fiers de ce chemin : [pause] vous maîtrisez aujourd'hui un langage qui façonne déjà l'architecture invisible du monde contemporain.\n\n[respire] Mais avant que les applaudissements ne referment cette journée, je voudrais vous parler de quelque chose qui ne figurait dans aucun de vos examens. [pause] Depuis plus de deux mille ans, lorsqu'un médecin reçoit son diplôme, il prête un serment — le serment d'Hippocrate — qui commence par une promesse d'une simplicité bouleversante : **« D'abord, ne pas nuire. »** [silence]\nLorsque l'architecte signe les plans d'un pont, son nom engage sa responsabilité sur la solidité de chaque pilier. [pause]\nEt vous, qui allez écrire les lignes de code sur lesquelles reposent nos hôpitaux, nos médias, nos banques, nos élections et l'attention de nos enfants : [pause] **quel serment avez-vous prêté ?** [silence]\n\n> [Ton : posé, lucide et rigoureux]\n\n[respire] Pendant trente ans, l'industrie numérique a grandi avec une devise séduisante : « Aller vite et tout casser. » [pause] Cette audace a produit des merveilles, personne ne le nie. [pause] Mais l'on peut « tout casser » quand on construit un petit site dans un garage ; [pause] on ne joue plus avec la solidité des fondations lorsque quatre milliards d'êtres humains habitent l'immeuble.\n\n[respire] Un algorithme n'est jamais une pure formule mathématique flottant dans le vide. [pause] Chaque choix technique — ce qu'on mesure, ce qu'on recommande, ce qu'on rend facile ou difficile d'un simple clic — est une **décision morale déguisée en interface**. [silence]\n\n[respire] C'est pourquoi votre génération porte devant l'Histoire **trois responsabilités nouvelles**.\n\n[respire] Premièrement, la responsabilité de la **clarté**. [pause] Refusez les pièges subtils qui exploitent les failles de la psychologie humaine pour retenir un utilisateur contre sa propre volonté. [pause] Un produit véritablement grand respecte le temps et la liberté de celui qui s'en sert.\n\n[respire] Deuxièmement, la responsabilité de la **justice**. [pause] Lorsque vous entraînerez un modèle sur des données héritées du passé, souvenez-vous que le passé porte ses préjugés, ses angles morts et ses exclusions. [pause] Si vous ne vérifiez pas vos systèmes avec exigence, vous risquez d'automatiser l'injustice à grande échelle en lui donnant l'apparence trompeuse de la neutralité mathématique.\n\n[respire] Troisièmement, la responsabilité de la **sobriété**. [pause] Derrière le mot poétique de « nuage », il y a des serveurs bien réels, de l'électricité, de l'eau et des métaux rares. [pause] L'élégance d'un ingénieur ne se mesure plus à la puissance brute qu'il consomme, [pause] mais à l'intelligence avec laquelle il fait mieux avec moins. [silence]\n\n> [Ton : ferme, en réfutation directe]\n\n[respire] Je sais ce que certains dirigeants pressés vous diront peut-être dès votre premier emploi : « Ce n'est pas à vous de vous poser ces questions ; codez ce qu'on vous demande, le marché décidera ! » [pause]\nN'acceptez jamais cette excuse commode. [silence] Celui qui conçoit l'outil ne peut pas se laver les mains de son usage prévisible. [pause] Dire « non » dans une réunion de conception, proposer une alternative plus sûre, alerter quand un système dérive : [pause] cela demande du courage, oui, mais c'est précisément ce qui distingue un **architecte** d'un simple exécutant.\n\n> [Ton : solennel, vibrant et inspiré]\n\n[respire] Puisqu'aucune cérémonie officielle ne vous le demande encore, je vous propose d'emporter aujourd'hui votre propre serment — silencieux, libre et exigeant.\n\n[respire] **Promettez de ne jamais sacrifier la dignité humaine** sur l'autel d'une métrique d'engagement. [pause]\n**Promettez de traiter la vie privée, la sécurité et l'équité** non comme des options tardives, mais comme le cœur même de votre art. [pause]\n**Promettez de bâtir des technologies** dont vous pourrez expliquer fièrement le fonctionnement à vos enfants, les yeux dans les yeux. [silence]\n\n[respire] Le monde n'a pas seulement besoin de votre virtuosité technique ; [pause] il a besoin de votre **conscience**. [pause] Allez, créez, innovez — et laissez derrière vous un monde numérique plus **clair**, plus **juste** et plus **humain** que celui que vous avez trouvé. [silence]",
+    "focus_skills": [
+      "Autorité calme",
+      "Anaphore",
+      "Crescendo"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "ia-dernier-rempart-contre-lindifference",
+    "language": "fr",
+    "title": "Contre l'indifférence : le devoir de regarder en face",
+    "author": "Elokent IA",
+    "context": "Grand plaidoyer humaniste complet structuré selon la dispositio cicéronienne avec péroraison en trois temps (amplificatio, indignatio, conquestio). Travaille le souffle long, la gradation et l'émotion maîtrisée.",
+    "level": "expert",
+    "category": "ia",
+    "themes": [
+      "humanité",
+      "abolition",
+      "justice"
+    ],
+    "content": "> [Ton : grave, lent et profondément habité]\n\n[respire] Mesdames, Messieurs. [silence]\nOn croit souvent que le contraire de l'amour est la haine, et que le contraire de la justice est la cruauté. [pause] C'est une erreur qui nous rassure, parce que peu d'entre nous se reconnaissent dans la haine ou dans la cruauté. [pause] Mais le véritable ennemi qui permet aux pires injustices de durer siècle après siècle porte un visage beaucoup plus ordinaire, beaucoup plus poli, beaucoup plus proche de nous : [pause] il s'appelle l'**indifférence**. [silence]\n\n[respire] La cruauté se fatigue ; la haine finit par trahir son propre excès. [pause] L'indifférence, elle, est infatigable. [pause] Elle baisse simplement les yeux. [pause] Elle change de chaîne quand les images deviennent trop dures. [pause] Elle traverse la rue pour éviter un regard qui dérange. [pause] Elle murmure avec un soupir raisonnable : « C'est affreux, bien sûr, mais que voulez-vous, le monde a toujours été ainsi. »\n\n> [Ton : ferme, ample et historique]\n\n[respire] Regardons l'Histoire avec honnêteté. [pause] Chaque grande abolition qui honore aujourd'hui la conscience humaine — la fin de la traite et de l'esclavage, l'interdiction du travail des enfants dans les mines, le recul de la torture et des châtiments dégradants — a d'abord été déclarée impossible par les esprits prudents de son temps. [pause]\nOn leur disait que l'économie s'effondrerait. [pause] On leur disait que la nature humaine ne changerait jamais. [pause] Et si ces injustices ont fini par céder, ce n'est pas parce que le temps les a usées tout seul : [pause] c'est parce que des femmes et des hommes ordinaires ont refusé de s'y habituer. [silence]\n\n[respire] Aujourd'hui encore, d'autres formes d'asservissement et d'abandon persistent sous nos yeux, parfois au bout du monde, parfois au coin de notre propre rue. [pause] Des travailleurs invisibles réduits à des conditions indignes pour abaisser le prix d'un vêtement. [pause] Des familles jetées sur les routes par la misère ou la violence, traitées comme des chiffres statistiques plutôt que comme des vies irremplaçables. [pause] Des personnes âgées qui s'éteignent dans une solitude que nul voisin ne remarque plus. [silence]\n\n[respire] Le drame de notre époque n'est pas que nous ne sachions pas. [pause] Jamais l'humanité n'a été aussi informée, à la seconde près, de la douleur du monde. [pause] Le drame, c'est que l'excès d'images risque d'anesthésier nos cœurs — de transformer la souffrance réelle en un bruit de fond auquel nous nous accoutumons entre deux nouvelles légères.\n\n> [Ton : incisif, face aux objections]\n\n[respire] J'entends la défense qui monte en chacun de nous : « Mais on ne peut pas porter toute la misère de la terre sur ses épaules ! Il faut bien se protéger pour continuer à vivre ! » [pause]\nCette crainte est humaine, et je la respecte. [pause] Nul ne vous demande de résoudre seul tous les malheurs du globe, ni de vivre dans une culpabilité stérile qui paralyse l'action. [silence]\n\n[respire] Entre l'effondrement qui ne peut plus rien faire et l'indifférence qui ne veut plus rien voir, il existe un chemin digne et tenable : [pause] celui de la **présence fidèle**. [pause] Choisir un combat à sa portée, une association, un voisinage, une cause précise — et s'y tenir avec constance. [pause] Refuser que la dignité d'un seul être humain devienne négociable. [pause] Soutenir les lois qui protègent les plus vulnérables même lorsqu'elles exigent un effort collectif.\n\n> [Ton : crescendo solennel, puis sobre et bouleversant]\n\n[respire] Car chaque fois que nous détournons le regard d'une injustice évitable, nous ne laissons pas seulement souffrir un inconnu : [pause] nous diminuons quelque chose en nous-mêmes. [pause] Nous acceptons l'idée funeste que toutes les vies ne se valent pas. [silence]\n\n[respire] Mais chaque fois qu'une voix s'élève pour nommer l'inacceptable, [pause] chaque fois qu'une main refuse de laisser tomber celui qui chancelle, [pause] chaque fois qu'un citoyen choisit l'attention plutôt que l'oubli, [pause] une brèche s'ouvre dans le mur de la résignation. [silence]\n\n[respire] Ne nous habituons jamais à ce qui blesse la dignité humaine. [pause] Gardons les yeux ouverts, la parole droite et le cœur disponible. [silence] Car le dernier rempart d'une civilisation n'est ni sa richesse ni sa puissance : [pause] c'est sa capacité à **regarder l'autre en face** et à dire, sans trembler : « Tu es des nôtres. » [silence]",
+    "focus_skills": [
+      "Souffle long",
+      "Gradation",
+      "Émotion maîtrisée"
+    ],
+    "license": "CC BY-SA 4.0",
+    "excerpt": false
+  },
+  {
+    "slug": "manga-banc",
+    "language": "fr",
+    "title": "La place au bout du banc",
+    "author": "Elokent · Création originale",
+    "context": "Création originale inspirée de Naruto. Travaillez ce thème à voix haute : résilience.",
+    "category": "manga",
+    "level": "beginner",
+    "content": "> [Ton : doux, puis assuré]\n\n[respire] On m’a souvent dit que je voulais être le premier. [pause] C’est drôle. Quand je repense à cette cour, à ces jours de pluie et à ce vieux banc sous le préau, je voulais juste être **le quatrième**.\n\n[respire] Il y avait trois garçons sur le banc. Ils riaient. Chaque matin, je passais tout près, avec une plaisanterie prête dans ma poche. Chaque matin, je rentrais avec ma plaisanterie.\n\n[respire] Aujourd’hui, vous m’avez choisi pour mener cette équipe. [silence] Alors ma première décision, la voici. On va se serrer un peu. Il y a quelqu’un qui passe devant nous depuis septembre.",
+    "themes": [
+      "résilience"
+    ],
+    "focus_skills": [
+      "Respiration",
+      "Silences"
+    ],
+    "license": "CC BY-SA 4.0",
+    "audio": true
+  },
+  {
+    "slug": "manga-carte",
+    "language": "fr",
+    "title": "Le blanc sur la carte",
+    "author": "Elokent · Création originale",
+    "context": "Création originale inspirée de One Piece. Travaillez ce thème à voix haute : liberté.",
+    "category": "manga",
+    "level": "intermediate",
+    "content": "> [Ton : curieux, puis enthousiaste]\n\n[respire] Vous voyez cette tache blanche au milieu de la carte ? Le marchand voulait me rendre mon argent. Il disait que l’encre avait coulé, qu’on ne savait plus où menait ce courant.\n\n[respire] Moi, j’ai payé le prix fort. [pause] Enfin un endroit où personne ne nous a déjà dessiné le chemin !\n\n[respire] Avant de lever l’ancre, je veux vous entendre. Toi, quel rivage cherches-tu ? Et toi, qu’est-ce que tu veux rapporter à la maison ? [silence] Donnez-moi vos rêves, même les plus fous. Je veux une carte couverte de **vos écritures**.",
+    "themes": [
+      "liberté"
+    ],
+    "focus_skills": [
+      "Projection",
+      "Respiration"
+    ],
+    "license": "CC BY-SA 4.0",
+    "audio": true
+  },
+  {
+    "slug": "manga-dernier",
+    "language": "fr",
+    "title": "Le dernier coureur",
+    "author": "Elokent · Création originale",
+    "context": "Création originale inspirée de Haikyu!!. Travaillez ce thème à voix haute : leadership.",
+    "category": "manga",
+    "level": "advanced",
+    "content": "> [Ton : énergique, puis complice]\n\n[respire] Qui a gagné la course ce matin ? Vous allez me dire que c’est moi. J’ai franchi la ligne le premier, j’ai levé les bras, j’ai même souri pour la photo.\n\n[respire] Regardez derrière moi. Tout au fond. [pause] Vous voyez celle qui court à reculons ? Elle aurait pu arriver deux minutes avant moi. Elle a préféré retourner chercher notre dernier coureur et lui donner le rythme, pas à pas.\n\n[respire] Samedi, il faudra choisir un capitaine. [silence] Pour ma part, j’ai vu ce matin **qui savait emmener une équipe**.",
+    "themes": [
+      "leadership"
+    ],
+    "focus_skills": [
+      "Rythme",
+      "Respiration"
+    ],
+    "license": "CC BY-SA 4.0",
+    "audio": true
+  },
+  {
+    "slug": "manga-couture",
+    "language": "fr",
+    "title": "La couture rouge",
+    "author": "Elokent · Création originale",
+    "context": "Création originale inspirée de Demon Slayer. Travaillez ce thème à voix haute : humanité.",
+    "category": "manga",
+    "level": "expert",
+    "content": "> [Ton : intime et posé]\n\n[respire] Ma sœur a recousu ma veste avec du fil rouge. Sur du bleu, vous imaginez ! À quinze ans, j’en avais tellement honte que j’ai porté mon sac sur une seule épaule pendant tout un hiver.\n\n[respire] Hier, en rangeant ses affaires, j’ai retrouvé la bobine. [pause] Il restait à peine de quoi faire un nœud. Elle avait défait le bord de sa propre écharpe pour me tenir chaud.\n\n[respire] Alors oui, demain, je monterai sur cette scène avec ma vieille veste. Et cette fois, je laisserai le sac **à la maison**.",
+    "themes": [
+      "humanité"
+    ],
+    "focus_skills": [
+      "Silences",
+      "Respiration"
+    ],
+    "license": "CC BY-SA 4.0",
+    "audio": true
+  },
+  {
+    "slug": "manga-atelier",
+    "language": "fr",
+    "title": "Les mains du maître",
+    "author": "Elokent · Création originale",
+    "context": "Création originale inspirée de Fullmetal Alchemist. Travaillez ce thème à voix haute : travail et vocation.",
+    "category": "manga",
+    "level": "beginner",
+    "content": "> [Ton : sobre et précis]\n\n[respire] Le jour où j’ai cassé la grande horloge, mon maître m’a tendu un balai. J’ai ramassé les morceaux de verre, les roues, les aiguilles. Il restait un ressort minuscule sous la table.\n\n[respire] Il m’a demandé combien de temps il faudrait pour tout réparer. [pause] J’ai répondu trois jours. Il a secoué la tête. Dehors, une file de gens attendait le train que l’horloge n’avait pas annoncé.\n\n[respire] Depuis ce jour, quand je me trompe, je commence par **ouvrir la porte**. Qui attend dehors ? Que puis-je encore faire pour eux ?",
+    "themes": [
+      "travail et vocation"
+    ],
+    "focus_skills": [
+      "Articulation",
+      "Respiration"
+    ],
+    "license": "CC BY-SA 4.0",
+    "audio": true
+  },
+  {
+    "slug": "manga-phare",
+    "language": "fr",
+    "title": "Ceux qui gardent le phare",
+    "author": "Elokent · Création originale",
+    "context": "Création originale inspirée de One Piece. Travaillez ce thème à voix haute : liens et société.",
+    "category": "manga",
+    "level": "intermediate",
+    "content": "> [Ton : chaleureux, comme un toast]\n\n[respire] On a porté un toast au capitaine, un autre au vent favorable et un troisième à ce bateau qui tient encore debout par miracle. [pause] Il me reste un fond de verre.\n\n[respire] Je le lève pour la femme du phare. Pendant treize nuits, elle a grimpé les marches avec son bidon d’huile, sans savoir si quelqu’un voyait sa lumière. Nous, nous la voyions. Chaque soir, un peu plus grande.\n\n[respire] Si un jour vous vous demandez qui voit vos efforts, souvenez-vous de notre retour au port. [silence] À ceux qui **gardent la lumière** !",
+    "themes": [
+      "liens et société"
+    ],
+    "focus_skills": [
+      "Intonation",
+      "Respiration"
+    ],
+    "license": "CC BY-SA 4.0",
+    "audio": true
+  },
+  {
+    "slug": "manga-craie",
+    "language": "fr",
+    "title": "Une ligne à la craie",
+    "author": "Elokent · Création originale",
+    "context": "Création originale inspirée de My Hero Academia. Travaillez ce thème à voix haute : courage.",
+    "category": "manga",
+    "level": "advanced",
+    "content": "> [Ton : hésitant, puis ferme]\n\n[respire] Ce matin, j’ai tracé une ligne à la craie devant la classe. D’un côté, ceux qui avaient déjà eu peur de parler. De l’autre, ceux qui voulaient nous raconter pourquoi.\n\n[respire] Personne n’a bougé. [silence] Et moi, qui avais préparé ce bel exercice, j’ai senti ma gorge se fermer. Alors j’ai traversé la ligne. J’ai dit que je craignais de les décevoir, que c’était mon premier cours.\n\n[respire] Une élève m’a rejoint. Puis une autre. À la fin de l’heure, sous nos semelles, la ligne avait **disparu**.",
+    "themes": [
+      "courage"
+    ],
+    "focus_skills": [
+      "Débit posé",
+      "Respiration"
+    ],
+    "license": "CC BY-SA 4.0",
+    "audio": true
+  },
+  {
+    "slug": "manga-jardin",
+    "language": "fr",
+    "title": "Le jardin des deux rives",
+    "author": "Elokent · Création originale",
+    "context": "Création originale inspirée de Naruto. Travaillez ce thème à voix haute : paix.",
+    "category": "manga",
+    "level": "expert",
+    "content": "> [Ton : grave, puis apaisé]\n\n[respire] Pendant vingt ans, nos deux villages se sont disputé cette rivière. Mon père disait que toute l’eau venait de chez nous. Le vôtre disait que toute la pluie tombait chez vous. [pause] Et pendant ce temps, les arbres mouraient sur les deux rives.\n\n[respire] Cette année, les enfants ont planté des haricots sur le banc de sable au milieu. Pour y aller, ils ont posé des planches. Une de chaque côté.\n\n[respire] Vous m’avez envoyé ici pour négocier une frontière. [silence] Je vous demande la permission de rentrer avec les plans **d’un pont**.",
+    "themes": [
+      "paix"
+    ],
+    "focus_skills": [
+      "Nuances",
+      "Respiration"
+    ],
+    "license": "CC BY-SA 4.0",
+    "audio": true
+  },
+  {
+    "slug": "manga-photo",
+    "language": "fr",
+    "title": "La photo ratée",
+    "author": "Elokent · Création originale",
+    "context": "Création originale inspirée de Haikyu!!. Travaillez ce thème à voix haute : résilience.",
+    "category": "manga",
+    "level": "beginner",
+    "content": "> [Ton : léger, puis déterminé]\n\n[respire] Sur la photo de la finale, le ballon est déjà par terre. J’ai les yeux fermés et mon bras passe à dix bons centimètres de la balle. Le photographe a proposé de supprimer l’image.\n\n[respire] Je lui en ai demandé deux tirages. [pause] Le premier est accroché au gymnase. Je sais exactement quel geste je vais travailler cet été.\n\n[respire] Le deuxième, je le garde pour les jours de doute. Regardez les tribunes. Mon petit frère est debout sur sa chaise. Il a vu le ballon tomber. Il **applaudit encore**.",
+    "themes": [
+      "résilience"
+    ],
+    "focus_skills": [
+      "Emphase",
+      "Respiration"
+    ],
+    "license": "CC BY-SA 4.0",
+    "audio": true
+  },
+  {
+    "slug": "manga-releve",
+    "language": "fr",
+    "title": "Le jour où je resterai assis",
+    "author": "Elokent · Création originale",
+    "context": "Création originale inspirée de My Hero Academia. Travaillez ce thème à voix haute : éducation.",
+    "category": "manga",
+    "level": "intermediate",
+    "content": "> [Ton : confiant, avec une montée finale]\n\n[respire] Vous me demandez quel sera le plus beau jour de ma carrière. J’y pense souvent. Ce sera un mardi ordinaire, dans ce gymnase qui sent le bois ciré. Je serai assis au dernier rang.\n\n[respire] Un élève va trébucher. Par habitude, je vais poser les mains sur les accoudoirs pour me lever. [pause] Mais déjà, l’un de vous lui aura tendu la main. Un autre aura écarté le banc. Un troisième lui montrera comment reprendre son élan.\n\n[respire] Et moi, pour la première fois en trente ans, je pourrai **rester assis**. Ce jour-là, je saurai que je vous ai transmis tout ce que je pouvais.",
+    "themes": [
+      "éducation"
+    ],
+    "focus_skills": [
+      "Projection",
+      "Respiration"
+    ],
+    "license": "CC BY-SA 4.0",
+    "audio": true
   }
 ]

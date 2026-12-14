@@ -8,6 +8,9 @@ enum PromptAidLevel {
 
   /// Conditions réelles de scène : texte nu sans aucun repère.
   stage,
+
+  /// Mémorisation progressive : garde les débuts de phrases et les mots forts.
+  keywords,
 }
 
 /// Types de segments issus du balisage d'éloquence défini dans `docs/CONTENT_FORMAT.md`.
@@ -219,6 +222,21 @@ abstract final class EloquenceMarkupParser {
         if (token.type == EloquenceTokenType.text ||
             token.type == EloquenceTokenType.emphasis) {
           count += _wordRegex.allMatches(token.text).length;
+        }
+      }
+    }
+    return count;
+  }
+
+  /// Compte les repères de pause et de silence (`[pause]` + `[silence]`).
+  static int countPauseCues(String rawContent) {
+    var count = 0;
+    for (final block in parse(rawContent)) {
+      if (block is! ParagraphBlock) continue;
+      for (final token in block.tokens) {
+        if (token.type == EloquenceTokenType.pause ||
+            token.type == EloquenceTokenType.silence) {
+          count++;
         }
       }
     }

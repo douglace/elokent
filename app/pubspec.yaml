@@ -45,6 +45,8 @@ dependencies:
   sqlite3: 2.9.4
   web: ^1.1.1
   url_launcher: ^6.3.1
+  http: ^1.6.0
+  crypto: ^3.0.6
   audioplayers: ^6.7.1
   record: ^6.2.1
 

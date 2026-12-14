@@ -5,20 +5,23 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/elokent_theme.dart';
 import '../../../core/widgets/elo_mascot.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../pedagogy/domain/pedagogy_models.dart';
 
 /// Courte mise en condition avant le prompteur : Élo s'envole pendant que
-/// quatre messages défilent. Un toucher la passe.
+/// quatre messages défilent, avec le cap technique du discours. Un toucher la passe.
 class SpeechPrepScreen extends StatefulWidget {
   const SpeechPrepScreen({
     super.key,
     required this.title,
     required this.author,
     required this.onDone,
+    this.focusSkills = const [],
   });
 
   final String title;
   final String author;
   final VoidCallback onDone;
+  final List<String> focusSkills;
 
   static const duration = Duration(milliseconds: 2600);
   static const reducedDuration = Duration(milliseconds: 900);
@@ -196,6 +199,46 @@ class _SpeechPrepScreenState extends State<SpeechPrepScreen>
                               textAlign: TextAlign.center,
                               style: theme.textTheme.bodySmall,
                             ),
+                            if (widget.focusSkills.isNotEmpty) ...[
+                              const SizedBox(height: 16),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 10,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: palette.brandSoft.withValues(
+                                    alpha: 0.35,
+                                  ),
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color: palette.brand.withValues(alpha: 0.4),
+                                  ),
+                                ),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      'Cap : ${widget.focusSkills.take(2).join(' · ')}',
+                                      textAlign: TextAlign.center,
+                                      style: theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                            color: palette.brand,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      guideForFocusSkill(
+                                        widget.focusSkills.first,
+                                      ).howToSpeak,
+                                      textAlign: TextAlign.center,
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                             const SizedBox(height: 20),
                             ClipRRect(
                               borderRadius: BorderRadius.circular(999),

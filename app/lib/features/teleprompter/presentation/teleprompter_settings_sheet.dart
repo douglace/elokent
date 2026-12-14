@@ -86,6 +86,8 @@ class _TeleprompterSettingsSheetState extends State<TeleprompterSettingsSheet> {
       PromptAidLevel.guided => l10n.teleprompterAidGuidedDesc,
       PromptAidLevel.minimal => l10n.teleprompterAidMinimalDesc,
       PromptAidLevel.stage => l10n.teleprompterAidStageDesc,
+      PromptAidLevel.keywords =>
+        'Ne garde que les débuts de phrases et mots forts pour mémoriser (appui long pour révéler)',
     };
 
     return SafeArea(
@@ -225,12 +227,33 @@ class _TeleprompterSettingsSheetState extends State<TeleprompterSettingsSheet> {
                   for (final (level, label) in [
                     (PromptAidLevel.guided, l10n.teleprompterAidGuided),
                     (PromptAidLevel.minimal, l10n.teleprompterAidMinimal),
-                    (PromptAidLevel.stage, l10n.teleprompterAidStage),
                   ])
                     Expanded(
                       child: Padding(
                         padding: EdgeInsets.only(
-                          right: level == PromptAidLevel.stage ? 0 : 8,
+                          right: level == PromptAidLevel.minimal ? 0 : 8,
+                        ),
+                        child: _ChoicePill(
+                          label: label,
+                          selected: _settings.aidLevel == level,
+                          onTap: () =>
+                              _update(_settings.copyWith(aidLevel: level)),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  for (final (level, label) in [
+                    (PromptAidLevel.stage, l10n.teleprompterAidStage),
+                    (PromptAidLevel.keywords, 'Mots-clés'),
+                  ])
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          right: level == PromptAidLevel.keywords ? 0 : 8,
                         ),
                         child: _ChoicePill(
                           label: label,

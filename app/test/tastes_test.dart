@@ -64,7 +64,7 @@ void main() {
     expect(store.preferences!.originalVersion, isTrue);
 
     await openTab(tester, 'Discours');
-    expect(find.text('66 discours'), findsOneWidget);
+    expect(find.text('100 discours'), findsOneWidget);
   });
 
   testWidgets('Moi : exporter copie les préférences en JSON', (tester) async {

@@ -67,6 +67,20 @@
     }
   },
   {
+    "slug": "respiration-coherence-505",
+    "language": "fr",
+    "type": "breathing",
+    "title": "Ancrage express (5-0-5)",
+    "difficulty": "beginner",
+    "prompt_content": "Avant une réunion ou un appel important : inspirez sur 5 secondes, puis expirez immédiatement sur 5 secondes, épaules basses et mâchoire relâchée.",
+    "config": {
+      "inhale_seconds": 5,
+      "hold_seconds": 0,
+      "exhale_seconds": 5,
+      "cycles": 6
+    }
+  },
+  {
     "slug": "impro-objet-du-quotidien",
     "language": "fr",
     "type": "improvisation",
@@ -77,6 +91,45 @@
       "prep_seconds": 15,
       "speak_seconds": 60,
       "structure_hint": "1. Accroche surprenante • 2. Trois qualités concrètes • 3. Chute mémorable"
+    }
+  },
+  {
+    "slug": "impro-presenter-sa-passion",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Transmettre une passion en 60 s",
+    "difficulty": "beginner",
+    "prompt_content": "Donnez envie à quelqu'un qui n'y connaît rien de découvrir un livre, un sport, un métier ou un lieu qui vous passionne.",
+    "config": {
+      "prep_seconds": 15,
+      "speak_seconds": 60,
+      "structure_hint": "1. Une scène vivante • 2. Ce que ça change en vous • 3. Une invitation simple"
+    }
+  },
+  {
+    "slug": "impro-remercier-un-mentor",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Dire merci à quelqu'un qui compte",
+    "difficulty": "beginner",
+    "prompt_content": "Prenez 60 secondes pour remercier une personne (enseignant, ami, parent ou collègue) qui vous a appris quelque chose d'essentiel.",
+    "config": {
+      "prep_seconds": 15,
+      "speak_seconds": 60,
+      "structure_hint": "1. Souvenir précis • 2. La leçon reçue • 3. Remerciement posé dans le silence"
+    }
+  },
+  {
+    "slug": "impro-un-conseil-a-soi-meme",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Un conseil à moi-même il y a 5 ans",
+    "difficulty": "beginner",
+    "prompt_content": "Si vous pouviez parler 60 secondes à la personne que vous étiez il y a cinq ans, quel unique conseil lui donneriez-vous ?",
+    "config": {
+      "prep_seconds": 15,
+      "speak_seconds": 60,
+      "structure_hint": "1. Le conseil en une phrase • 2. Un exemple vécu • 3. Une parole rassurante"
     }
   },
   {
@@ -93,6 +146,45 @@
     }
   },
   {
+    "slug": "impro-pitch-ville-ideale",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Une mesure pour améliorer sa ville",
+    "difficulty": "intermediate",
+    "prompt_content": "Vous avez 90 secondes devant le conseil municipal pour proposer une mesure concrète qui rendrait votre quartier plus agréable à vivre.",
+    "config": {
+      "prep_seconds": 20,
+      "speak_seconds": 90,
+      "structure_hint": "1. Constat quotidien • 2. Mesure simple en 3 points • 3. Bénéfice pour tous"
+    }
+  },
+  {
+    "slug": "impro-eloge-de-la-lenteur",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Éloge de la lenteur",
+    "difficulty": "intermediate",
+    "prompt_content": "Dans un monde obsédé par la vitesse, expliquez en 90 secondes pourquoi prendre son temps est parfois la meilleure stratégie.",
+    "config": {
+      "prep_seconds": 20,
+      "speak_seconds": 90,
+      "structure_hint": "1. Contraste vitesse/lenteur • 2. Deux exemples concrets • 3. Chute lente et assumée"
+    }
+  },
+  {
+    "slug": "impro-expliquer-son-metier-a-un-enfant",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Expliquer simplement à un enfant de 8 ans",
+    "difficulty": "intermediate",
+    "prompt_content": "Expliquez votre métier, vos études ou un sujet technique complexe en 75 secondes sans utiliser aucun mot de jargon.",
+    "config": {
+      "prep_seconds": 15,
+      "speak_seconds": 75,
+      "structure_hint": "1. Une métaphore imagée • 2. À quoi ça sert vraiment • 3. Question finale"
+    }
+  },
+  {
     "slug": "impro-trois-mots-imposes",
     "language": "fr",
     "type": "improvisation",
@@ -103,6 +195,45 @@
       "prep_seconds": 20,
       "speak_seconds": 120,
       "structure_hint": "Placez un silence volontaire juste avant votre phrase de conclusion."
+    }
+  },
+  {
+    "slug": "impro-defendre-le-contraire",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "L'avocat du diable",
+    "difficulty": "advanced",
+    "prompt_content": "Défendez pendant 90 secondes, avec sincérité et nuance, cette thèse : « L'ennui est indispensable à la créativité. »",
+    "config": {
+      "prep_seconds": 20,
+      "speak_seconds": 90,
+      "structure_hint": "1. Accroche paradoxale • 2. Réfutation d'une objection • 3. Synthèse élégante"
+    }
+  },
+  {
+    "slug": "impro-discours-de-crise",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Rassurer une équipe après un contretemps",
+    "difficulty": "advanced",
+    "prompt_content": "Un projet important vient de prendre du retard la veille d'une échéance. Prenez 90 secondes pour informer l'équipe avec lucidité et redonner un cap clair.",
+    "config": {
+      "prep_seconds": 20,
+      "speak_seconds": 90,
+      "structure_hint": "1. Faits transparents sans panique • 2. Plan en 3 actions • 3. Confiance collective"
+    }
+  },
+  {
+    "slug": "impro-lettre-a-la-generation-future",
+    "language": "fr",
+    "type": "improvisation",
+    "title": "Message à 2050",
+    "difficulty": "advanced",
+    "prompt_content": "Adressez un court discours de 2 minutes aux jeunes de 2050 pour leur dire ce que vous espérez avoir préservé ou construit pour eux.",
+    "config": {
+      "prep_seconds": 20,
+      "speak_seconds": 120,
+      "structure_hint": "Utilisez une anaphore (« Je souhaite que vous… ») puis terminez par une phrase courte."
     }
   }
 ]

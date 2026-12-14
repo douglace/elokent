@@ -7,6 +7,7 @@ import '../../../core/theme/elokent_theme.dart';
 import '../../../core/widgets/elokent_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/catalog_providers.dart';
+import '../audio/speech_audio.dart';
 import '../domain/catalog.dart';
 import 'speech_labels.dart';
 
@@ -293,6 +294,44 @@ class OratorMonogram extends StatelessWidget {
   }
 }
 
+class AiBadge extends StatelessWidget {
+  const AiBadge({super.key, this.long = false});
+
+  final bool long;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accent = isDark ? const Color(0xFFA78BFA) : const Color(0xFF6D28D9);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: isDark ? 0.22 : 0.12),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.auto_awesome_rounded, size: 11, color: accent),
+          const SizedBox(width: 3),
+          Text(
+            long ? l10n.speechAiLong : l10n.speechAiBadge,
+            semanticsLabel: l10n.speechAiLong,
+            style: TextStyle(
+              fontFamily: ElokentTheme.bodyFontFamily,
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.3,
+              color: accent,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class VoBadge extends StatelessWidget {
   const VoBadge({super.key, this.long = false});
 
@@ -391,6 +430,8 @@ class SpeechMeta extends StatelessWidget {
         item(Icons.graphic_eq_rounded, l10n.teleprompterWpmLabel(speech.wpm)),
         if (words)
           item(Icons.text_fields_rounded, l10n.speechWords(speech.words)),
+        if (speech.hasAudio && audioEnabled) item(Icons.headphones_rounded, 'Audio'),
+        if (speech.isAi) const AiBadge(),
         if (speech.isOriginalVersion) const VoBadge(),
       ],
     );

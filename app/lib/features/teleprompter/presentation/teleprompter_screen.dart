@@ -11,11 +11,12 @@ import '../../../core/widgets/elokent_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/speech_recorder.dart';
 import '../domain/eloquence_markup_parser.dart';
+import '../domain/local_voice_analyzer.dart';
 import 'eloquence_text.dart';
 import 'teleprompter_debrief_sheet.dart';
 import 'teleprompter_settings_sheet.dart';
 
-/// Scène de lecture au téléprompteur (thème sombre dédié selon la charte officielle) :
+/// Scène de lecture au téléprompteur :
 /// mode immersion sans distraction, spotlight de focus, ton actif persistant,
 /// ralentissement dynamique sur les silences, décompte optionnel, mode miroir,
 /// enregistrement audio facultatif et débrief de fin de séance.
@@ -35,6 +36,8 @@ class TeleprompterScreen extends StatefulWidget {
     this.initialCountdown = false,
     this.initialMirrorMode = false,
     this.initialHapticCues = true,
+    this.focusSkills = const [],
+    this.firstTakeLoader,
     this.onSettingsChanged,
     this.onFinished,
     this.onRatingSelected,
@@ -56,6 +59,11 @@ class TeleprompterScreen extends StatefulWidget {
   final bool initialCountdown;
   final bool initialMirrorMode;
   final bool initialHapticCues;
+  final List<String> focusSkills;
+
+  /// Charge la première prise sauvegardée pour ce discours afin de permettre
+  /// la comparaison Avant / Après dans le débrief.
+  final Future<Uint8List?> Function()? firstTakeLoader;
 
   /// Appelé à chaque modification d'un réglage pour le mémoriser en local.
   final ValueChanged<TeleprompterSettings>? onSettingsChanged;
@@ -121,6 +129,10 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
   bool _showRewindFlash = false;
   Timer? _rewindFlashTimer;
   Offset? _doubleTapPosition;
+
+  // Entraînement ciblé : boucle sur un paragraphe & aperçu mots-clés
+  int? _loopBlockIndex;
+  bool _revealKeywords = false;
 
   int get _recommendedWpm => widget.recommendedWpm ?? widget.initialWpm;
 
@@ -348,8 +360,8 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
       if (_cueRemainingSeconds <= 0) {
         _clearActiveCue();
       } else {
-        final progress =
-            (1.0 - (_cueRemainingSeconds / _cueTotalSeconds)).clamp(0.0, 1.0);
+        final progress = (1.0 - (_cueRemainingSeconds / _cueTotalSeconds))
+            .clamp(0.0, 1.0);
         // Courbe sinusoïdale douce : freinage progressif puis reprise naturelle.
         final envelope = math.sin(math.pi * progress);
         speedMultiplier = 1.0 - (1.0 - cue.slowdownFactor) * envelope;
@@ -360,10 +372,86 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
     final nextOffset = (_scrollController.offset + pixelsPerSecond * dtSeconds)
         .clamp(0.0, maxScroll);
 
+    if (_loopBlockIndex case final loopIdx?) {
+      final bounds = _blockScrollBounds(loopIdx);
+      if (bounds != null && nextOffset >= bounds.end) {
+        _scrollController.jumpTo(bounds.start.clamp(0.0, maxScroll));
+        _rearmCuesBelowFocus();
+        return;
+      }
+    }
+
     _scrollController.jumpTo(nextOffset);
     if (nextOffset >= maxScroll) {
+      if (_loopBlockIndex case final loopIdx?) {
+        final bounds = _blockScrollBounds(loopIdx);
+        if (bounds != null) {
+          _scrollController.jumpTo(bounds.start.clamp(0.0, maxScroll));
+          _rearmCuesBelowFocus();
+          return;
+        }
+      }
       _completeReading();
     }
+  }
+
+  /// Calcule les positions de défilement de début et fin d'un bloc paragraphe
+  /// pour le mode « Boucle sur un passage ».
+  ({double start, double end})? _blockScrollBounds(int blockIndex) {
+    if (blockIndex < 0 || blockIndex >= _blockKeys.length) return null;
+    if (!_scrollController.hasClients) return null;
+    final viewportContext = _viewportKey.currentContext;
+    final ctx = _blockKeys[blockIndex].currentContext;
+    if (viewportContext == null || ctx == null) return null;
+    final viewportBox = viewportContext.findRenderObject() as RenderBox?;
+    final box = ctx.findRenderObject() as RenderBox?;
+    if (viewportBox == null ||
+        box == null ||
+        !viewportBox.hasSize ||
+        !box.hasSize) {
+      return null;
+    }
+    final focusY = viewportBox.size.height * 0.24;
+    final topInViewport = box
+        .localToGlobal(Offset.zero, ancestor: viewportBox)
+        .dy;
+    final currentOffset = _scrollController.offset;
+    final start = math.max(0.0, currentOffset + (topInViewport - focusY));
+    final end = start + box.size.height;
+    return (start: start, end: end);
+  }
+
+  void _toggleParagraphLoop() {
+    if (_loopBlockIndex != null) {
+      setState(() => _loopBlockIndex = null);
+      return;
+    }
+    final hit = _blockAtFocusLine();
+    int? targetIndex;
+    if (hit != null && hit.plan.isParagraph) {
+      targetIndex = hit.plan.blockIndex;
+    } else {
+      targetIndex = _plans.where((p) => p.isParagraph).firstOrNull?.blockIndex;
+    }
+    if (targetIndex == null) return;
+    setState(() => _loopBlockIndex = targetIndex);
+    final bounds = _blockScrollBounds(targetIndex);
+    if (bounds != null && _scrollController.hasClients) {
+      final maxScroll = _scrollController.position.maxScrollExtent;
+      _scrollController.animateTo(
+        bounds.start.clamp(0.0, maxScroll),
+        duration: const Duration(milliseconds: 240),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  int _paragraphOrdinal(int blockIndex) {
+    var count = 0;
+    for (var i = 0; i <= blockIndex && i < _plans.length; i++) {
+      if (_plans[i].isParagraph) count++;
+    }
+    return math.max(1, count);
   }
 
   void _togglePlayOrCountdown() {
@@ -546,15 +634,19 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
     final maxScroll = _scrollController.position.maxScrollExtent;
     if (maxScroll <= 0) return;
     final pixelsPerSecond = maxScroll / _pureSpokenSeconds;
-    final target = (_scrollController.offset - pixelsPerSecond * seconds)
-        .clamp(0.0, maxScroll);
-    _scrollController.animateTo(
-      target,
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOutCubic,
-    ).whenComplete(() {
-      if (mounted) _rearmCuesBelowFocus();
-    });
+    final target = (_scrollController.offset - pixelsPerSecond * seconds).clamp(
+      0.0,
+      maxScroll,
+    );
+    _scrollController
+        .animateTo(
+          target,
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+        )
+        .whenComplete(() {
+          if (mounted) _rearmCuesBelowFocus();
+        });
     _rewindFlashTimer?.cancel();
     setState(() => _showRewindFlash = true);
     _rewindFlashTimer = Timer(const Duration(milliseconds: 650), () {
@@ -597,12 +689,16 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
         : _settings.wpm;
 
     Uint8List? recordedWav;
+    Uint8List? firstTakeWav;
     var savedLocally = false;
     final recorder = _recorder;
     _recorder = null;
     _recordingActive = false;
     if (recorder != null) {
       try {
+        if (widget.firstTakeLoader != null) {
+          firstTakeWav = await widget.firstTakeLoader!();
+        }
         recordedWav = await recorder.stopAndEncodeWav();
         if (recordedWav != null && widget.onRecordingSaved != null) {
           await widget.onRecordingSaved!(recordedWav);
@@ -613,36 +709,41 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
       }
     }
 
+    final voiceObservation = LocalVoiceAnalyzer.analyzeWav(
+      recordedWav,
+      expectedCues: EloquenceMarkupParser.countPauseCues(widget.content),
+    );
+
     widget.onFinished?.call(elapsedSeconds);
     if (!mounted) return;
 
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: ElokentColors.darkSurface,
+      backgroundColor: context.elokentColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (sheetContext) {
-        return Theme(
-          data: ElokentTheme.dark(),
-          child: TeleprompterDebriefSheet(
-            elapsedSeconds: elapsedSeconds,
-            averageWpm: averageWpm,
-            aidLevel: _settings.aidLevel,
-            recordedWav: recordedWav,
-            savedLocally: savedLocally,
-            onDeleteRecording: widget.onRecordingDeleted,
-            onRatingSelected: widget.onRatingSelected,
-            onReplay: (nextAid) {
-              Navigator.of(sheetContext).pop();
-              _reset(nextAid: nextAid);
-            },
-            onDone: () {
-              Navigator.of(sheetContext).pop();
-              if (mounted) Navigator.of(context).maybePop();
-            },
-          ),
+        return TeleprompterDebriefSheet(
+          elapsedSeconds: elapsedSeconds,
+          averageWpm: averageWpm,
+          aidLevel: _settings.aidLevel,
+          focusSkills: widget.focusSkills,
+          recordedWav: recordedWav,
+          firstTakeWav: firstTakeWav,
+          voiceObservation: voiceObservation,
+          savedLocally: savedLocally,
+          onDeleteRecording: widget.onRecordingDeleted,
+          onRatingSelected: widget.onRatingSelected,
+          onReplay: (nextAid) {
+            Navigator.of(sheetContext).pop();
+            _reset(nextAid: nextAid);
+          },
+          onDone: () {
+            Navigator.of(sheetContext).pop();
+            if (mounted) Navigator.of(context).maybePop();
+          },
         );
       },
     );
@@ -653,21 +754,18 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: ElokentColors.darkSurface,
+      backgroundColor: context.elokentColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (sheetContext) {
-        return Theme(
-          data: ElokentTheme.dark(),
-          child: TeleprompterSettingsSheet(
-            initial: _settings,
-            recommendedWpm: _recommendedWpm,
-            onChanged: (updated) {
-              setState(() => _settings = updated);
-              widget.onSettingsChanged?.call(updated);
-            },
-          ),
+        return TeleprompterSettingsSheet(
+          initial: _settings,
+          recommendedWpm: _recommendedWpm,
+          onChanged: (updated) {
+            setState(() => _settings = updated);
+            widget.onSettingsChanged?.call(updated);
+          },
         );
       },
     );
@@ -685,7 +783,8 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
     final next = switch (_settings.aidLevel) {
       PromptAidLevel.guided => PromptAidLevel.minimal,
       PromptAidLevel.minimal => PromptAidLevel.stage,
-      PromptAidLevel.stage => PromptAidLevel.guided,
+      PromptAidLevel.stage => PromptAidLevel.keywords,
+      PromptAidLevel.keywords => PromptAidLevel.guided,
     };
     final updated = _settings.copyWith(aidLevel: next);
     setState(() => _settings = updated);
@@ -715,487 +814,306 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
 
   @override
   Widget build(BuildContext context) {
-    // Le téléprompteur privilégie toujours le thème sombre officiel pour la concentration.
-    return Theme(
-      data: ElokentTheme.dark(),
-      child: Builder(
-        builder: (darkContext) {
-          final l10n = AppLocalizations.of(darkContext)!;
-          final theme = Theme.of(darkContext);
-          final palette = darkContext.elokentColors;
-          final size = MediaQuery.sizeOf(darkContext);
-          final focusTop = size.height * 0.21;
-          final focusHeight = _settings.fontSize * 2.7;
-          final aidLabel = switch (_settings.aidLevel) {
-            PromptAidLevel.guided => l10n.teleprompterAidGuided,
-            PromptAidLevel.minimal => l10n.teleprompterAidMinimal,
-            PromptAidLevel.stage => l10n.teleprompterAidStage,
-          };
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final palette = context.elokentColors;
+    final size = MediaQuery.sizeOf(context);
+    final focusTop = size.height * 0.21;
+    final focusHeight = _settings.fontSize * 2.7;
+    final aidLabel = switch (_settings.aidLevel) {
+      PromptAidLevel.guided => l10n.teleprompterAidGuided,
+      PromptAidLevel.minimal => l10n.teleprompterAidMinimal,
+      PromptAidLevel.stage => l10n.teleprompterAidStage,
+      PromptAidLevel.keywords => 'Mots-clés',
+    };
 
-          final baseTextStyle = TextStyle(
-            fontFamily: _settings.useSerif
-                ? 'serif'
-                : ElokentTheme.bodyFontFamily,
-            fontWeight: FontWeight.w600,
-            fontSize: _settings.fontSize,
-            height: 1.48,
-            color: palette.text,
-          );
+    final baseTextStyle = TextStyle(
+      fontFamily: _settings.useSerif ? 'serif' : ElokentTheme.bodyFontFamily,
+      fontWeight: FontWeight.w600,
+      fontSize: _settings.fontSize,
+      height: 1.48,
+      color: palette.text,
+    );
 
-          final readingList = NotificationListener<ScrollNotification>(
-            onNotification: (notification) {
-              // Si l'utilisateur glisse le doigt en cours de lecture, on met
-              // en pause sans lutter contre son geste.
-              if (notification is ScrollStartNotification &&
-                  notification.dragDetails != null &&
-                  _isPlaying) {
-                _pausePlayback();
-              }
-              if (notification is ScrollEndNotification && !_isPlaying) {
-                _rearmCuesBelowFocus();
-              }
-              return false;
-            },
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: _togglePlayOrCountdown,
-              onDoubleTapDown: (details) =>
-                  _doubleTapPosition = details.localPosition,
-              onDoubleTap: () {
-                final pos = _doubleTapPosition;
-                if (pos != null && pos.dx < size.width * 0.45) {
-                  _rewindSeconds(5);
-                }
-              },
-              child: ListView(
-                controller: _scrollController,
-                physics: const ClampingScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(
-                  _settings.narrowMargins ? 32 : 24,
-                  focusTop + 10,
-                  _settings.narrowMargins ? 32 : 24,
-                  math.max(120.0, size.height - focusTop),
+    final readingList = NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        // Si l'utilisateur glisse le doigt en cours de lecture, on met
+        // en pause sans lutter contre son geste.
+        if (notification is ScrollStartNotification &&
+            notification.dragDetails != null &&
+            _isPlaying) {
+          _pausePlayback();
+        }
+        if (notification is ScrollEndNotification && !_isPlaying) {
+          _rearmCuesBelowFocus();
+        }
+        return false;
+      },
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: _togglePlayOrCountdown,
+        onLongPressStart: _settings.aidLevel == PromptAidLevel.keywords
+            ? (_) => setState(() => _revealKeywords = true)
+            : null,
+        onLongPressEnd: _settings.aidLevel == PromptAidLevel.keywords
+            ? (_) => setState(() => _revealKeywords = false)
+            : null,
+        onDoubleTapDown: (details) =>
+            _doubleTapPosition = details.localPosition,
+        onDoubleTap: () {
+          final pos = _doubleTapPosition;
+          if (pos != null && pos.dx < size.width * 0.45) {
+            _rewindSeconds(5);
+          }
+        },
+        child: ListView(
+          controller: _scrollController,
+          physics: const ClampingScrollPhysics(),
+          padding: EdgeInsets.fromLTRB(
+            _settings.narrowMargins ? 32 : 24,
+            focusTop + 10,
+            _settings.narrowMargins ? 32 : 24,
+            math.max(120.0, size.height - focusTop),
+          ),
+          children: [
+            Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: _settings.narrowMargins ? 420 : 580,
                 ),
-                children: [
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxWidth: _settings.narrowMargins ? 420 : 580,
-                      ),
-                      child: EloquenceText(
-                        blocks: _blocks,
-                        style: baseTextStyle,
-                        aidLevel: _settings.aidLevel,
-                        blockKeys: _blockKeys,
-                      ),
-                    ),
-                  ),
-                ],
+                child: EloquenceText(
+                  blocks: _blocks,
+                  style: baseTextStyle,
+                  aidLevel: _settings.aidLevel,
+                  blockKeys: _blockKeys,
+                  revealKeywords: _revealKeywords,
+                  loopBlockIndex: _loopBlockIndex,
+                ),
               ),
             ),
-          );
+          ],
+        ),
+      ),
+    );
 
-          final maskedText = ShaderMask(
-            blendMode: BlendMode.dstIn,
-            shaderCallback: (rect) {
-              return const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0x1F000000),
-                  Color(0xFF000000),
-                  Color(0xFF000000),
-                  Color(0x99000000),
-                  Color(0x24000000),
-                ],
-                stops: [0.0, 0.20, 0.44, 0.78, 1.0],
-              ).createShader(rect);
-            },
-            child: _settings.mirrorMode
-                ? Transform.flip(flipX: true, child: readingList)
-                : readingList,
-          );
+    final maskedText = ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (rect) {
+        return const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0x1F000000),
+            Color(0xFF000000),
+            Color(0xFF000000),
+            Color(0x99000000),
+            Color(0x24000000),
+          ],
+          stops: [0.0, 0.20, 0.44, 0.78, 1.0],
+        ).createShader(rect);
+      },
+      child: _settings.mirrorMode
+          ? Transform.flip(flipX: true, child: readingList)
+          : readingList,
+    );
 
-          return Scaffold(
-            backgroundColor: palette.background,
-            body: Stack(
-              key: _viewportKey,
-              fit: StackFit.expand,
-              children: [
-                // 1. Surface de lecture avec spotlight de concentration
-                maskedText,
+    return Scaffold(
+      backgroundColor: palette.background,
+      body: Stack(
+        key: _viewportKey,
+        fit: StackFit.expand,
+        children: [
+          // 1. Surface de lecture avec spotlight de concentration
+          maskedText,
 
-                // 2. Guide optique du tiers supérieur (sans mascotte)
-                Positioned(
-                  top: focusTop,
-                  left: 12,
-                  right: 12,
-                  child: IgnorePointer(
-                    child: ValueListenableBuilder<EloquenceTokenType?>(
-                      valueListenable: _activeCueNotifier,
-                      builder: (context, activeCue, _) {
-                        final showCueHint =
-                            activeCue != null &&
-                            _settings.aidLevel != PromptAidLevel.stage;
-                        final accentColor = switch (activeCue) {
-                          EloquenceTokenType.silence => palette.warning,
-                          EloquenceTokenType.breath => palette.success,
-                          EloquenceTokenType.pause => palette.brand,
-                          _ => palette.brand,
-                        };
-                        final cueLabel = switch (activeCue) {
-                          EloquenceTokenType.silence => l10n.markerSilence,
-                          EloquenceTokenType.pause => l10n.markerPause,
-                          EloquenceTokenType.breath => l10n.markerBreath,
-                          _ => null,
-                        };
-                        final borderColor = accentColor.withValues(
-                          alpha: activeCue != null
-                              ? 0.65
-                              : (_isPlaying ? 0.28 : 0.42),
-                        );
-                        return AnimatedContainer(
-                          duration: const Duration(milliseconds: 220),
-                          height: focusHeight,
-                          decoration: BoxDecoration(
-                            color: accentColor.withValues(
-                              alpha: activeCue != null ? 0.09 : 0.04,
-                            ),
-                            border: Border.symmetric(
-                              horizontal: BorderSide(color: borderColor),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left: 2),
-                                child: Icon(
-                                  Icons.play_arrow_rounded,
-                                  size: 16,
-                                  color: borderColor,
-                                ),
-                              ),
-                              const Spacer(),
-                              AnimatedOpacity(
-                                duration: const Duration(milliseconds: 180),
-                                opacity: showCueHint && cueLabel != null
-                                    ? 1.0
-                                    : 0.0,
-                                child: cueLabel == null
-                                    ? const SizedBox.shrink()
-                                    : Container(
-                                        margin: const EdgeInsets.only(right: 6),
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 3,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: accentColor.withValues(
-                                            alpha: 0.18,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            999,
-                                          ),
-                                          border: Border.all(
-                                            color: accentColor.withValues(
-                                              alpha: 0.5,
-                                            ),
-                                          ),
-                                        ),
-                                        child: Text(
-                                          cueLabel,
-                                          style: theme.textTheme.labelSmall
-                                              ?.copyWith(
-                                                color: accentColor,
-                                                fontWeight: FontWeight.w800,
-                                              ),
-                                        ),
-                                      ),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
+          // 2. Guide optique du tiers supérieur (sans mascotte)
+          Positioned(
+            top: focusTop,
+            left: 12,
+            right: 12,
+            child: IgnorePointer(
+              child: ValueListenableBuilder<EloquenceTokenType?>(
+                valueListenable: _activeCueNotifier,
+                builder: (context, activeCue, _) {
+                  final showCueHint =
+                      activeCue != null &&
+                      _settings.aidLevel != PromptAidLevel.stage;
+                  final accentColor = switch (activeCue) {
+                    EloquenceTokenType.silence => palette.readingInk(
+                      palette.warning,
                     ),
-                  ),
-                ),
-
-                // 3. Barre supérieure : progression fine + ton actif + chrome auto-masqué
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  child: SafeArea(
-                    bottom: false,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
+                    EloquenceTokenType.breath => palette.readingInk(
+                      palette.success,
+                    ),
+                    EloquenceTokenType.pause => palette.readingBrand,
+                    _ => palette.readingBrand,
+                  };
+                  final cueLabel = switch (activeCue) {
+                    EloquenceTokenType.silence => l10n.markerSilence,
+                    EloquenceTokenType.pause => l10n.markerPause,
+                    EloquenceTokenType.breath => l10n.markerBreath,
+                    _ => null,
+                  };
+                  final borderColor = accentColor.withValues(
+                    alpha: activeCue != null
+                        ? 0.65
+                        : (_isPlaying ? 0.28 : 0.42),
+                  );
+                  return AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    height: focusHeight,
+                    decoration: BoxDecoration(
+                      color: accentColor.withValues(
+                        alpha: activeCue != null ? 0.09 : 0.04,
+                      ),
+                      border: Border.symmetric(
+                        horizontal: BorderSide(color: borderColor),
+                      ),
+                    ),
+                    child: Row(
                       children: [
-                        // Barre de progression ultra-fine toujours visible
-                        ValueListenableBuilder<double>(
-                          valueListenable: _progressNotifier,
-                          builder: (context, progress, _) {
-                            return LinearProgressIndicator(
-                              value: progress,
-                              minHeight: 3,
-                              color: palette.brand,
-                              backgroundColor: palette.border.withValues(
-                                alpha: 0.35,
-                              ),
-                            );
-                          },
-                        ),
-
-                        // En-tête complet (s'efface en lecture pour zéro distraction)
-                        AnimatedSize(
-                          duration: const Duration(milliseconds: 220),
-                          curve: Curves.easeOut,
-                          child: _isPlaying
-                              ? const SizedBox.shrink()
-                              : Padding(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    8,
-                                    6,
-                                    8,
-                                    4,
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      IconButton(
-                                        tooltip: MaterialLocalizations.of(
-                                          darkContext,
-                                        ).backButtonTooltip,
-                                        onPressed: () =>
-                                            Navigator.of(darkContext).maybePop(),
-                                        icon: const Icon(
-                                          Icons.arrow_back_rounded,
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              widget.title,
-                                              style:
-                                                  theme.textTheme.titleMedium,
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                            Text(
-                                              widget.author,
-                                              style: theme.textTheme.bodySmall,
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      IconButton(
-                                        tooltip: _recordArmed
-                                            ? l10n.teleprompterRecordingReady
-                                            : l10n.teleprompterRecord,
-                                        onPressed: _toggleRecordArm,
-                                        icon: Icon(
-                                          _recordArmed
-                                              ? Icons.mic_rounded
-                                              : Icons.mic_none_rounded,
-                                          color: _recordArmed
-                                              ? palette.error
-                                              : palette.textSecondary,
-                                        ),
-                                      ),
-                                      IconButton(
-                                        tooltip: l10n.teleprompterSettings,
-                                        onPressed: _openSettings,
-                                        icon: const Icon(Icons.tune_rounded),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                        ),
-
-                        // Ligne télémétrie discrète + bandeau de ton actif (sticky)
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
-                          child: Row(
-                            children: [
-                              if (_activeTone != null &&
-                                  _settings.aidLevel != PromptAidLevel.stage)
-                                Expanded(
-                                  child: AnimatedSwitcher(
-                                    duration: const Duration(milliseconds: 240),
-                                    child: Align(
-                                      key: ValueKey(_activeTone),
-                                      alignment: Alignment.centerLeft,
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                          vertical: 4,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: palette.surface.withValues(
-                                            alpha: 0.85,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            999,
-                                          ),
-                                          border: Border.all(
-                                            color: palette.brand.withValues(
-                                              alpha: 0.35,
-                                            ),
-                                          ),
-                                        ),
-                                        child: Text(
-                                          l10n.speechTone(_activeTone!),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: theme.textTheme.labelSmall
-                                              ?.copyWith(
-                                                color: palette.brand,
-                                                fontStyle: FontStyle.italic,
-                                              ),
-                                        ),
-                                      ),
+                          padding: const EdgeInsets.only(left: 2),
+                          child: Icon(
+                            Icons.play_arrow_rounded,
+                            size: 16,
+                            color: borderColor,
+                          ),
+                        ),
+                        const Spacer(),
+                        AnimatedOpacity(
+                          duration: const Duration(milliseconds: 180),
+                          opacity: showCueHint && cueLabel != null ? 1.0 : 0.0,
+                          child: cueLabel == null
+                              ? const SizedBox.shrink()
+                              : Container(
+                                  margin: const EdgeInsets.only(right: 6),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: accentColor.withValues(alpha: 0.18),
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(
+                                      color: accentColor.withValues(alpha: 0.5),
                                     ),
                                   ),
-                                )
-                              else
-                                const Spacer(),
-                              const SizedBox(width: 10),
-                              if (_recordArmed)
-                                Padding(
-                                  padding: const EdgeInsets.only(right: 8),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Container(
-                                        width: 8,
-                                        height: 8,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: _recordingActive
-                                              ? palette.error
-                                              : palette.error.withValues(
-                                                  alpha: 0.55,
-                                                ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        'REC',
-                                        style: theme.textTheme.labelSmall
-                                            ?.copyWith(
-                                              color: palette.error,
-                                              fontWeight: FontWeight.w800,
-                                              fontSize: 11,
-                                            ),
-                                      ),
-                                    ],
+                                  child: Text(
+                                    cueLabel,
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      color: accentColor,
+                                      fontWeight: FontWeight.w800,
+                                    ),
                                   ),
                                 ),
-                              ValueListenableBuilder<double>(
-                                valueListenable: _progressNotifier,
-                                builder: (context, progress, _) {
-                                  final estElapsed =
-                                      (_estimatedTotalSeconds * progress)
-                                          .round();
-                                  return Text(
-                                    '${_formatClock(estElapsed)} / ${_formatClock(_estimatedTotalSeconds)}',
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      color: palette.textSecondary.withValues(
-                                        alpha: _isPlaying ? 0.65 : 0.9,
-                                      ),
-                                      fontFeatures: const [
-                                        FontFeature.tabularFigures(),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
                         ),
                       ],
                     ),
-                  ),
-                ),
+                  );
+                },
+              ),
+            ),
+          ),
 
-                // 4. Flash discret lors d'un retour −5 s
-                if (_showRewindFlash)
-                  Positioned(
-                    top: focusTop + 8,
-                    right: 24,
-                    child: IgnorePointer(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: palette.surface.withValues(alpha: 0.9),
-                          borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: palette.brand),
-                        ),
-                        child: Text(
-                          l10n.teleprompterRewind,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: palette.brand,
-                          ),
-                        ),
-                      ),
-                    ),
+          // 3. Barre supérieure : progression fine + ton actif + chrome auto-masqué
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: SafeArea(
+              bottom: false,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Barre de progression ultra-fine toujours visible
+                  ValueListenableBuilder<double>(
+                    valueListenable: _progressNotifier,
+                    builder: (context, progress, _) {
+                      return LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 3,
+                        color: palette.readingBrand,
+                        backgroundColor: palette.border.withValues(alpha: 0.35),
+                      );
+                    },
                   ),
 
-                // 5. Décompte optionnel 3 · 2 · 1
-                if (_countdownRemaining != null)
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: _togglePlayOrCountdown,
-                    child: Container(
-                      color: palette.background.withValues(alpha: 0.78),
-                      alignment: Alignment.center,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            '$_countdownRemaining',
-                            style: theme.textTheme.displaySmall?.copyWith(
-                              fontSize: 88,
-                              color: palette.brand,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
+                  // En-tête complet (s'efface en lecture pour zéro distraction)
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOut,
+                    child: _isPlaying
+                        ? const SizedBox.shrink()
+                        : Padding(
+                            padding: const EdgeInsets.fromLTRB(8, 6, 8, 4),
+                            child: Row(
+                              children: [
+                                IconButton(
+                                  tooltip: MaterialLocalizations.of(
+                                    context,
+                                  ).backButtonTooltip,
+                                  onPressed: () =>
+                                      Navigator.of(context).maybePop(),
+                                  icon: const Icon(Icons.arrow_back_rounded),
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        widget.title,
+                                        style: theme.textTheme.titleMedium,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      Text(
+                                        widget.author,
+                                        style: theme.textTheme.bodySmall,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: _recordArmed
+                                      ? l10n.teleprompterRecordingReady
+                                      : l10n.teleprompterRecord,
+                                  onPressed: _toggleRecordArm,
+                                  icon: Icon(
+                                    _recordArmed
+                                        ? Icons.mic_rounded
+                                        : Icons.mic_none_rounded,
+                                    color: _recordArmed
+                                        ? palette.error
+                                        : palette.textSecondary,
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: l10n.teleprompterSettings,
+                                  onPressed: _openSettings,
+                                  icon: const Icon(Icons.tune_rounded),
+                                ),
                               ],
                             ),
                           ),
-                          const SizedBox(height: 12),
-                          Text(
-                            l10n.teleprompterCountdownHint,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: palette.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                   ),
 
-                // 6. Contrôles bas : micro-pilule en immersion OU dock complet en pause
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: SafeArea(
-                    top: false,
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 220),
-                      switchInCurve: Curves.easeOut,
-                      switchOutCurve: Curves.easeIn,
-                      child: _isPlaying
-                          ? Padding(
-                              key: const ValueKey('immersion-pill'),
-                              padding: const EdgeInsets.only(bottom: 14),
-                              child: Center(
+                  // Ligne télémétrie discrète + bandeau de ton actif (sticky)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+                    child: Row(
+                      children: [
+                        if (_activeTone != null &&
+                            _settings.aidLevel != PromptAidLevel.stage)
+                          Expanded(
+                            child: AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 240),
+                              child: Align(
+                                key: ValueKey(_activeTone),
+                                alignment: Alignment.centerLeft,
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 10,
@@ -1203,217 +1121,374 @@ class _TeleprompterScreenState extends State<TeleprompterScreen>
                                   ),
                                   decoration: BoxDecoration(
                                     color: palette.surface.withValues(
-                                      alpha: 0.68,
+                                      alpha: 0.85,
                                     ),
                                     borderRadius: BorderRadius.circular(999),
                                     border: Border.all(
-                                      color: palette.border.withValues(
-                                        alpha: 0.6,
+                                      color: palette.readingBrand.withValues(
+                                        alpha: 0.35,
                                       ),
                                     ),
                                   ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      IconButton(
-                                        tooltip:
-                                            l10n.teleprompterRewindTooltip,
-                                        visualDensity: VisualDensity.compact,
-                                        onPressed: () => _rewindSeconds(5),
-                                        icon: const Icon(
-                                          Icons.replay_5_rounded,
-                                          size: 20,
-                                        ),
-                                      ),
-                                      IconButton(
-                                        tooltip: l10n.teleprompterPause,
-                                        visualDensity: VisualDensity.compact,
-                                        onPressed: _pausePlayback,
-                                        icon: Icon(
-                                          Icons.pause_rounded,
-                                          size: 22,
-                                          color: palette.brand,
-                                        ),
-                                      ),
-                                      IconButton(
-                                        tooltip: 'Ralentir (−10 MPM)',
-                                        visualDensity: VisualDensity.compact,
-                                        onPressed: _settings.wpm <= 80
-                                            ? null
-                                            : () => _adjustWpm(-10),
-                                        icon: const Icon(
-                                          Icons.remove_rounded,
-                                          size: 18,
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 2,
-                                        ),
-                                        child: Text(
-                                          l10n.teleprompterWpmLabel(
-                                            _settings.wpm,
-                                          ),
-                                          style: theme.textTheme.labelSmall
-                                              ?.copyWith(
-                                                color: palette.text,
-                                                fontFeatures: const [
-                                                  FontFeature.tabularFigures(),
-                                                ],
-                                              ),
-                                        ),
-                                      ),
-                                      IconButton(
-                                        tooltip: 'Accélérer (+10 MPM)',
-                                        visualDensity: VisualDensity.compact,
-                                        onPressed: _settings.wpm >= 200
-                                            ? null
-                                            : () => _adjustWpm(10),
-                                        icon: const Icon(
-                                          Icons.add_rounded,
-                                          size: 18,
-                                        ),
-                                      ),
-                                    ],
+                                  child: Text(
+                                    l10n.speechTone(_activeTone!),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      color: palette.readingBrand,
+                                      fontStyle: FontStyle.italic,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            )
-                          : Container(
-                              key: const ValueKey('paused-dock'),
-                              padding: const EdgeInsets.fromLTRB(
-                                18,
-                                10,
-                                18,
-                                14,
-                              ),
-                              decoration: BoxDecoration(
-                                color: palette.surface.withValues(alpha: 0.96),
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(24),
-                                ),
-                                border: Border(
-                                  top: BorderSide(color: palette.border),
-                                ),
-                              ),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  // Scrubber interactif pour naviguer librement en pause
-                                  ValueListenableBuilder<double>(
-                                    valueListenable: _progressNotifier,
-                                    builder: (context, progress, _) {
-                                      return SliderTheme(
-                                        data: SliderTheme.of(darkContext)
-                                            .copyWith(
-                                              trackHeight: 3,
-                                              thumbShape:
-                                                  const RoundSliderThumbShape(
-                                                    enabledThumbRadius: 6,
-                                                  ),
-                                              overlayShape:
-                                                  const RoundSliderOverlayShape(
-                                                    overlayRadius: 14,
-                                                  ),
-                                            ),
-                                        child: Slider(
-                                          value: progress,
-                                          onChanged: (value) {
-                                            if (!_scrollController.hasClients) {
-                                              return;
-                                            }
-                                            final maxExtent = _scrollController
-                                                .position
-                                                .maxScrollExtent;
-                                            _scrollController.jumpTo(
-                                              value * maxExtent,
-                                            );
-                                            _rearmCuesBelowFocus();
-                                          },
-                                        ),
-                                      );
-                                    },
-                                  ),
-
-                                  // Pastilles d'état rapides (MPM + niveau d'aide + recommencer)
-                                  Row(
-                                    children: [
-                                      _DockChip(
-                                        icon: Icons.speed_rounded,
-                                        label: l10n.teleprompterWpmLabel(
-                                          _settings.wpm,
-                                        ),
-                                        onTap: _openSettings,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      _DockChip(
-                                        icon: switch (_settings.aidLevel) {
-                                          PromptAidLevel.guided =>
-                                            Icons.visibility_rounded,
-                                          PromptAidLevel.minimal =>
-                                            Icons.auto_awesome_rounded,
-                                          PromptAidLevel.stage =>
-                                            Icons.visibility_off_outlined,
-                                        },
-                                        label: aidLabel,
-                                        onTap: _cycleAidLevel,
-                                      ),
-                                      const Spacer(),
-                                      IconButton(
-                                        tooltip: l10n.teleprompterReset,
-                                        onPressed: _reset,
-                                        icon: const Icon(
-                                          Icons.restart_alt_rounded,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 8),
-
-                                  // Action principale : −5 s + Lecture/Reprendre + Réglages
-                                  Row(
-                                    children: [
-                                      OutlinedButton.icon(
-                                        style: OutlinedButton.styleFrom(
-                                          foregroundColor: palette.text,
-                                          side: BorderSide(
-                                            color: palette.border,
-                                          ),
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 14,
-                                            vertical: 14,
-                                          ),
-                                        ),
-                                        onPressed: () => _rewindSeconds(5),
-                                        icon: const Icon(
-                                          Icons.replay_5_rounded,
-                                          size: 20,
-                                        ),
-                                        label: Text(l10n.teleprompterRewind),
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                        child: ElokentPrimaryButton(
-                                          expand: true,
-                                          onPressed: _togglePlayOrCountdown,
-                                          icon: Icons.play_arrow_rounded,
-                                          label: _progressNotifier.value > 0.02
-                                              ? l10n.teleprompterResume
-                                              : l10n.teleprompterPlay,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
                               ),
                             ),
+                          )
+                        else
+                          const Spacer(),
+                        const SizedBox(width: 10),
+                        if (_recordArmed)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: _recordingActive
+                                        ? palette.error
+                                        : palette.error.withValues(alpha: 0.55),
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  'REC',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: palette.error,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ValueListenableBuilder<double>(
+                          valueListenable: _progressNotifier,
+                          builder: (context, progress, _) {
+                            final estElapsed =
+                                (_estimatedTotalSeconds * progress).round();
+                            return Text(
+                              '${_formatClock(estElapsed)} / ${_formatClock(_estimatedTotalSeconds)}',
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: palette.textSecondary.withValues(
+                                  alpha: _isPlaying ? 0.65 : 0.9,
+                                ),
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // 4. Flash discret lors d'un retour −5 s
+          if (_showRewindFlash)
+            Positioned(
+              top: focusTop + 8,
+              right: 24,
+              child: IgnorePointer(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: palette.surface.withValues(alpha: 0.9),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: palette.readingBrand),
+                  ),
+                  child: Text(
+                    l10n.teleprompterRewind,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: palette.readingBrand,
                     ),
                   ),
                 ),
-              ],
+              ),
             ),
-          );
-        },
+
+          // 5. Décompte optionnel 3 · 2 · 1
+          if (_countdownRemaining != null)
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _togglePlayOrCountdown,
+              child: Container(
+                color: palette.background.withValues(alpha: 0.78),
+                alignment: Alignment.center,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '$_countdownRemaining',
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        fontSize: 88,
+                        color: palette.readingBrand,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      l10n.teleprompterCountdownHint,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: palette.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+          // 6. Contrôles bas : micro-pilule en immersion OU dock complet en pause
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: SafeArea(
+              top: false,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 220),
+                switchInCurve: Curves.easeOut,
+                switchOutCurve: Curves.easeIn,
+                child: _isPlaying
+                    ? Padding(
+                        key: const ValueKey('immersion-pill'),
+                        padding: const EdgeInsets.only(bottom: 14),
+                        child: Center(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: palette.surface.withValues(alpha: 0.68),
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(
+                                color: palette.border.withValues(alpha: 0.6),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  tooltip: l10n.teleprompterRewindTooltip,
+                                  visualDensity: VisualDensity.compact,
+                                  onPressed: () => _rewindSeconds(5),
+                                  icon: const Icon(
+                                    Icons.replay_5_rounded,
+                                    size: 20,
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: l10n.teleprompterPause,
+                                  visualDensity: VisualDensity.compact,
+                                  onPressed: _pausePlayback,
+                                  icon: Icon(
+                                    Icons.pause_rounded,
+                                    size: 22,
+                                    color: palette.readingBrand,
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: 'Ralentir (−10 MPM)',
+                                  visualDensity: VisualDensity.compact,
+                                  onPressed: _settings.wpm <= 80
+                                      ? null
+                                      : () => _adjustWpm(-10),
+                                  icon: const Icon(
+                                    Icons.remove_rounded,
+                                    size: 18,
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 2,
+                                  ),
+                                  child: Text(
+                                    l10n.teleprompterWpmLabel(_settings.wpm),
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      color: palette.text,
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures(),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: 'Accélérer (+10 MPM)',
+                                  visualDensity: VisualDensity.compact,
+                                  onPressed: _settings.wpm >= 200
+                                      ? null
+                                      : () => _adjustWpm(10),
+                                  icon: const Icon(Icons.add_rounded, size: 18),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
+                    : Container(
+                        key: const ValueKey('paused-dock'),
+                        padding: const EdgeInsets.fromLTRB(18, 10, 18, 14),
+                        decoration: BoxDecoration(
+                          color: palette.surface.withValues(alpha: 0.96),
+                          borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(24),
+                          ),
+                          border: Border(
+                            top: BorderSide(color: palette.border),
+                          ),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            // Scrubber interactif pour naviguer librement en pause
+                            ValueListenableBuilder<double>(
+                              valueListenable: _progressNotifier,
+                              builder: (context, progress, _) {
+                                return SliderTheme(
+                                  data: SliderTheme.of(context).copyWith(
+                                    trackHeight: 3,
+                                    thumbShape: const RoundSliderThumbShape(
+                                      enabledThumbRadius: 6,
+                                    ),
+                                    overlayShape: const RoundSliderOverlayShape(
+                                      overlayRadius: 14,
+                                    ),
+                                  ),
+                                  child: Slider(
+                                    value: progress,
+                                    onChanged: (value) {
+                                      if (!_scrollController.hasClients) {
+                                        return;
+                                      }
+                                      final maxExtent = _scrollController
+                                          .position
+                                          .maxScrollExtent;
+                                      _scrollController.jumpTo(
+                                        value * maxExtent,
+                                      );
+                                      _rearmCuesBelowFocus();
+                                    },
+                                  ),
+                                );
+                              },
+                            ),
+
+                            // Pastilles d'état rapides (MPM + niveau d'aide + boucle + recommencer)
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      children: [
+                                        _DockChip(
+                                          icon: Icons.speed_rounded,
+                                          label: l10n.teleprompterWpmLabel(
+                                            _settings.wpm,
+                                          ),
+                                          onTap: _openSettings,
+                                        ),
+                                        const SizedBox(width: 8),
+                                        _DockChip(
+                                          icon: switch (_settings.aidLevel) {
+                                            PromptAidLevel.guided =>
+                                              Icons.visibility_rounded,
+                                            PromptAidLevel.minimal =>
+                                              Icons.auto_awesome_rounded,
+                                            PromptAidLevel.stage =>
+                                              Icons.visibility_off_outlined,
+                                            PromptAidLevel.keywords =>
+                                              Icons.psychology_rounded,
+                                          },
+                                          label: aidLabel,
+                                          onTap: _cycleAidLevel,
+                                        ),
+                                        if (_plans
+                                                .where((p) => p.isParagraph)
+                                                .length >
+                                            1) ...[
+                                          const SizedBox(width: 8),
+                                          _DockChip(
+                                            icon: Icons.repeat_rounded,
+                                            label: _loopBlockIndex == null
+                                                ? 'Boucle'
+                                                : 'Boucle §${_paragraphOrdinal(_loopBlockIndex!)}',
+                                            active: _loopBlockIndex != null,
+                                            onTap: _toggleParagraphLoop,
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: l10n.teleprompterReset,
+                                  onPressed: _reset,
+                                  icon: const Icon(Icons.restart_alt_rounded),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+
+                            // Action principale : −5 s + Lecture/Reprendre + Réglages
+                            Row(
+                              children: [
+                                OutlinedButton.icon(
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: palette.text,
+                                    side: BorderSide(color: palette.border),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                      vertical: 14,
+                                    ),
+                                  ),
+                                  onPressed: () => _rewindSeconds(5),
+                                  icon: const Icon(
+                                    Icons.replay_5_rounded,
+                                    size: 20,
+                                  ),
+                                  label: Text(l10n.teleprompterRewind),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: ElokentPrimaryButton(
+                                    expand: true,
+                                    onPressed: _togglePlayOrCountdown,
+                                    icon: Icons.play_arrow_rounded,
+                                    label: _progressNotifier.value > 0.02
+                                        ? l10n.teleprompterResume
+                                        : l10n.teleprompterPlay,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -1424,17 +1499,19 @@ class _DockChip extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    this.active = false,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final bool active;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.elokentColors;
     return Material(
-      color: palette.background,
+      color: active ? palette.brandSoft : palette.background,
       borderRadius: BorderRadius.circular(999),
       child: InkWell(
         borderRadius: BorderRadius.circular(999),
@@ -1443,17 +1520,19 @@ class _DockChip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: palette.border),
+            border: Border.all(
+              color: active ? palette.readingBrand : palette.border,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 15, color: palette.brand),
+              Icon(icon, size: 15, color: palette.readingBrand),
               const SizedBox(width: 6),
               Text(
                 label,
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: palette.text,
+                  color: active ? palette.readingBrand : palette.text,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),

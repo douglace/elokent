@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "remplacer-les-euh-par-un-silence",
+    "language": "fr",
+    "title": "Remplacer les « euh » par un silence",
+    "pillar": "rythme_silences",
+    "summary": "Un silence d'une seconde paraît naturel et assuré pour le public, là où un mot parasite trahit l'hésitation.",
+    "body_markdown": "### L'erreur classique\nDès que nous cherchons le mot suivant, nous laissons notre voix tourner à vide (« euh… », « du coup… », « en fait… ») de peur qu'un blanc soit gênant.\n\n### Le bon réflexe\nFermez légèrement la bouche, inspirez tranquillement par le nez, puis reprenez. Ce qui vous paraît durer une éternité ne dure en réalité **qu'une seconde** pour votre auditoire — et vous donne instantanément de la stature.\n\n### Astuce d'entraînement\nEnregistrez-vous 60 secondes sur un discours d'Elokent et comptez vos tics de langage à la réécoute. Recommencez immédiatement en marquant chaque `[pause]` par un vrai silence.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["le-pouvoir-du-silence", "oser-poser-sa-voix"]
+  },
+  {
+    "slug": "respiration-abdominale-avant-de-parler",
+    "language": "fr",
+    "title": "Ancrer son souffle avant le premier mot",
+    "pillar": "voix_souffle",
+    "summary": "Une voix posée ne vient pas de la gorge : elle repose sur une respiration basse et calme qui stabilise le timbre.",
+    "body_markdown": "### L'erreur classique\nSous l'effet du trac, nous respirons uniquement par le haut du thorax. La gorge se serre, la voix devient plus aiguë et le souffle coupe en milieu de phrase.\n\n### Le bon réflexe\nAvant de démarrer, relâchez vos épaules, posez une main sur votre ventre et inspirez doucement sur **4 secondes** en laissant le ventre se gonfler, puis expirez sur **6 secondes**.\n\n### Pendant le discours\nUtilisez les balises `[respire]` dans le téléprompteur comme des points de recharge réguliers : n'attendez jamais d'être à bout de souffle pour inspirer.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["oser-poser-sa-voix", "victor-hugo-detruire-la-misere"]
+  },
+  {
+    "slug": "articuler-les-fins-de-phrases",
+    "language": "fr",
+    "title": "Ne jamais avaler la fin de ses phrases",
+    "pillar": "diction",
+    "summary": "La crédibilité d'une idée se joue souvent sur les trois derniers mots d'une phrase, là où beaucoup relâchent leur énergie.",
+    "body_markdown": "### L'erreur classique\nOn commence une phrase avec entrain, puis le volume baisse et les dernières syllabes deviennent inaudibles.\n\n### Le bon réflexe\nImaginez que vous lancez la fin de votre phrase jusqu'au fond de la salle. Maintenez votre souffle jusqu'au point final et prononcez nettement les consonnes finales.\n\n### Exercice express\nAvant votre discours, faites 30 secondes de virelangues en ouvrant franchement la mâchoire : votre articulation gagnera immédiatement en netteté.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["trois-minutes-pour-se-presenter", "convaincre-sans-imposer"]
+  },
+  {
+    "slug": "maitriser-la-regle-de-trois",
+    "language": "fr",
+    "title": "La règle de trois : le rythme que le cerveau adore",
+    "pillar": "rhetorique",
+    "summary": "Grouper ses arguments ou ses mots clés par trois rend un discours immédiatement plus fluide, musical et mémorable.",
+    "body_markdown": "### Pourquoi ça fonctionne ?\nDeux éléments donnent l'impression d'une simple comparaison. Quatre commencent à ressembler à une liste. **Trois** crée un rythme complet : élan, confirmation, chute.\n\n### Exemple concret\n> *« Apprendre, construire et transmettre. »*\n> *« Liberté, Égalité, Fraternité. »*\n\n### Comment l'appliquer\nStructurez vos prises de parole improvisées autour de 3 idées maximum et marquez une micro-pause entre chaque élément pour laisser la cadence opérer.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["trois-minutes-pour-se-presenter", "plaidoyer-pour-la-curiosite"]
+  },
+  {
+    "slug": "transformer-le-trac-en-presence",
+    "language": "fr",
+    "title": "Transformer le trac en énergie de présence",
+    "pillar": "posture_trac",
+    "summary": "Le trac n'est pas un défaut à supprimer, mais un surplus d'adrénaline qu'il suffit de canaliser par l'ancrage et le regard.",
+    "body_markdown": "### L'erreur classique\nLutter contre ses mains qui tremblent ou se dire « il ne faut surtout pas que je stresse » amplifie la tension.\n\n### Le bon réflexe\n1. **Ancrez vos deux pieds** au sol, largeur d'épaules.\n2. **Regardez une personne bienveillante** pendant une phrase entière avant de changer de regard.\n3. **Acceptez l'imperfection** : une voix humaine et sincère touche infiniment plus qu'une récitation robotique.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["le-jour-ou-jai-rate-ma-premiere-scene", "olympe-de-gouges-declaration-preambule"]
+  },
+  {
+    "slug": "soigner-les-cinq-premieres-secondes",
+    "language": "fr",
+    "title": "Soigner les cinq premières secondes (sans « Alors… »)",
+    "pillar": "posture_trac",
+    "summary": "L'auditoire décide très vite s'il vous écoute : supprimez les faux départs et entrez directement dans votre sujet.",
+    "body_markdown": "### L'erreur classique\nCommencer par « Alors bonjour, euh, merci d'être là, donc aujourd'hui je vais essayer de vous parler de… ». Ces mots d'excuse diluent votre légitimité avant la première idée.\n\n### Le bon réflexe\nInstallez-vous, regardez la salle, **inspirez une seconde en silence**, puis lancez une accroche nette : une question, une image précise ou un constat partagé.\n\n### Entraînement rapide\nRépétez uniquement le premier paragraphe d'un discours en mode **Boucle** jusqu'à ce que votre attaque soit calme et franche.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["ia-commencer-avant-detre-pret", "trois-minutes-pour-se-presenter"]
+  },
+  {
+    "slug": "lart-de-lanaphore-et-du-crescendo",
+    "language": "fr",
+    "title": "L'art de l'anaphore : faire monter l'intensité",
+    "pillar": "rhetorique",
+    "summary": "Répéter une attaque de phrase crée un battement cardiaque dans le discours, à condition de varier l'énergie à chaque reprise.",
+    "body_markdown": "### L'erreur classique\nLire chaque reprise de l'anaphore exactement sur le même ton plat et rapide : l'effet se transforme vite en liste monotone.\n\n### Le bon réflexe\n1. Démarrez la première occurrence **plus bas et plus calme** que prévu.\n2. Marquez une micro-pause juste avant chaque répétition.\n3. Montez d'un cran en clarté et en présence jusqu'à la dernière phrase, puis laissez un vrai `[silence]`.\n\n### Pour pratiquer\nEssayez le mode **Décryptage** sur un plaidoyer pour repérer l'anaphore avant de la déclamer.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["plaidoyer-pour-la-curiosite", "ia-place-des-femmes-dans-la-science"]
+  },
+  {
+    "slug": "ralentir-sur-les-mots-cles",
+    "language": "fr",
+    "title": "Mettre en valeur un mot sans crier",
+    "pillar": "voix_souffle",
+    "summary": "La meilleure façon de souligner un mot fort n'est pas de monter le volume : c'est de le ralentir et de l'encadrer d'air.",
+    "body_markdown": "### L'erreur classique\nConfondre accentuation et volume sonore : crier sur chaque mot en gras fatigue la voix et agresse l'oreille.\n\n### Le bon réflexe\nPour donner du relief à un mot en `**emphase**`, disposez de trois leviers bien plus élégants : une **micro-pause juste avant**, un **léger ralentissement** sur ses syllabes, ou même une **baisse de volume** qui oblige la salle à tendre l'oreille.\n\n### Astuce d'écoute\nEnregistrez deux versions d'une même citation dans l'atelier **Déclamer** pour entendre immédiatement la différence.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["convaincre-sans-imposer", "le-pouvoir-du-silence"]
+  },
+  {
+    "slug": "decouper-une-phrase-longue",
+    "language": "fr",
+    "title": "Apprivoiser les phrases longues sans s'essouffler",
+    "pillar": "rythme_silences",
+    "summary": "Une longue période classique ne se lit pas d'une seule traite : elle se découpe en petits groupes de sens respirables.",
+    "body_markdown": "### L'erreur classique\nAccélérer dès qu'on voit une phrase de cinq lignes en espérant atteindre le point final avant de manquer d'air.\n\n### Le bon réflexe\nRepérez les points-virgules, les deux-points et les incises : ce sont vos **paliers de respiration**. Gardez l'intonation légèrement suspendue sur les pauses intermédiaires pour montrer que la phrase continue, et ne descendez la voix qu'au point final.\n\n### Exercice conseillé\nRalentissez le prompteur à **110 MPM** sur un texte de Victor Hugo pour apprivoiser le souffle long.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["victor-hugo-detruire-la-misere", "ia-oraison-pour-la-paix-fragile"]
+  },
+  {
+    "slug": "repondre-a-une-objection-avec-calme",
+    "language": "fr",
+    "title": "Désamorcer une objection en trois temps",
+    "pillar": "rhetorique",
+    "summary": "Face à une question difficile ou un désaccord, se précipiter pour se défendre braque l'interlocuteur : commencez par valider l'écoute.",
+    "body_markdown": "### L'erreur classique\nCouper la parole ou répondre « Non, pas du tout ! » sur la défensive.\n\n### La méthode en 3 temps\n1. **Silence et accueil** : respirez 2 secondes, puis dites « C'est une question importante » ou reformulez le souci exprimé.\n2. **Réponse factuelle** : un seul argument clair et un exemple vérifiable.\n3. **Ouverture** : reliez la réponse à l'objectif commun.\n\n### Pour s'entraîner\nTestez les **Simulations réelles** avec l'option *Objection surprise* activée.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["convaincre-sans-imposer", "ia-sauver-le-debat-democratique"]
+  },
+  {
+    "slug": "detendre-machoire-et-levres",
+    "language": "fr",
+    "title": "Détendre sa mâchoire en 30 secondes avant scène",
+    "pillar": "diction",
+    "summary": "Une mâchoire crispée étouffe le timbre et brouille les consonnes ; trois gestes discrets suffisent à libérer la voix.",
+    "body_markdown": "### L'erreur classique\nParler les dents presque serrées par timidité ou fatigue : la voix reste bloquée à l'arrière de la bouche.\n\n### Rituel express (30 secondes)\n1. **Bâillez largement** bouche fermée puis ouverte pour abaisser le larynx.\n2. **Massez doucement** les joues devant les oreilles.\n3. Enchaînez deux tours lents d'un virelangue en exagérant l'ouverture des voyelles **A – O – É – OU**.\n\n### Résultat\nVotre voix porte plus loin avec moitié moins d'effort dans la gorge.",
+    "read_minutes": 1,
+    "related_speech_slugs": ["oser-poser-sa-voix", "ia-le-droit-a-lerreur"]
+  },
+  {
+    "slug": "poser-sa-chute-finale",
+    "language": "fr",
+    "title": "Réussir sa conclusion sans dire « Voilà… »",
+    "pillar": "rythme_silences",
+    "summary": "La dernière phrase est celle que votre auditoire garde en mémoire : préparez-la comme une vraie note finale.",
+    "body_markdown": "### L'erreur classique\nTerminer un excellent exposé par un petit « Bon ben voilà, c'est tout ce que j'avais à dire » en baissant les yeux.\n\n### Le bon réflexe\n1. **Ralentissez franchement** sur la dernière phrase.\n2. Posez votre voix légèrement vers le bas sur le dernier mot.\n3. **Tenez 2 secondes de silence** en gardant le regard calme avant de dire sobrement « Merci ».\n\n### Astuce Studio\nDans **Mes discours**, ajoutez toujours `[silence]` après la dernière phrase pour vous rappeler de tenir la note finale.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["ia-merci-a-ceux-qui-transmettent", "ia-dernier-rempart-contre-lindifference"]
+  },
+  {
+    "slug": "varier-les-registres-de-voix",
+    "language": "fr",
+    "title": "Passer du récit intime à la conviction",
+    "pillar": "voix_souffle",
+    "summary": "Un discours vivant alterne moments proches et confidences, puis envolées plus amples : le contraste retient l'attention.",
+    "body_markdown": "### Pourquoi la monotonie endort\nMême avec de bonnes idées, un débit et un timbre identiques pendant trois minutes habituent l'oreille qui décroche.\n\n### Le bon réflexe\nLorsque vous racontez un souvenir précis, adoptez une **voix de conversation**, plus proche et naturelle. Quand vous formulez la leçon ou l'appel final, redressez le buste et élargissez légèrement le rythme.\n\n### Entraînement\nFiez-vous aux bandeaux `> [Ton : ...]` du téléprompteur : chacun marque un changement de couleur à assumer franchement.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["le-jour-ou-jai-rate-ma-premiere-scene", "ia-repartir-apres-lechec"]
+  },
+  {
+    "slug": "parler-en-visio-et-face-camera",
+    "language": "fr",
+    "title": "Garder de la présence en visio et face caméra",
+    "pillar": "posture_trac",
+    "summary": "L'écran absorbe environ 30 % de notre énergie naturelle : il faut légèrement clarifier le regard, le débit et l'articulation.",
+    "body_markdown": "### L'erreur classique\nRegarder les vignettes en bas de l'écran (ce qui donne l'impression de baisser les yeux) et parler trop vite sans pause.\n\n### Le bon réflexe\n1. Placez le texte **tout près de la caméra** (utilisez l'option *Colonne concentrée* du prompteur).\n2. Parlez un peu plus lentement qu'en présentiel (~120–130 MPM) pour compenser la compression audio.\n3. Souriez légèrement dès la première phrase : cela s'entend immédiatement dans le timbre de voix.",
+    "read_minutes": 2,
+    "related_speech_slugs": ["ia-reprendre-le-temps-aux-ecrans", "ia-diriger-sans-ecraser"]
+  },
+  {
+    "slug": "memoriser-sans-reciter-par-coeur",
+    "language": "fr",
+    "title": "Mémoriser les idées clés plutôt que chaque virgule",
+    "pillar": "rhetorique",
+    "summary": "Apprendre un texte mot à mot augmente le risque de trou de mémoire ; retenir sa colonne vertébrale libère le naturel.",
+    "body_markdown": "### L'erreur classique\nRelire dix fois son texte en entier jusqu'à paniquer dès qu'un mot manque.\n\n### La progression en 4 étapes d'Elokent\n1. **Guidé** : apprivoisez le rythme et les silences.\n2. **Épuré** : gardez uniquement les mots clés en or.\n3. **Scène** : lisez le texte nu avec votre propre cadence.\n4. **Mots-clés** : parlez en ne voyant que les débuts de phrases et les mots forts (appui long si besoin d'un coup d'œil).",
+    "read_minutes": 2,
+    "related_speech_slugs": ["ia-trouver-sa-place-au-travail", "ia-ecouter-avant-de-repondre"]
+  }
+]

@@ -32,7 +32,8 @@ final workedSlugsProvider = FutureProvider<Set<String>>((ref) async {
   return {
     for (final session in sessions)
       if (session.kind == SessionKind.exercise &&
-          session.status == SessionStatus.completed)
+          session.status == SessionStatus.completed &&
+          !session.sourceId.contains(':'))
         session.sourceId,
   };
 });
@@ -51,6 +52,7 @@ Future<void> markTwisterWorked(WidgetRef ref, TongueTwister twister) async {
           completedAt: now,
           localDate: now.toIso8601String().substring(0, 10),
           activeSeconds: 20,
+          skills: const [Skill.diction],
         ),
       );
   ref.invalidate(sessionsProvider);

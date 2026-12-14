@@ -85,14 +85,17 @@ class Speech {
     required this.level,
     required this.content,
     required this.license,
+    this.category = 'classique',
     this.titleFr,
     this.orator,
     this.date,
     this.place,
     this.themes = const [],
+    this.focusSkills = const [],
     this.licenseBasis,
     this.sourceLabel,
     this.fullTextUrl,
+    this.hasAudio = false,
     this.excerpt = false,
     int? recommendedWpm,
   }) : wpm = recommendedWpm ?? levelWpm[level]!;
@@ -107,17 +110,25 @@ class Speech {
   final String? place;
   final String context;
   final Level level;
+  final String category;
   final List<String> themes;
+  final List<String> focusSkills;
   final String content;
   final String license;
   final String? licenseBasis;
   final String? sourceLabel;
   final String? fullTextUrl;
+  final bool hasAudio;
   final bool excerpt;
   final int wpm;
 
   bool get isOriginalVersion => language != 'fr';
+  bool get isAi => category == 'ia';
   Era? get era => eraOfDate(date);
+
+  /// Compétences canoniques (`Skill`) travaillées par ce discours, déduites
+  /// de ses `focus_skills` éditoriaux.
+  late final List<Skill> skills = skillsForFocusTags(focusSkills);
 
   late final int words = EloquenceMarkupParser.countSpokenWords(content);
   late final int durationSeconds =
@@ -134,45 +145,134 @@ class Speech {
     place: json['place'] as String?,
     context: json['context'] as String,
     level: Level.values.byName(json['level'] as String),
+    category: json['category'] as String? ?? 'classique',
     themes: ((json['themes'] as List?) ?? const []).cast<String>(),
+    focusSkills: ((json['focus_skills'] as List?) ?? const []).cast<String>(),
     content: json['content'] as String,
     license: json['license'] as String,
     licenseBasis: json['license_basis'] as String?,
     sourceLabel: json['source_label'] as String?,
     fullTextUrl: json['full_text_url'] as String?,
+    hasAudio: json['audio'] as bool? ?? false,
     excerpt: json['excerpt'] as bool? ?? false,
     recommendedWpm: json['recommended_wpm'] as int?,
   );
+}
+
+/// Associe un tag éditorial de `focus_skills` à l'une des 6 compétences
+/// canoniques d'Elokent.
+Skill skillForFocusTag(String raw) {
+  final t = raw.toLowerCase();
+  if (t.contains('articulation') ||
+      t.contains('diction') ||
+      t.contains('précision') ||
+      t.contains('precision') ||
+      t.contains('clarté') ||
+      t.contains('clarte') ||
+      t.contains('consonne')) {
+    return Skill.diction;
+  }
+  if (t.contains('souffle') ||
+      t.contains('respiration') ||
+      t.contains('voix') ||
+      t.contains('vocal') ||
+      t.contains('ton') ||
+      t.contains('crescendo') ||
+      t.contains('intonation') ||
+      t.contains('projection') ||
+      t.contains('nuance') ||
+      t.contains('émotion') ||
+      t.contains('emotion') ||
+      t.contains('lyrisme') ||
+      t.contains('chaleur')) {
+    return Skill.voice;
+  }
+  if (t.contains('silence') ||
+      t.contains('pause') ||
+      t.contains('débit') ||
+      t.contains('debit') ||
+      t.contains('rythm') ||
+      t.contains('cadence') ||
+      t.contains('découper') ||
+      t.contains('decouper') ||
+      t.contains('chute')) {
+    return Skill.rhythm;
+  }
+  if (t.contains('improvis') || t.contains('spontan')) {
+    return Skill.improvisation;
+  }
+  if (t.contains('présence') ||
+      t.contains('presence') ||
+      t.contains('autorité') ||
+      t.contains('autorite') ||
+      t.contains('solenn') ||
+      t.contains('gravité') ||
+      t.contains('gravite') ||
+      t.contains('posture') ||
+      t.contains('regard') ||
+      t.contains('calme') ||
+      t.contains('sincér') ||
+      t.contains('fermeté') ||
+      t.contains('dignité')) {
+    return Skill.presence;
+  }
+  // Anaphore, gradation, antithèse, règle de trois, storytelling, plaidoyer…
+  return Skill.rhetoric;
+}
+
+/// Retourne les compétences uniques associées à une liste de `focus_skills`.
+List<Skill> skillsForFocusTags(Iterable<String> tags) {
+  final seen = <Skill>{};
+  final result = <Skill>[];
+  for (final tag in tags) {
+    final skill = skillForFocusTag(tag);
+    if (seen.add(skill)) result.add(skill);
+  }
+  return List.unmodifiable(result);
 }
 
 /// Critères du catalogue. Un critère nul ne filtre rien.
 class SpeechFilters {
   const SpeechFilters({
     this.language = SpeechLanguage.fr,
+    this.category,
     this.theme,
     this.era,
     this.region,
     this.role,
+    this.skill,
   });
 
   final SpeechLanguage language;
+  final String? category;
   final String? theme;
   final Era? era;
   final String? region;
   final String? role;
+  final Skill? skill;
 
-  int get activeCount =>
-      [theme, era, region, role].where((value) => value != null).length;
+  int get activeCount => [
+    category,
+    theme,
+    era,
+    region,
+    role,
+    skill,
+  ].where((value) => value != null).length;
 
   SpeechFilters withLanguage(SpeechLanguage value) => SpeechFilters(
     language: value,
+    category: category,
     theme: theme,
     era: era,
     region: region,
     role: role,
+    skill: skill,
   );
 
   /// Remplace un critère ; passer la valeur déjà active le retire.
+  SpeechFilters toggleCategory(String value) =>
+      _copy(category: () => category == value ? null : value);
   SpeechFilters toggleTheme(String value) =>
       _copy(theme: () => theme == value ? null : value);
   SpeechFilters toggleEra(Era value) =>
@@ -181,20 +281,26 @@ class SpeechFilters {
       _copy(region: () => region == value ? null : value);
   SpeechFilters toggleRole(String value) =>
       _copy(role: () => role == value ? null : value);
+  SpeechFilters toggleSkill(Skill value) =>
+      _copy(skill: () => skill == value ? null : value);
 
   SpeechFilters cleared() => SpeechFilters(language: language);
 
   SpeechFilters _copy({
+    String? Function()? category,
     String? Function()? theme,
     Era? Function()? era,
     String? Function()? region,
     String? Function()? role,
+    Skill? Function()? skill,
   }) => SpeechFilters(
     language: language,
+    category: category == null ? this.category : category(),
     theme: theme == null ? this.theme : theme(),
     era: era == null ? this.era : era(),
     region: region == null ? this.region : region(),
     role: role == null ? this.role : role(),
+    skill: skill == null ? this.skill : skill(),
   );
 }
 
@@ -205,6 +311,16 @@ class Catalog {
       _speechBySlug = {for (final speech in speeches) speech.slug: speech},
       _oratorBySlug = {for (final orator in orators) orator.slug: orator};
 
+  static const categories = [
+    'ia',
+    'manga',
+    'classique',
+    'plaidoyer',
+    'inspiration',
+    'storytelling',
+    'professionnel',
+    'esprit',
+  ];
   static const themes = [
     'liberté',
     'justice',
@@ -218,6 +334,12 @@ class Catalog {
     'abolition',
     'science et progrès',
     'humanité',
+    'écologie',
+    'leadership',
+    'travail et vocation',
+    'numérique et IA',
+    'résilience',
+    'liens et société',
   ];
   static const regions = ['Europe', 'Afrique', 'Amériques', 'Asie'];
   static const roles = [
@@ -241,10 +363,16 @@ class Catalog {
     if (language != SpeechLanguage.all && speech.language != language.name) {
       return false;
     }
+    if (filters.category != null && speech.category != filters.category) {
+      return false;
+    }
     if (filters.theme != null && !speech.themes.contains(filters.theme)) {
       return false;
     }
     if (filters.era != null && speech.era != filters.era) return false;
+    if (filters.skill != null && !speech.skills.contains(filters.skill)) {
+      return false;
+    }
     if (filters.region == null && filters.role == null) return true;
     final speaker = orator(speech.orator);
     if (filters.region != null && speaker?.region != filters.region) {

@@ -88,7 +88,9 @@ class _List extends ConsumerWidget {
           word: l10n.dictionHeadlineWord,
           end: l10n.dictionHeadlineEnd,
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
+        const _ActiveWorkshopsStrip(),
+        const SizedBox(height: 16),
         LevelPath(
           selected: level,
           onSelected: (value) =>
@@ -193,3 +195,87 @@ String twisterPosition(
   sameLevel.indexOf(twister) + 1,
   sameLevel.length,
 );
+
+/// Raccourcis vers les ateliers actifs (souffle, déclamation, improvisation, simulations).
+class _ActiveWorkshopsStrip extends StatelessWidget {
+  const _ActiveWorkshopsStrip();
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.elokentColors;
+    final theme = Theme.of(context);
+    final items = [
+      (
+        icon: Icons.air_rounded,
+        title: 'Souffle',
+        subtitle: '4-4-6 · 1 min',
+        color: palette.success,
+        route: '/practice/breathing',
+      ),
+      (
+        icon: Icons.format_quote_rounded,
+        title: 'Déclamer',
+        subtitle: '2 intentions',
+        color: palette.brand,
+        route: '/practice/declaim',
+      ),
+      (
+        icon: Icons.bolt_rounded,
+        title: 'Improviser',
+        subtitle: 'Chrono 60 s',
+        color: palette.accent,
+        route: '/practice/improvisation',
+      ),
+      (
+        icon: Icons.theater_comedy_rounded,
+        title: 'Simuler',
+        subtitle: 'Cas réels',
+        color: palette.warning,
+        route: '/practice/simulations',
+      ),
+    ];
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
+      child: Row(
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) const SizedBox(width: 8),
+            SizedBox(
+              width: 112,
+              child: ElokentSurfaceCard(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 10,
+                ),
+                borderRadius: 16,
+                onTap: () => context.push(items[i].route),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(items[i].icon, size: 18, color: items[i].color),
+                    const SizedBox(height: 6),
+                    Text(
+                      items[i].title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    Text(
+                      items[i].subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

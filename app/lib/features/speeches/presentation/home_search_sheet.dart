@@ -68,6 +68,7 @@ class _HomeSearchSheetState extends State<_HomeSearchSheet> {
                     (s.titleFr != null &&
                         foldForSearch(s.titleFr!).contains(folded)) ||
                     foldForSearch(s.author).contains(folded) ||
+                    foldForSearch(s.category).contains(folded) ||
                     s.themes.any((t) => foldForSearch(t).contains(folded)),
               )
               .take(15)

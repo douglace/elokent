@@ -27,6 +27,8 @@ VALID_CATEGORIES = {
     "classique",
     "professionnel",
     "esprit",
+    "ia",
+    "manga",
 }
 VALID_PILLARS = {
     "voix_souffle",
@@ -50,6 +52,8 @@ VALID_THEMES = {
     "liberté", "justice", "paix", "égalité", "éducation", "indépendance",
     "courage", "démocratie", "droits des femmes", "abolition",
     "science et progrès", "humanité",
+    "écologie", "leadership", "travail et vocation",
+    "numérique et IA", "résilience", "liens et société",
 }
 VALID_REGIONS = {"Europe", "Afrique", "Amériques", "Asie", "Océanie"}
 VALID_ROLES = {

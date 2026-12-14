@@ -20,6 +20,9 @@ FILES = (
     "orators.json",
     "fr/speeches.json",
     "fr/tongue_twisters.json",
+    "fr/tips.json",
+    "fr/quotes.json",
+    "fr/exercises.json",
     "en/speeches.json",
 )
 

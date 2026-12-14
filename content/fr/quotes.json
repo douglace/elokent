@@ -62,5 +62,101 @@
     "author": "Victor Hugo",
     "theme": "Leadership",
     "default_tone": "Ample et déterminé"
+  },
+  {
+    "slug": "jaures-le-courage-cest-de-chercher-la-verite",
+    "language": "fr",
+    "text": "Le courage, c'est de chercher la vérité et de la dire.",
+    "author": "Jean Jaurès",
+    "theme": "Courage",
+    "default_tone": "Ferme et lumineux"
+  },
+  {
+    "slug": "voltaire-le-secret-dennuyer",
+    "language": "fr",
+    "text": "Le secret d'ennuyer est celui de tout dire.",
+    "author": "Voltaire",
+    "theme": "Concision",
+    "default_tone": "Malicieux et vif"
+  },
+  {
+    "slug": "montesquieu-pour-faire-de-grandes-choses",
+    "language": "fr",
+    "text": "Pour faire de grandes choses, il ne faut pas être un si grand génie ; il ne faut pas être au-dessus des hommes, il faut être avec eux.",
+    "author": "Montesquieu",
+    "theme": "Leadership",
+    "default_tone": "Chaleureux et sincère"
+  },
+  {
+    "slug": "pascal-la-vraie-eloquence",
+    "language": "fr",
+    "text": "La vraie éloquence se moque de l'éloquence.",
+    "author": "Blaise Pascal",
+    "theme": "Parole & Clarté",
+    "default_tone": "Ironique et posé"
+  },
+  {
+    "slug": "curie-dans-la-vie-rien-nest-a-craindre",
+    "language": "fr",
+    "text": "Dans la vie, rien n'est à craindre, tout est à comprendre.",
+    "author": "Marie Curie (attribué)",
+    "theme": "Sagesse",
+    "default_tone": "Calme et assuré"
+  },
+  {
+    "slug": "epictete-nous-avons-deux-oreilles",
+    "language": "fr",
+    "text": "La nature nous a donné deux oreilles et une seule bouche afin que nous écoutions deux fois plus que nous ne parlons.",
+    "author": "Épictète (attribué)",
+    "theme": "Écoute & Présence",
+    "default_tone": "Complice et posé"
+  },
+  {
+    "slug": "vauvenargues-la-clarte-orne",
+    "language": "fr",
+    "text": "La clarté orne les pensées profondes.",
+    "author": "Luc de Clapiers, marquis de Vauvenargues",
+    "theme": "Parole & Clarté",
+    "default_tone": "Limpide et grave"
+  },
+  {
+    "slug": "danton-de-laudace",
+    "language": "fr",
+    "text": "De l'audace, encore de l'audace, toujours de l'audace !",
+    "author": "Georges Danton",
+    "theme": "Courage",
+    "default_tone": "Solennel et en crescendo"
+  },
+  {
+    "slug": "sand-la-simplicite",
+    "language": "fr",
+    "text": "La simplicité est la chose la plus difficile à obtenir en ce monde : c'est la dernière limite de l'expérience.",
+    "author": "George Sand",
+    "theme": "Esprit & Nuance",
+    "default_tone": "Doux et réfléchi"
+  },
+  {
+    "slug": "pasteur-le-hasard-ne-favorise",
+    "language": "fr",
+    "text": "Dans les champs de l'observation, le hasard ne favorise que les esprits préparés.",
+    "author": "Louis Pasteur",
+    "theme": "Persévérance",
+    "default_tone": "Posé et convaincant"
+  },
+  {
+    "slug": "la-rochefoucauld-la-veritable-eloquence",
+    "language": "fr",
+    "text": "La véritable éloquence consiste à dire tout ce qu'il faut, et à ne dire que ce qu'il faut.",
+    "author": "François de La Rochefoucauld",
+    "theme": "Concision",
+    "default_tone": "Précis et mesuré"
+  },
+  {
+    "slug": "quintilien-lorateur",
+    "language": "fr",
+    "text": "C'est le cœur qui rend éloquent.",
+    "author": "Quintilien",
+    "theme": "Écoute & Présence",
+    "default_tone": "Intime et vibrant"
   }
 ]

@@ -448,6 +448,12 @@ abstract class AppLocalizations {
   /// **'Filtrer les discours'**
   String get filtersTitle;
 
+  /// No description provided for @filtersCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get filtersCategory;
+
   /// No description provided for @filtersTheme.
   ///
   /// In fr, this message translates to:
@@ -633,6 +639,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ses discours'**
   String get oratorSpeechesTitle;
+
+  /// No description provided for @categoryIa.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA'**
+  String get categoryIa;
+
+  /// No description provided for @categoryClassique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classique'**
+  String get categoryClassique;
+
+  /// No description provided for @categoryPlaidoyer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plaidoyer'**
+  String get categoryPlaidoyer;
+
+  /// No description provided for @categoryInspiration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inspiration'**
+  String get categoryInspiration;
+
+  /// No description provided for @categoryStorytelling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récit'**
+  String get categoryStorytelling;
+
+  /// No description provided for @categoryProfessionnel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Professionnel'**
+  String get categoryProfessionnel;
+
+  /// No description provided for @categoryEsprit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Éloquence'**
+  String get categoryEsprit;
+
+  /// No description provided for @speechesQuickAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discours IA'**
+  String get speechesQuickAi;
+
+  /// No description provided for @speechAiBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA'**
+  String get speechAiBadge;
+
+  /// No description provided for @speechAiLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie IA · Discours complet'**
+  String get speechAiLong;
+
+  /// No description provided for @speechComplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discours complet'**
+  String get speechComplete;
 
   /// No description provided for @speechVoBadge.
   ///

@@ -46,7 +46,7 @@ Un tableau JSON d'objets respectant les champs suivants :
 | `author` | `string` | Oui | Auteur ou `"Elokent (Original)"` |
 | `context` | `string` | Oui | Contexte historique ou objectif pédagogique (1 à 3 phrases) |
 | `level` | `enum` | Oui | `"beginner"` \| `"intermediate"` \| `"advanced"` \| `"expert"` |
-| `category` | `enum` | Oui | `"inspiration"` \| `"plaidoyer"` \| `"storytelling"` \| `"classique"` \| `"professionnel"` \| `"esprit"` |
+| `category` | `enum` | Oui | `"inspiration"` \| `"plaidoyer"` \| `"storytelling"` \| `"classique"` \| `"professionnel"` \| `"esprit"` \| `"ia"` |
 | `content` | `string` | Oui | Texte du discours avec balises d'éloquence optionnelles |
 | `focus_skills` | `string[]` | Oui | 1 à 4 compétences travaillées (ex. `["Silences", "Anaphore"]`) |
 | `license` | `string` | Oui | `"Public Domain"` ou `"CC BY-SA 4.0"` |
@@ -55,7 +55,7 @@ Un tableau JSON d'objets respectant les champs suivants :
 | `orator` | `string` | Non* | Slug d'un orateur de `content/orators.json` |
 | `date` | `string` | Non | Date du discours : `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`. L'époque affichée se calcule à partir d'elle |
 | `place` | `string` | Non | Lieu et assemblée (ex. `"Paris, Assemblée nationale législative"`) |
-| `themes` | `string[]` | Non | 1 à 3 thèmes parmi : `liberté`, `justice`, `paix`, `égalité`, `éducation`, `indépendance`, `courage`, `démocratie`, `droits des femmes`, `abolition`, `science et progrès`, `humanité` |
+| `themes` | `string[]` | Non | 1 à 3 thèmes parmi : `liberté`, `justice`, `paix`, `égalité`, `éducation`, `indépendance`, `courage`, `démocratie`, `droits des femmes`, `abolition`, `science et progrès`, `humanité`, `écologie`, `leadership`, `travail et vocation`, `numérique et IA`, `résilience`, `liens et société` |
 | `license_basis` | `string` | Non* | Pourquoi le texte est libre (ex. `"Auteur mort en 1885"`) |
 | `source_label` | `string` | Non | Nom de la source (ex. `"Wikisource"`) |
 | `source_url` | `string` | Non* | Page d'où le texte a été copié |

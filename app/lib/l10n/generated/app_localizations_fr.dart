@@ -202,6 +202,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get filtersTitle => 'Filtrer les discours';
 
   @override
+  String get filtersCategory => 'Catégorie';
+
+  @override
   String get filtersTheme => 'Thème';
 
   @override
@@ -306,6 +309,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get oratorSpeechesTitle => 'Ses discours';
+
+  @override
+  String get categoryIa => 'IA';
+
+  @override
+  String get categoryClassique => 'Classique';
+
+  @override
+  String get categoryPlaidoyer => 'Plaidoyer';
+
+  @override
+  String get categoryInspiration => 'Inspiration';
+
+  @override
+  String get categoryStorytelling => 'Récit';
+
+  @override
+  String get categoryProfessionnel => 'Professionnel';
+
+  @override
+  String get categoryEsprit => 'Éloquence';
+
+  @override
+  String get speechesQuickAi => 'Discours IA';
+
+  @override
+  String get speechAiBadge => 'IA';
+
+  @override
+  String get speechAiLong => 'Catégorie IA · Discours complet';
+
+  @override
+  String get speechComplete => 'Discours complet';
 
   @override
   String get speechVoBadge => 'VO';

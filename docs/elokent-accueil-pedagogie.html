@@ -1,0 +1,2845 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elokent — Maquette Accueil Pédagogie-first</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       Tokens officiels Elokent (docs/CHARTE_GRAPHIQUE.md & elokent_theme.dart)
+       ========================================================================= */
+    :root {
+      --brand: #1679D5;
+      --brand-strong: #0752A4;
+      --brand-shadow: #043975;
+      --brand-soft: #E1F2FF;
+      --brand-soft-2: #EEF7FF;
+      --accent: #FF9855;
+      --accent-soft: #FFF1E6;
+      --accent-ink: #8E440C;
+      --bg: #F6FAFD;
+      --bg-grad-top: #E6F2FF;
+      --bg-grad-mid: #F3F8FF;
+      --surface: #FFFFFF;
+      --surface-muted: #F0F5FA;
+      --text: #172B40;
+      --text-secondary: #536779;
+      --border: #D8E5EF;
+      --success: #16835F;
+      --success-soft: #E3F6EE;
+      --warning: #A65B0B;
+      --warning-soft: #FFF4E5;
+      --error: #B83442;
+      --primary-btn-bg: #0752A4;
+      --primary-btn-shadow: #043975;
+      --card-shadow: 0 10px 28px rgba(22, 121, 213, 0.08), 0 2px 6px rgba(23, 43, 64, 0.04);
+      --nav-shadow: 0 12px 28px rgba(23, 43, 64, 0.16);
+      --sheet-backdrop: rgba(17, 31, 45, 0.48);
+
+      /* Studio outer shell */
+      --studio-bg: #EAF2FA;
+      --studio-surface: rgba(255, 255, 255, 0.88);
+      --studio-border: #D2E1EE;
+      --bezel: #102031;
+
+      --font-display: 'Fredoka', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+      --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --brand: #64B5FF;
+      --brand-strong: #1679D5;
+      --brand-shadow: #0B4E8F;
+      --brand-soft: #203D58;
+      --brand-soft-2: #193148;
+      --accent: #FF9855;
+      --accent-soft: #3B2B22;
+      --accent-ink: #FFC294;
+      --bg: #111F2D;
+      --bg-grad-top: #15283C;
+      --bg-grad-mid: #111F2D;
+      --surface: #1B2B3C;
+      --surface-muted: #162433;
+      --text: #F4F8FF;
+      --text-secondary: #B6C6D8;
+      --border: #354B61;
+      --success: #62D5A7;
+      --success-soft: #163830;
+      --warning: #FFB86D;
+      --warning-soft: #3A2C1D;
+      --error: #FF8E98;
+      /* Contraste >= 4.5:1 avec texte blanc (cf. .interface-design/system.md) */
+      --primary-btn-bg: #0752A4;
+      --primary-btn-shadow: #032B59;
+      --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      --nav-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+      --sheet-backdrop: rgba(5, 11, 18, 0.68);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      color: #172B40;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(22, 121, 213, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 152, 85, 0.11), transparent 34%),
+        var(--studio-bg);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      color: inherit;
+    }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 3px;
+    }
+
+    /* =========================================================================
+       Barre supérieure de présentation (hors téléphone)
+       ========================================================================= */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--studio-surface);
+      border-bottom: 1px solid var(--studio-border);
+      padding: 10px 20px;
+    }
+    .studio-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .studio-brand svg { width: 32px; height: 32px; flex-shrink: 0; }
+    .studio-brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      color: #0752A4;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .studio-brand-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #536779;
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid var(--studio-border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: 0 2px 8px rgba(23, 43, 64, 0.05);
+    }
+    .ctrl-btn {
+      font-size: 12px;
+      font-weight: 800;
+      color: #536779;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 180ms var(--ease), color 180ms var(--ease);
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { color: #0752A4; }
+    .ctrl-btn.active {
+      background: #0752A4;
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       Grille de présentation : Téléphone interactif + Panneau explicatif UX
+       ========================================================================= */
+    .stage {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 20px 48px;
+      display: grid;
+      grid-template-columns: minmax(320px, auto) minmax(300px, 420px);
+      justify-content: center;
+      align-items: start;
+      gap: 36px;
+    }
+
+    /* Cadre téléphone */
+    .device-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .device-frame {
+      width: 390px;
+      height: 824px;
+      border-radius: 44px;
+      padding: 10px;
+      background: linear-gradient(155deg, #1E3348 0%, #0E1B28 100%);
+      box-shadow:
+        0 30px 70px rgba(16, 32, 49, 0.28),
+        0 6px 18px rgba(16, 32, 49, 0.16),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+      position: relative;
+      transition: width 260ms var(--ease), height 260ms var(--ease);
+    }
+    .device-frame.narrow {
+      width: 336px; /* 320px inner viewport + 16px frame */
+      padding: 8px;
+      border-radius: 36px;
+      height: 740px;
+    }
+
+    .app-viewport {
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-mid) 34%, var(--bg) 100%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      transition: background 220ms var(--ease), color 220ms var(--ease);
+    }
+    .device-frame.narrow .app-viewport { border-radius: 28px; }
+
+    /* Barre d'état mobile */
+    .status-bar {
+      flex-shrink: 0;
+      height: 38px;
+      padding: 10px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      position: relative;
+      z-index: 5;
+    }
+    .status-notch {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 22px;
+      border-radius: 999px;
+      background: #0D1824;
+    }
+    .device-frame.narrow .status-notch { width: 72px; height: 18px; }
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      opacity: 0.88;
+    }
+
+    /* Zone scrollable de l'application */
+    .app-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 10px 18px 104px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .device-frame.narrow .app-scroll { padding: 8px 14px 98px; }
+    .app-scroll::-webkit-scrollbar { width: 4px; }
+    .app-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+    /* =========================================================================
+       1. En-tête de l'app (Logo Élo + Régularité + Actions)
+       ========================================================================= */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .elo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: var(--brand-soft);
+      border: 1px solid rgba(22, 121, 213, 0.22);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(22, 121, 213, 0.12);
+    }
+    .elo-badge svg { width: 29px; height: 29px; }
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--brand-strong);
+    }
+    [data-theme="dark"] .brand-wordmark { color: var(--text); }
+    .brand-tagline {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 152, 85, 0.35);
+      white-space: nowrap;
+    }
+    .streak-pill svg { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; }
+    .icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      transition: transform 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .icon-circle:hover { border-color: var(--brand); transform: translateY(-1px); }
+    .icon-circle svg { width: 18px; height: 18px; }
+
+    /* =========================================================================
+       2. Carte Position & Évolution ("Où tu te trouves")
+       ========================================================================= */
+    .position-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+    }
+    .pos-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .level-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+    .level-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+    .pos-step-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .pos-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .pos-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--text);
+    }
+    .pos-wpm {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Barre d'évolution avec jalon d'arrivée */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand) 0%, #3FA0F7 100%);
+      transition: width 420ms var(--ease);
+    }
+    .milestone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .milestone-pill { color: var(--brand); }
+    .milestone-pill.done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .pos-next-unlock {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+    .pos-next-unlock strong { color: var(--text); }
+    .pos-next-unlock svg { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; }
+
+    /* =========================================================================
+       3. Carte Hero "Ta prochaine leçon" (Priorité n°1 Above the fold)
+       ========================================================================= */
+    .next-hero {
+      position: relative;
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 18px;
+      background:
+        radial-gradient(circle at 92% 14%, rgba(22, 121, 213, 0.16), transparent 54%),
+        linear-gradient(145deg, var(--brand-soft) 0%, var(--surface) 64%);
+      border: 1.5px solid rgba(22, 121, 213, 0.28);
+      box-shadow: 0 14px 32px rgba(7, 82, 164, 0.12);
+      overflow: hidden;
+    }
+    [data-theme="dark"] .next-hero {
+      background:
+        radial-gradient(circle at 92% 14%, rgba(100, 181, 255, 0.18), transparent 54%),
+        linear-gradient(145deg, #1E3852 0%, var(--surface) 70%);
+      border-color: rgba(100, 181, 255, 0.32);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34);
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-strong);
+    }
+    [data-theme="dark"] .hero-eyebrow { color: var(--brand); }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .type-badge svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .type-badge.diction {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+    .type-badge.speech {
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+    }
+    [data-theme="dark"] .type-badge.speech { color: var(--brand); }
+    .type-badge.breath {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .type-badge.milestone {
+      background: linear-gradient(90deg, #0752A4, #1679D5);
+      color: #FFFFFF;
+    }
+
+    .hero-body {
+      display: grid;
+      grid-template-columns: 1fr 72px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 13px;
+    }
+    .device-frame.narrow .hero-body {
+      grid-template-columns: 1fr 56px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.18;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .device-frame.narrow .hero-eyebrow { font-size: 10px; letter-spacing: 0.04em; }
+    .device-frame.narrow .hero-title { font-size: 19px; }
+    .hero-desc {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .hero-mascot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .hero-mascot svg {
+      width: 68px;
+      height: 68px;
+      filter: drop-shadow(0 6px 10px rgba(7, 82, 164, 0.16));
+      transition: transform 280ms var(--ease);
+    }
+    .device-frame.narrow .hero-mascot svg { width: 54px; height: 54px; }
+    .hero-mascot.celebrate svg { animation: eloBounce 450ms var(--ease); }
+
+    @keyframes eloBounce {
+      0% { transform: scale(1) translateY(0); }
+      40% { transform: scale(1.1) translateY(-7px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* Bouton primaire officiel Elokent (relief inférieur 3px) */
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--primary-btn-bg);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 3px 0 var(--primary-btn-shadow);
+      transition: transform 120ms var(--ease), box-shadow 120ms var(--ease), filter 160ms var(--ease);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--primary-btn-shadow);
+    }
+    .btn-primary svg { width: 18px; height: 18px; }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: transparent;
+      border: 1.5px solid var(--brand-strong);
+      color: var(--brand-strong);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 160ms var(--ease);
+    }
+    [data-theme="dark"] .btn-secondary {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .btn-secondary:hover { background: var(--brand-soft); }
+
+    /* =========================================================================
+       4. Section Parcours évolutif entrelacé (Diction + Discours)
+       ========================================================================= */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 18px 0 10px;
+    }
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text);
+    }
+    .section-title svg { width: 19px; height: 19px; color: var(--brand); flex-shrink: 0; }
+    .section-link {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+    .section-link:hover { background: var(--brand-soft); }
+
+    /* Sélecteur horizontal des 4 paliers évolutifs */
+    .level-ladder {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .ladder-step {
+      padding: 8px 6px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      text-align: center;
+      transition: border-color 180ms var(--ease), background 180ms var(--ease), transform 150ms var(--ease);
+      position: relative;
+    }
+    .ladder-step:hover { transform: translateY(-1px); }
+    .ladder-step.viewing {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .ladder-step.completed {
+      border-color: rgba(22, 131, 95, 0.35);
+    }
+    .ladder-step.locked {
+      opacity: 0.78;
+      background: var(--surface-muted);
+    }
+    .ladder-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ladder-step.completed .ladder-num { color: var(--success); }
+    .ladder-step.viewing .ladder-num { color: var(--brand-strong); }
+    [data-theme="dark"] .ladder-step.viewing .ladder-num { color: var(--brand); }
+    .ladder-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Bannière d'en-tête du palier consulté */
+    .chapter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .chapter-banner-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 2px;
+      color: var(--text);
+    }
+    .chapter-banner-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .chapter-state-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chapter-state-pill.active { background: var(--brand-soft); color: var(--brand-strong); }
+    [data-theme="dark"] .chapter-state-pill.active { color: var(--brand); }
+    .chapter-state-pill.done { background: var(--success-soft); color: var(--success); }
+    .chapter-state-pill.locked { background: var(--surface-muted); color: var(--text-secondary); border: 1px solid var(--border); }
+
+    /* Chemin vertical d'étapes entrelacées */
+    .path-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .path-item {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 10px;
+      position: relative;
+      padding-bottom: 11px;
+    }
+    .path-item:last-child { padding-bottom: 0; }
+
+    .path-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .path-node {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 2;
+      flex-shrink: 0;
+      transition: transform 200ms var(--ease), background 200ms var(--ease);
+    }
+    .path-node.done {
+      background: var(--success);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(22, 131, 95, 0.25);
+    }
+    [data-theme="dark"] .path-node.done { color: #0E261E; }
+    .path-node.current {
+      background: var(--primary-btn-bg);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 5px var(--brand-soft), 0 4px 12px rgba(7, 82, 164, 0.28);
+    }
+    .path-node.upcoming {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 2px solid var(--border);
+    }
+    .path-node.locked {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1.5px dashed var(--border);
+    }
+    .path-node svg { width: 16px; height: 16px; }
+
+    .path-connector {
+      width: 3px;
+      flex: 1;
+      min-height: 20px;
+      margin-top: 4px;
+      border-radius: 999px;
+      background: var(--border);
+    }
+    .path-connector.done { background: var(--success); }
+    .path-connector.current {
+      background: linear-gradient(180deg, var(--brand) 0%, var(--border) 100%);
+    }
+    .path-item:last-child .path-connector { display: none; }
+
+    .step-card {
+      text-align: left;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 13px;
+      transition: transform 160ms var(--ease), border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+    .step-card:hover {
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
+    .step-card.current {
+      border-color: var(--brand);
+      background: linear-gradient(180deg, var(--brand-soft-2) 0%, var(--surface) 100%);
+      box-shadow: 0 8px 20px rgba(22, 121, 213, 0.12);
+    }
+    .step-card.done {
+      border-color: rgba(22, 131, 95, 0.25);
+    }
+    .step-card.locked {
+      background: var(--surface-muted);
+      opacity: 0.85;
+    }
+    .step-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .step-status {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .step-status.done { color: var(--success); }
+    .step-status.current { color: var(--brand); }
+    .step-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+      margin: 0 0 3px;
+    }
+    .step-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Encart Défi de niveau (pour palier verrouillé ou passer au niveau suivant) */
+    .challenge-card {
+      border-radius: 20px;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface) 72%);
+      border: 1.5px solid rgba(255, 152, 85, 0.45);
+      margin-top: 4px;
+      margin-bottom: 6px;
+    }
+    .challenge-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 7px;
+    }
+    .challenge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #4A2104;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .challenge-icon svg { width: 18px; height: 18px; }
+    .challenge-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text);
+    }
+    .challenge-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--text-secondary);
+      margin: 0 0 11px;
+    }
+    .btn-challenge {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--brand-strong);
+      color: var(--brand-strong);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 160ms var(--ease), transform 140ms var(--ease);
+    }
+    [data-theme="dark"] .btn-challenge {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-challenge:hover { background: var(--brand-soft); transform: translateY(-1px); }
+
+    /* =========================================================================
+       5. Section Entraînement libre sur les discours (Débloqués & À débloquer)
+       ========================================================================= */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .filter-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 160ms var(--ease);
+    }
+    .filter-pill.active {
+      background: var(--primary-btn-bg);
+      border-color: var(--primary-btn-bg);
+      color: #FFFFFF;
+    }
+
+    .speech-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .speech-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: border-color 160ms var(--ease), transform 160ms var(--ease);
+    }
+    .speech-card:hover {
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
+    .speech-card.locked {
+      background: var(--surface-muted);
+      border-style: dashed;
+    }
+    .speech-card.locked:hover {
+      border-color: var(--accent);
+    }
+
+    .speech-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .speech-icon-box { color: var(--brand); }
+    .speech-icon-box.locked {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .speech-icon-box.studio {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+    .speech-icon-box svg { width: 20px; height: 20px; }
+
+    .speech-info { flex: 1; min-width: 0; }
+    .speech-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .speech-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.25;
+    }
+    .speech-card.locked .speech-title { color: var(--text); opacity: 0.9; }
+    .speech-author {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 0 0 7px;
+    }
+    .speech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .tag-mini {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+    }
+    .tag-mini.level-lock {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tag-mini.unlocked-new {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .unlock-teaser {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: var(--surface-muted);
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .unlock-teaser p {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+    .unlock-teaser strong { color: var(--text); }
+    .teaser-btn {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brand);
+      white-space: nowrap;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    /* =========================================================================
+       6. Barre de navigation flottante (ElokentFloatingNav)
+       ========================================================================= */
+    .floating-nav-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .floating-nav {
+      pointer-events: auto;
+      max-width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: var(--nav-shadow);
+    }
+    .nav-item {
+      height: 44px;
+      min-width: 46px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 800;
+      transition: background 200ms var(--ease), color 200ms var(--ease), padding 200ms var(--ease);
+    }
+    .device-frame.narrow .nav-item {
+      height: 42px;
+      min-width: 42px;
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+    .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .nav-item .nav-label { display: none; white-space: nowrap; }
+    .nav-item.active {
+      background: var(--primary-btn-bg);
+      color: #FFFFFF;
+      padding: 0 16px;
+    }
+    .device-frame.narrow .nav-item.active { padding: 0 13px; }
+    .nav-item.active .nav-label { display: inline; }
+
+    /* =========================================================================
+       Feuille modale interne au téléphone (Leçon / Défi de niveau / Célébration)
+       ========================================================================= */
+    .sheet-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--sheet-backdrop);
+      z-index: 30;
+      display: flex;
+      align-items: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease);
+    }
+    .sheet-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet {
+      width: 100%;
+      max-height: 82%;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 26px 26px 0 0;
+      padding: 12px 18px 24px;
+      border-top: 1px solid var(--border);
+      transform: translateY(24px);
+      transition: transform 240ms var(--ease);
+    }
+    .sheet-overlay.open .sheet { transform: translateY(0); }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 0 auto 14px;
+    }
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      margin: 4px 0 0;
+      line-height: 1.18;
+    }
+    .sheet-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-muted);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sheet-preview-box {
+      background: var(--brand-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin: 12px 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .sheet-preview-box .cue {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      font-size: 11px;
+      font-weight: 900;
+      margin: 0 2px;
+      vertical-align: 1px;
+    }
+    [data-theme="dark"] .sheet-preview-box .cue { color: var(--brand); }
+    .sheet-preview-box em {
+      font-style: normal;
+      color: var(--brand-strong);
+      font-weight: 900;
+    }
+    [data-theme="dark"] .sheet-preview-box em { color: var(--brand); }
+
+    .sheet-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .sheet-check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-muted);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sheet-check-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .sheet-check-num { color: var(--brand); }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Toast interne au téléphone */
+    .app-toast {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 48px;
+      z-index: 35;
+      background: #172B40;
+      color: #FFFFFF;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 26px rgba(17, 31, 45, 0.28);
+      transform: translateY(-16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 220ms var(--ease);
+    }
+    .app-toast.show { transform: translateY(0); opacity: 1; }
+    .app-toast svg { width: 17px; height: 17px; color: #FF9855; flex-shrink: 0; }
+
+    /* =========================================================================
+       Panneau latéral : Simulateur & Notes UX
+       ========================================================================= */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .panel-card {
+      background: #FFFFFF;
+      border: 1px solid var(--studio-border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 28px rgba(23, 43, 64, 0.06);
+    }
+    .panel-kicker {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1679D5;
+      margin-bottom: 4px;
+    }
+    .panel-card h2 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: #172B40;
+      line-height: 1.18;
+    }
+    .panel-card p {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #536779;
+    }
+
+    .sim-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sim-stat {
+      background: #F6FAFD;
+      border: 1px solid #D8E5EF;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .sim-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: #0752A4;
+      line-height: 1.1;
+    }
+    .sim-stat span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #536779;
+    }
+
+    .sim-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sim-btn-primary {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #0752A4;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 #043975;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 120ms var(--ease), box-shadow 120ms var(--ease);
+    }
+    .sim-btn-primary:active { transform: translateY(3px); box-shadow: 0 0 0 #043975; }
+    .sim-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sim-btn-ghost {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #F6FAFD;
+      border: 1.5px solid #D8E5EF;
+      color: #172B40;
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: border-color 150ms var(--ease), background 150ms var(--ease);
+    }
+    .sim-btn-ghost:hover { border-color: #1679D5; background: #E1F2FF; color: #0752A4; }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .notes-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #536779;
+    }
+    .notes-list strong { color: #172B40; display: block; margin-bottom: 1px; }
+    .note-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: #E1F2FF;
+      color: #0752A4;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    @media (max-width: 920px) {
+      .stage {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding-top: 18px;
+      }
+      .side-panel { width: 100%; max-width: 460px; }
+    }
+    @media (max-width: 430px) {
+      .studio-bar { padding: 8px 12px; }
+      .stage { padding: 12px 8px 36px; gap: 20px; }
+      .device-frame {
+        width: 100%;
+        max-width: 390px;
+        height: 780px;
+        border-radius: 30px;
+        padding: 6px;
+      }
+      .app-viewport { border-radius: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Définitions SVG réutilisables (Élo officiel issu de docs/elo-logo.svg) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <symbol id="elo" viewBox="0 0 160 160">
+        <path d="M39 37Q79 8 121 37Q147 55 144 91Q142 120 113 135Q81 150 47 132Q21 117 20 84Q20 55 39 37Z" fill="#1679D5" stroke="#0752A4" stroke-width="3"/>
+        <path d="M51 38Q32 14 23 31Q16 45 32 53M110 38Q130 14 139 31Q146 45 128 53" fill="#1679D5" stroke="#0752A4" stroke-width="3"/>
+        <ellipse cx="61" cy="77" rx="11" ry="15" fill="white"/>
+        <ellipse cx="100" cy="77" rx="11" ry="15" fill="white"/>
+        <circle cx="63" cy="79" r="5" fill="#26253b"/>
+        <circle cx="98" cy="79" r="5" fill="#26253b"/>
+        <path d="M63 105Q80 121 97 105" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="48" cy="99" rx="8" ry="4" fill="#FF9855"/>
+        <ellipse cx="113" cy="99" rx="8" ry="4" fill="#FF9855"/>
+        <path d="M32 131L24 148L52 141" fill="#1679D5" stroke="#0752A4" stroke-width="3" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="elo-happy" viewBox="0 0 160 160">
+        <use href="#elo"/>
+        <path d="M50 77q11-13 22 0M89 77q11-13 22 0" stroke="#1679d5" stroke-width="20" fill="none" stroke-linecap="round"/>
+        <path d="M51 77q10-10 20 0M90 77q10-10 20 0" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M34 19l4-10 4 10 10 4-10 4-4 10-4-10-10-4zM129 14l3-8 4 8 8 3-8 4-4 8-3-8-8-4z" fill="#FF9855"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Barre de contrôle de la maquette -->
+  <header class="studio-bar">
+    <div class="studio-bar-inner">
+      <div class="studio-brand">
+        <svg aria-hidden="true"><use href="#elo"/></svg>
+        <div>
+          <div class="studio-brand-title">elokent · Accueil Pédagogie-first</div>
+          <div class="studio-brand-sub">Maquette interactive HTML/CSS · Parcours évolutif, diction &amp; discours</div>
+        </div>
+      </div>
+
+      <div class="studio-controls" role="toolbar" aria-label="Options de prévisualisation">
+        <div class="control-group" aria-label="Scénario de progression">
+          <button class="ctrl-btn" data-preset="0">Débutant (J1)</button>
+          <button class="ctrl-btn active" data-preset="1">Intermédiaire</button>
+          <button class="ctrl-btn" data-preset="2">Avancé</button>
+          <button class="ctrl-btn" data-preset="3">Expert</button>
+        </div>
+        <div class="control-group" aria-label="Largeur d'écran">
+          <button class="ctrl-btn active" data-width="normal">390 px</button>
+          <button class="ctrl-btn" data-width="narrow">320 px</button>
+        </div>
+        <div class="control-group" aria-label="Thème de l'application">
+          <button class="ctrl-btn active" data-theme-btn="light">Clair</button>
+          <button class="ctrl-btn" data-theme-btn="dark">Sombre</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Téléphone interactif -->
+    <section class="device-column" aria-label="Aperçu interactif de l'application mobile">
+      <div class="device-frame" id="deviceFrame">
+        <div class="app-viewport" id="appViewport" data-theme="light">
+          <!-- Barre d'état -->
+          <div class="status-bar" aria-hidden="true">
+            <span>9:41</span>
+            <div class="status-notch"></div>
+            <div class="status-icons">
+              <span>5G</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <!-- Notification interne -->
+          <div class="app-toast" id="appToast" role="status" aria-live="polite">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.5L12 16.3 6.4 19.7 8 13.2 3 9l6.6-.8L12 2z"/></svg>
+            <span id="appToastText"></span>
+          </div>
+
+          <!-- Contenu scrollable de la page d'accueil -->
+          <div class="app-scroll" id="appScroll">
+            <!-- 1. En-tête compact -->
+            <div class="app-header">
+              <div class="brand-lockup">
+                <div class="elo-badge" aria-hidden="true">
+                  <svg><use href="#elo"/></svg>
+                </div>
+                <div style="min-width:0">
+                  <div class="brand-wordmark">elokent</div>
+                  <div class="brand-tagline">Parle. Ose. Progresse.</div>
+                </div>
+              </div>
+              <div class="header-actions">
+                <button class="streak-pill" id="streakBtn" title="Régularité cette semaine">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2.3c.4 3.2-1.9 5.2-3.5 7-.9 1-1.5 2.2-1.5 3.6 0 2.1 1.6 3.7 3.6 3.7 2.4 0 4.1-2 4.1-4.5 0-1.6-.6-3.1-1.6-4.4 2.8 1.2 4.9 4.2 4.9 7.6 0 4.1-3.3 7.2-7.5 7.2s-7.5-3.1-7.5-7.2c0-4.2 2.9-7.9 6.6-10.9.8-.7 1.8-1.4 2.4-2.1z"/></svg>
+                  <span id="streakLabel">3 j</span>
+                </button>
+                <button class="icon-circle" id="searchBtn" aria-label="Rechercher un discours ou un exercice">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Où tu te trouves (Position + Évolution) -->
+            <section class="position-card" aria-label="Ta position dans le parcours">
+              <div class="pos-top">
+                <span class="level-kicker">
+                  <span class="level-dot" aria-hidden="true"></span>
+                  <span id="posLevelTag">Niveau 2 · Intermédiaire</span>
+                </span>
+                <span class="pos-step-count" id="posStepCount">2 / 5 étapes</span>
+              </div>
+              <div class="pos-title-row">
+                <h1 class="pos-title" id="posTitle">Habiter ses silences</h1>
+                <span class="pos-wpm" id="posWpm">135 MPM</span>
+              </div>
+              <div class="progress-row">
+                <div class="progress-track" role="progressbar" id="posProgressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
+                  <div class="progress-fill" id="posProgressFill" style="width:40%"></div>
+                </div>
+                <span class="milestone-pill" id="posNextMilestone">Niv. 3</span>
+              </div>
+              <div class="pos-next-unlock" id="posUnlockNote">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 5.6L20 8.5l-4.4 3.8 1.4 5.9L12 15.1 7 18.2l1.4-5.9L4 8.5l5.8-.9L12 2z"/></svg>
+                <span>Plus que <strong>3 leçons</strong> pour débloquer le Niveau 3 et 17 discours avancés.</span>
+              </div>
+            </section>
+
+            <!-- 3. Ta prochaine leçon (Hero Action Unique) -->
+            <section class="next-hero" aria-label="Ta prochaine leçon">
+              <div class="hero-top-row">
+                <span class="hero-eyebrow" id="heroEyebrow">Prochaine leçon · Étape 3/5</span>
+                <span class="type-badge diction" id="heroTypeBadge">Diction</span>
+              </div>
+              <div class="hero-body">
+                <div>
+                  <h2 class="hero-title" id="heroTitle">« Je veux et j'exige d'exquises excuses. »</h2>
+                  <p class="hero-desc" id="heroDesc">Enchaînement J / X pour garder une articulation limpide avant ton prochain discours.</p>
+                  <div class="hero-meta" id="heroMeta"></div>
+                </div>
+                <div class="hero-mascot" id="heroMascot" aria-hidden="true">
+                  <svg><use href="#elo"/></svg>
+                </div>
+              </div>
+              <button class="btn-primary" id="heroLaunchBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+                <span id="heroLaunchLabel">Lancer la leçon</span>
+              </button>
+            </section>
+
+            <!-- 4. Parcours évolutif entrelacé -->
+            <section aria-label="Parcours évolutif">
+              <div class="section-head">
+                <h2 class="section-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+                  Ton parcours évolutif
+                </h2>
+                <span class="pos-step-count" id="globalProgressCount">7 / 20 leçons</span>
+              </div>
+
+              <!-- Échelle des 4 paliers -->
+              <div class="level-ladder" id="levelLadder" role="tablist" aria-label="Niveaux du parcours"></div>
+
+              <!-- En-tête du chapitre affiché -->
+              <div class="chapter-banner" id="chapterBanner"></div>
+
+              <!-- Sentier vertical entrelacé Diction / Discours / Souffle -->
+              <div class="path-timeline" id="pathTimeline"></div>
+
+              <!-- Encart Défi de niveau (affiché sur palier verrouillé ou passage au palier suivant) -->
+              <div id="challengeContainer"></div>
+            </section>
+
+            <!-- 5. Entraînement libre sur les discours + Déblocage par niveau -->
+            <section aria-label="S'entraîner sur les discours">
+              <div class="section-head">
+                <h2 class="section-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  S'entraîner sur les discours
+                </h2>
+                <button class="section-link" id="openCatalogBtn">
+                  Catalogue
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
+
+              <div class="filter-pills" id="speechFilterPills" role="tablist" aria-label="Filtrer les discours"></div>
+              <div class="speech-list" id="speechList"></div>
+              <div id="unlockTeaserWrap"></div>
+            </section>
+          </div>
+
+          <!-- 6. Barre de navigation flottante (4 onglets validés) -->
+          <nav class="floating-nav-wrap" aria-label="Navigation principale">
+            <div class="floating-nav" id="floatingNav">
+              <button class="nav-item active" data-nav="parcours" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.6"/><path d="M8.6 19H17a3.2 3.2 0 0 0 0-6.4H7a3.2 3.2 0 0 1 0-6.4h8.4"/><circle cx="18" cy="6.2" r="2.6"/></svg>
+                <span class="nav-label">Parcours</span>
+              </button>
+              <button class="nav-item" data-nav="discours" aria-label="Discours">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span class="nav-label">Discours</span>
+              </button>
+              <button class="nav-item" data-nav="ateliers" aria-label="Ateliers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                <span class="nav-label">Ateliers</span>
+              </button>
+              <button class="nav-item" data-nav="progres" aria-label="Progrès">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+                <span class="nav-label">Progrès</span>
+              </button>
+            </div>
+          </nav>
+
+          <!-- Feuille modale interne (Leçon / Défi de niveau / Célébration) -->
+          <div class="sheet-overlay" id="sheetOverlay" aria-hidden="true">
+            <div class="sheet" id="sheetContent" role="dialog" aria-modal="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panneau latéral : Simulateur d'évolution & Repères UX -->
+    <aside class="side-panel" aria-label="Simulateur et notes de conception">
+      <div class="panel-card">
+        <div class="panel-kicker">Simulateur en direct</div>
+        <h2>Teste le parcours évolutif</h2>
+        <p>Avance dans les leçons ou réussis un défi de niveau pour observer la mise à jour immédiate de la position, l'alternance diction / discours et le déblocage des grands discours.</p>
+
+        <div class="sim-stats">
+          <div class="sim-stat">
+            <strong id="simLevelStat">Niv. 2</strong>
+            <span id="simLevelName">Intermédiaire</span>
+          </div>
+          <div class="sim-stat">
+            <strong id="simSpeechesStat">33 / 63</strong>
+            <span>Discours débloqués</span>
+          </div>
+        </div>
+
+        <div class="sim-buttons">
+          <button class="sim-btn-primary" id="simCompleteBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Simuler : terminer la leçon en cours
+          </button>
+          <div class="sim-btn-row">
+            <button class="sim-btn-ghost" id="simChallengeBtn">Défi niveau suivant</button>
+            <button class="sim-btn-ghost" id="simResetBtn">Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-kicker">Architecture UX validée</div>
+        <h2>Pourquoi cette page d'accueil ?</h2>
+        <ul class="notes-list">
+          <li>
+            <span class="note-num">1</span>
+            <div>
+              <strong>Position + Prochaine leçon dès l'ouverture</strong>
+              Sans scroller, l'utilisateur voit son palier, combien de leçons le séparent du niveau suivant et un bouton unique pour lancer sa prochaine séance.
+            </div>
+          </li>
+          <li>
+            <span class="note-num">2</span>
+            <div>
+              <strong>Parcours mixte Diction + Discours</strong>
+              Chaque palier alterne souffle, virelangues (<em>Les chaussettes…</em>, <em>Je veux et j'exige…</em>) et discours guidés jusqu'au grand discours jalon.
+            </div>
+          </li>
+          <li>
+            <span class="note-num">3</span>
+            <div>
+              <strong>Déblocage progressif + Défi de niveau</strong>
+              Les discours de niveau supérieur (ex. Victor Hugo, Olympe de Gouges, Jean Jaurès) se débloquent en avançant, mais un orateur à l'aise peut tenter un défi express pour franchir un palier.
+            </div>
+          </li>
+          <li>
+            <span class="note-num">4</span>
+            <div>
+              <strong>Entraînement libre toujours disponible</strong>
+              La section <em>S'entraîner sur les discours</em> reste accessible dès l'accueil (débloqués, à débloquer, Mon Studio) en plus de l'onglet dédié <em>Discours</em>.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    /* =========================================================================
+       Données pédagogiques réelles issues de content/fr/
+       ========================================================================= */
+    const LEVELS = [
+      {
+        index: 0,
+        short: 'Niv. 1',
+        name: 'Débutant',
+        title: 'Poser sa voix',
+        subtitle: 'Souffle calme, débit posé et fins de phrases nettes.',
+        wpm: '120 MPM',
+        totalSpeechesInLevel: 14,
+        unlockReward: 'Débloque le Niveau 2 · Intermédiaire et 19 nouveaux discours',
+        challengeDesc: 'Réussis un virelangue S/CH à cadence stable puis lis un extrait d\'« Oser poser sa voix » sans coupure de souffle.',
+        lessons: [
+          {
+            id: 'l1-1',
+            type: 'breath',
+            typeLabel: 'Souffle',
+            title: 'Calmer le trac (4-4-6)',
+            meta: 'Voix & souffle · 1 min',
+            desc: '5 cycles de respiration abdominale pour stabiliser ton timbre avant le premier mot.',
+            preview: 'Inspire doucement par le nez <span class="cue">4 s</span> · Retiens sans tension <span class="cue">4 s</span> · Expire en filet régulier <span class="cue">6 s</span>.',
+            skills: ['Souffle', '1 min']
+          },
+          {
+            id: 'l1-2',
+            type: 'diction',
+            typeLabel: 'Diction',
+            title: 'Les chaussettes de l\'archiduchesse',
+            meta: 'Sons S / CH · Articulation · 2 min',
+            desc: 'Ouvre franchement les lèvres sur chaque « ch », puis accélère légèrement au troisième tour.',
+            preview: '« Les <em>chau</em>-ssettes de l\'ar-<em>chi</em>-du-<em>chesse</em> sont-elles <em>sè</em>-ches, ar-<em>chi</em>-sèches ? »',
+            skills: ['Sons S / CH', '2 min']
+          },
+          {
+            id: 'l1-3',
+            type: 'speech',
+            typeLabel: 'Discours',
+            title: 'Oser poser sa voix',
+            meta: 'Elokent (Original) · Débit posé · 3 min',
+            desc: 'Premier discours guidé au prompteur pour ralentir et laisser vivre tes pauses.',
+            preview: '<span class="cue">Respire</span> Avant même le premier mot, <span class="cue">Pause</span> il y a le <em>silence</em>. <span class="cue">Silence</span> Quand vous ralentissez, vos idées existent.',
+            skills: ['Débit posé', '3 min']
+          },
+          {
+            id: 'l1-4',
+            type: 'diction',
+            typeLabel: 'Diction',
+            title: 'Ton thé t\'a-t-il ôté ta toux ?',
+            meta: 'Consonne T · Précision · 2 min',
+            desc: 'Le bout de la langue tape juste derrière les dents du haut, net et léger.',
+            preview: '« <em>Ton</em> <em>thé</em> <em>t\'a-t-il</em> ô-<em>té</em> <em>ta</em> <em>toux</em> ? » — 3 répétitions en gardant la mâchoire souple.',
+            skills: ['Consonne T', '2 min']
+          },
+          {
+            id: 'l1-5',
+            type: 'milestone',
+            typeLabel: 'Discours jalon',
+            title: 'Se présenter avec clarté',
+            meta: 'Elokent · Règle de trois · 3 min · Passe au Niv. 2',
+            desc: 'Discours palier : structure ta présentation autour de trois mots forts et valide le Niveau 1.',
+            preview: 'Je pourrais résumer cela en <em>trois mots</em> : <span class="cue">Pause</span> <em>apprendre</em>, <em>construire</em> et <em>transmettre</em>. <span class="cue">Silence</span>',
+            skills: ['Règle de trois', 'Jalon Niv. 2']
+          }
+        ]
+      },
+      {
+        index: 1,
+        short: 'Niv. 2',
+        name: 'Intermédiaire',
+        title: 'Habiter ses silences',
+        subtitle: 'Apprivoiser les blancs, varier les tons et captiver par le récit.',
+        wpm: '135 MPM',
+        totalSpeechesInLevel: 19,
+        unlockReward: 'Débloque le Niveau 3 · Avancé et 17 discours d\'argumentation',
+        challengeDesc: 'Réussis le virelangue « Si six scies… » + déclame 45 s de « Le pouvoir du silence » en marquant deux vrais silences.',
+        lessons: [
+          {
+            id: 'l2-1',
+            type: 'diction',
+            typeLabel: 'Diction',
+            title: 'Un chasseur sachant chasser',
+            meta: 'Sons CH / S · Rythme · 2 min',
+            desc: 'Échauffement rapide pour dissocier les chuintantes sans précipiter la fin de phrase.',
+            preview: '« Un <em>cha</em>-sseur <em>sa</em>-chant <em>cha</em>-sser sait <em>cha</em>-sser sans son <em>chien</em>. »',
+            skills: ['CH / S', '2 min']
+          },
+          {
+            id: 'l2-2',
+            type: 'speech',
+            typeLabel: 'Discours',
+            title: 'Le pouvoir du silence',
+            meta: 'Elokent (Original) · Silences · 4 min',
+            desc: 'Remplace les « euh » par des pauses assumées qui donnent du relief à tes idées.',
+            preview: 'En musique, le silence n\'est pas l\'absence de son : <span class="cue">Pause</span> c\'est ce qui donne son <em>relief</em> à la mélodie. <span class="cue">Silence</span>',
+            skills: ['Silences', '4 min']
+          },
+          {
+            id: 'l2-3',
+            type: 'diction',
+            typeLabel: 'Diction',
+            title: 'Je veux et j\'exige d\'exquises excuses',
+            meta: 'Sons J / X · Netteté · 2 min',
+            desc: 'Enchaînement vif pour garder une articulation précise même quand le débit accélère.',
+            preview: '« Je veux et j\'<em>exige</em> d\'<em>exquises</em> <em>excuses</em>. » — Détache bien chaque « ks » et « gz ».',
+            skills: ['Sons J / X', '2 min']
+          },
+          {
+            id: 'l2-4',
+            type: 'speech',
+            typeLabel: 'Discours',
+            title: 'La leçon d\'une voix qui tremble',
+            meta: 'Elokent · Storytelling · 4 min',
+            desc: 'Passe d\'un récit intime à une ouverture chaleureuse en jouant sur la couleur vocale.',
+            preview: '<span class="cue">Ton : intime</span> Alors j\'ai fait une chose simple : <span class="cue">Pause</span> j\'ai <em>posé</em> ma feuille. <span class="cue">Silence</span>',
+            skills: ['Storytelling', '4 min']
+          },
+          {
+            id: 'l2-5',
+            type: 'milestone',
+            typeLabel: 'Grand discours',
+            title: 'Pour le drapeau tricolore',
+            meta: 'Alphonse de Lamartine (1848) · Gradation · 4 min',
+            desc: 'Discours historique palier : maîtrise les questions oratoires et débloque le Niveau 3.',
+            preview: '<span class="cue">Respire</span> Un grand discours classique pour ancrer ta <em>gradation</em> et franchir le cap Avancé.',
+            skills: ['Gradation', 'Jalon Niv. 3']
+          }
+        ]
+      },
+      {
+        index: 2,
+        short: 'Niv. 3',
+        name: 'Avancé',
+        title: 'Convaincre & structurer',
+        subtitle: 'Consonnes explosives, antithèses et montée en puissance argumentative.',
+        wpm: '145 MPM',
+        totalSpeechesInLevel: 17,
+        unlockReward: 'Débloque le Niveau 4 · Expert (Victor Hugo, Olympe de Gouges…)',
+        challengeDesc: 'Réussis « Trois petites truites… » en 3 tours nets puis porte l\'anaphore de « Plaidoyer pour la curiosité » en mode minimal.',
+        lessons: [
+          {
+            id: 'l3-1',
+            type: 'diction',
+            typeLabel: 'Diction',
+            title: 'Trois petites truites non cuites',
+            meta: 'Consonnes T / R / P / K · 2 min',
+            desc: 'Consonnes explosives et cadence régulière pour soutenir une argumentation rapide.',
+            preview: '« <em>Trois</em> <em>petites</em> <em>truites</em> non cuites, <em>trois</em> <em>petites</em> <em>truites</em> crues. »',
+            skills: ['T / R / K', '2 min']
+          },
+          {
+            id: 'l3-2',
+            type: 'speech',
+            typeLabel: 'Discours',
+            title: 'Convaincre sans imposer',
+            meta: 'Elokent (Original) · Nuance · 4 min',
+            desc: 'Persuasion éthique : contraste clairement « parler fort » et « parler juste ».',
+            preview: 'Nous confondons souvent <em>parler fort</em> et <em>parler juste</em>. <span class="cue">Silence</span> L\'autorité naît de la <em>clarté</em>.',
+            skills: ['Nuance', '4 min']
+          },
+          {
+            id: 'l3-3',
+            type: 'diction',
+            typeLabel: 'Diction',
+            title: 'Le cricri de la crique crie son cri cru',
+            meta: 'Sons K / R · Agilité · 2 min',
+            desc: 'Détends la gorge et garde un timbre clair sur les attaques consonantiques serrées.',
+            preview: '« Le <em>cricri</em> de la <em>crique</em> <em>crie</em> son <em>cri</em> <em>cru</em> et <em>critique</em>. »',
+            skills: ['Sons K / R', '2 min']
+          },
+          {
+            id: 'l3-4',
+            type: 'speech',
+            typeLabel: 'Discours',
+            title: 'Plaidoyer pour la curiosité',
+            meta: 'Elokent · Anaphore & crescendo · 4 min',
+            desc: 'Installe une pulsation régulière sur les reprises « C\'est la curiosité… ».',
+            preview: '<em>C\'est la curiosité</em> qui pousse l\'enfant… <span class="cue">Pause</span> <em>C\'est la curiosité</em> qui pousse le chercheur…',
+            skills: ['Anaphore', '4 min']
+          },
+          {
+            id: 'l3-5',
+            type: 'milestone',
+            typeLabel: 'Grand discours',
+            title: 'Un jour viendra',
+            meta: 'Victor Hugo (1849) · Souffle long · 5 min',
+            desc: 'Discours palier : tiens les grandes périodes hugoliennes et accède au niveau Expert.',
+            preview: '<span class="cue">Ton : ample</span> Porte la vision de Victor Hugo jusqu\'au point final pour ouvrir le <em>Niveau Expert</em>.',
+            skills: ['Souffle long', 'Jalon Niv. 4']
+          }
+        ]
+      },
+      {
+        index: 3,
+        short: 'Niv. 4',
+        name: 'Expert',
+        title: 'Grand souffle oratoire',
+        subtitle: 'Périodes amples, solennité et chefs-d\'œuvre de l\'éloquence.',
+        wpm: '155 MPM',
+        totalSpeechesInLevel: 13,
+        unlockReward: 'Maîtrise complète du parcours Elokent (63 discours débloqués)',
+        challengeDesc: 'Réussis « Un généreux déjeuner… » puis déclame la péroraison de « Détruire la misère » en mode scène sans repères.',
+        lessons: [
+          {
+            id: 'l4-1',
+            type: 'diction',
+            typeLabel: 'Diction',
+            title: 'Un généreux déjeuner régénérerait…',
+            meta: 'Sons J / R · Haute précision · 3 min',
+            desc: 'Haute voltige articulatoire pour rester parfaitement intelligible sur un débit soutenu.',
+            preview: '« Un <em>généreux</em> <em>déjeuner</em> <em>régénérerait</em> des <em>généraux</em> <em>dégénérés</em>. »',
+            skills: ['J / R Expert', '3 min']
+          },
+          {
+            id: 'l4-2',
+            type: 'speech',
+            typeLabel: 'Grand discours',
+            title: 'Détruire la misère (Extrait)',
+            meta: 'Victor Hugo (1849) · Gradation · 5 min',
+            desc: 'Un sommet de souffle oratoire et d\'antithèses à l\'Assemblée nationale.',
+            preview: 'Je ne dis pas <em>diminuer</em>, <em>amoindrir</em>, <em>limiter</em> ; <span class="cue">Pause</span> je dis <em>détruire</em>. <span class="cue">Silence</span>',
+            skills: ['Gradation', '5 min']
+          },
+          {
+            id: 'l4-3',
+            type: 'diction',
+            typeLabel: 'Diction',
+            title: 'Gros gras grain d\'orge…',
+            meta: 'Groupes GR · Endurance · 2 min',
+            desc: 'Renforce la souplesse de la langue avant les longues périodes classiques.',
+            preview: '« <em>Gros gras grain</em> d\'orge, quand te dé-<em>gros-gras-grain</em>-d\'orgeras-tu ? »',
+            skills: ['Groupes GR', '2 min']
+          },
+          {
+            id: 'l4-4',
+            type: 'speech',
+            typeLabel: 'Grand discours',
+            title: 'Déclaration des droits de la femme',
+            meta: 'Olympe de Gouges (1791) · Projection · 5 min',
+            desc: 'Phrases longues, portée vocale ferme et adresse directe à l\'auditoire.',
+            preview: '<span class="cue">Ton : solennel</span> Soutiens la projection sans forcer la gorge sur toute l\'amplitude du préambule.',
+            skills: ['Projection', '5 min']
+          },
+          {
+            id: 'l4-5',
+            type: 'milestone',
+            typeLabel: 'Chef-d\'œuvre',
+            title: 'Discours à la jeunesse',
+            meta: 'Jean Jaurès (1903) · Anaphore · 6 min',
+            desc: 'Couronnement du parcours : maîtrise du souffle long, de l\'anaphore et de la chute.',
+            preview: '<span class="cue">Respire</span> L\'art suprême du rythme et de la conviction dans le discours d\'Albi de <em>Jean Jaurès</em>.',
+            skills: ['Maîtrise', '6 min']
+          }
+        ]
+      }
+    ];
+
+    // Sélection représentative des 63 discours FR pour l'entraînement libre
+    const SPEECH_LIBRARY = [
+      { id: 's1', level: 0, title: 'Oser poser sa voix', author: 'Elokent (Original)', duration: '3 min', skills: ['Débit posé', 'Respiration'], excerpt: 'Avant même le premier mot, il y a le silence.' },
+      { id: 's2', level: 0, title: 'Contre la peine de mort', author: 'Jean Jaurès (1908)', duration: '4 min', skills: ['Opposition', 'Articulation'], excerpt: 'Un plaidoyer net pour travailler les contrastes.' },
+      { id: 's3', level: 0, title: 'De l\'audace', author: 'Georges Danton (1792)', duration: '3 min', skills: ['Énergie vocale', 'Gradation'], excerpt: 'Pour vaincre les ennemis, il nous faut de l\'audace…' },
+      { id: 's4', level: 1, title: 'Le pouvoir du silence', author: 'Elokent (Original)', duration: '4 min', skills: ['Silences', 'Questions'], excerpt: 'Ne fuyez pas le silence. Habitez-le.' },
+      { id: 's5', level: 1, title: 'Pour le drapeau tricolore', author: 'Alphonse de Lamartine (1848)', duration: '4 min', skills: ['Gradation', 'Questions'], excerpt: 'Un grand moment d\'éloquence républicaine.' },
+      { id: 's6', level: 1, title: 'À la jeunesse', author: 'Émile Zola (1893)', duration: '4 min', skills: ['Apostrophe', 'Énergie'], excerpt: 'Adresse directe et vivante à toute une génération.' },
+      { id: 's7', level: 2, title: 'Plaidoyer pour la curiosité', author: 'Elokent (Original)', duration: '4 min', skills: ['Anaphore', 'Crescendo'], excerpt: 'Je viens aujourd\'hui défendre le droit de ne pas savoir.' },
+      { id: 's8', level: 2, title: 'Un jour viendra', author: 'Victor Hugo (1849)', duration: '5 min', skills: ['Anaphore', 'Souffle long'], excerpt: 'Un jour viendra où les armes vous tomberont des mains…' },
+      { id: 's9', level: 2, title: 'Discours de Vaise', author: 'Jean Jaurès (1914)', duration: '5 min', skills: ['Gravité', 'Tension'], excerpt: 'Maîtrise de la retenue et de la montée dramatique.' },
+      { id: 's10', level: 3, title: 'Détruire la misère (Extrait)', author: 'Victor Hugo (1849)', duration: '5 min', skills: ['Souffle long', 'Gradation'], excerpt: 'Je ne dis pas diminuer, amoindrir… je dis détruire.' },
+      { id: 's11', level: 3, title: 'Déclaration des droits de la femme', author: 'Olympe de Gouges (1791)', duration: '5 min', skills: ['Phrases longues', 'Projection'], excerpt: 'Préambule historique à porter avec ampleur et clarté.' },
+      { id: 's12', level: 3, title: 'Discours à la jeunesse', author: 'Jean Jaurès (1903)', duration: '6 min', skills: ['Anaphore', 'Souffle long'], excerpt: 'Le courage, c\'est de chercher la vérité et de la dire.' }
+    ];
+
+    const STUDIO_SPEECHES = [
+      { id: 'u1', title: 'Mon pitch produit (2 min)', meta: 'Modifié hier · 240 mots · Repères auto', skills: ['Personnel', 'Prompteur'] },
+      { id: 'u2', title: 'Présentation d\'équipe — Lundi', meta: 'Modifié il y a 3 jours · 180 mots', skills: ['Personnel', 'Brouillon'] }
+    ];
+
+    /* =========================================================================
+       État interactif de la maquette
+       ========================================================================= */
+    const state = {
+      unlockedLevel: 1,      // 0..3 (1 = Niveau 2 Intermédiaire débloqué)
+      viewingLevel: 1,       // Palier actuellement affiché dans le sentier
+      completedIds: new Set(['l1-1', 'l1-2', 'l1-3', 'l1-4', 'l1-5', 'l2-1', 'l2-2']),
+      speechFilter: 'unlocked', // 'unlocked' | 'locked' | 'studio'
+      streakDays: 3,
+      activeNav: 'parcours',
+      recentlyUnlockedLevel: null
+    };
+
+    const PRESETS = [
+      { // 0: Débutant J1
+        unlockedLevel: 0,
+        viewingLevel: 0,
+        streakDays: 1,
+        completed: ['l1-1']
+      },
+      { // 1: Intermédiaire en cours (défaut)
+        unlockedLevel: 1,
+        viewingLevel: 1,
+        streakDays: 3,
+        completed: ['l1-1', 'l1-2', 'l1-3', 'l1-4', 'l1-5', 'l2-1', 'l2-2']
+      },
+      { // 2: Avancé
+        unlockedLevel: 2,
+        viewingLevel: 2,
+        streakDays: 5,
+        completed: ['l1-1', 'l1-2', 'l1-3', 'l1-4', 'l1-5', 'l2-1', 'l2-2', 'l2-3', 'l2-4', 'l2-5', 'l3-1']
+      },
+      { // 3: Expert
+        unlockedLevel: 3,
+        viewingLevel: 3,
+        streakDays: 9,
+        completed: ['l1-1', 'l1-2', 'l1-3', 'l1-4', 'l1-5', 'l2-1', 'l2-2', 'l2-3', 'l2-4', 'l2-5', 'l3-1', 'l3-2', 'l3-3', 'l3-4', 'l3-5', 'l4-1']
+      }
+    ];
+
+    /* =========================================================================
+       Utilitaires & calculs pédagogiques
+       ========================================================================= */
+    function countCompletedInLevel(levelIdx) {
+      return LEVELS[levelIdx].lessons.filter(l => state.completedIds.has(l.id)).length;
+    }
+
+    function getCurrentLessonInfo() {
+      const lvl = LEVELS[state.unlockedLevel];
+      const nextIdx = lvl.lessons.findIndex(l => !state.completedIds.has(l.id));
+      if (nextIdx !== -1) {
+        return { level: lvl, lesson: lvl.lessons[nextIdx], stepIndex: nextIdx, allDone: false };
+      }
+      // Tout le parcours terminé (Expert 5/5)
+      return {
+        level: lvl,
+        lesson: lvl.lessons[lvl.lessons.length - 1],
+        stepIndex: lvl.lessons.length - 1,
+        allDone: true
+      };
+    }
+
+    function totalUnlockedSpeechesCount() {
+      let sum = 0;
+      for (let i = 0; i <= state.unlockedLevel; i++) {
+        sum += LEVELS[i].totalSpeechesInLevel;
+      }
+      return sum;
+    }
+
+    function remainingLessonsForLevel(targetLevelIdx) {
+      if (targetLevelIdx <= state.unlockedLevel) return 0;
+      let count = 0;
+      for (let i = state.unlockedLevel; i < targetLevelIdx; i++) {
+        count += LEVELS[i].lessons.length - countCompletedInLevel(i);
+      }
+      return count;
+    }
+
+    function typeIconSvg(type) {
+      if (type === 'diction') {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/></svg>';
+      }
+      if (type === 'breath') {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 18h7"/></svg>';
+      }
+      if (type === 'milestone') {
+        return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5.9 6.3.6-4.8 4.1 1.5 6.2L12 15.5 6.6 18.8l1.5-6.2-4.8-4.1 6.3-.6L12 2z"/></svg>';
+      }
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+    }
+
+    function lockSvg() {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+    }
+
+    function checkSvg() {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const el = document.getElementById('appToast');
+      document.getElementById('appToastText').textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    /* =========================================================================
+       Rendu complet de l'écran d'accueil
+       ========================================================================= */
+    function render() {
+      const current = getCurrentLessonInfo();
+      const activeLvl = current.level;
+      const doneInActive = countCompletedInLevel(activeLvl.index);
+      const totalInActive = activeLvl.lessons.length;
+      const pct = Math.round((doneInActive / totalInActive) * 100);
+      const unlockedSpeeches = totalUnlockedSpeechesCount();
+      const totalAllLessons = LEVELS.reduce((a, l) => a + l.lessons.length, 0);
+      const totalDoneLessons = state.completedIds.size;
+
+      // 1. Streak
+      document.getElementById('streakLabel').textContent = state.streakDays + ' j';
+
+      // 2. Carte Position & Évolution
+      document.getElementById('posLevelTag').textContent = `${activeLvl.short} · ${activeLvl.name}`;
+      document.getElementById('posStepCount').textContent = `${doneInActive} / ${totalInActive} étapes`;
+      document.getElementById('posTitle').textContent = activeLvl.title;
+      document.getElementById('posWpm').textContent = activeLvl.wpm;
+      document.getElementById('posProgressBar').setAttribute('aria-valuenow', String(pct));
+      document.getElementById('posProgressFill').style.width = `${pct}%`;
+
+      const milestoneEl = document.getElementById('posNextMilestone');
+      const unlockNoteEl = document.getElementById('posUnlockNote');
+      if (activeLvl.index < LEVELS.length - 1) {
+        const nextLvl = LEVELS[activeLvl.index + 1];
+        const left = totalInActive - doneInActive;
+        milestoneEl.textContent = nextLvl.short;
+        milestoneEl.className = 'milestone-pill';
+        unlockNoteEl.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 5.6L20 8.5l-4.4 3.8 1.4 5.9L12 15.1 7 18.2l1.4-5.9L4 8.5l5.8-.9L12 2z"/></svg>
+          <span>Plus que <strong>${left} ${left > 1 ? 'leçons' : 'leçon'}</strong> avant ${nextLvl.short} · ${nextLvl.name} (+${nextLvl.totalSpeechesInLevel} discours).</span>
+        `;
+      } else if (!current.allDone) {
+        const left = totalInActive - doneInActive;
+        milestoneEl.textContent = 'Maître';
+        milestoneEl.className = 'milestone-pill';
+        unlockNoteEl.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 5.6L20 8.5l-4.4 3.8 1.4 5.9L12 15.1 7 18.2l1.4-5.9L4 8.5l5.8-.9L12 2z"/></svg>
+          <span>Tous les discours sont débloqués ! Plus que <strong>${left} ${left > 1 ? 'étapes' : 'étape'}</strong> pour boucler le palier Expert.</span>
+        `;
+      } else {
+        milestoneEl.textContent = 'Terminé ✓';
+        milestoneEl.className = 'milestone-pill done';
+        unlockNoteEl.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 5.6L20 8.5l-4.4 3.8 1.4 5.9L12 15.1 7 18.2l1.4-5.9L4 8.5l5.8-.9L12 2z"/></svg>
+          <span><strong>Parcours complet validé !</strong> Continue de t'entraîner librement sur les 63 discours.</span>
+        `;
+      }
+
+      // 3. Carte Hero "Ta prochaine leçon"
+      const lesson = current.lesson;
+      document.getElementById('heroEyebrow').textContent = current.allDone
+        ? 'Parcours terminé · Révision libre'
+        : `Prochaine leçon · Étape ${current.stepIndex + 1}/${totalInActive}`;
+      const heroBadge = document.getElementById('heroTypeBadge');
+      heroBadge.className = `type-badge ${lesson.type}`;
+      heroBadge.innerHTML = `${typeIconSvg(lesson.type)} ${lesson.typeLabel}`;
+      document.getElementById('heroTitle').textContent = lesson.title;
+      document.getElementById('heroDesc').textContent = lesson.desc;
+      document.getElementById('heroMeta').innerHTML = lesson.skills
+        .map(s => `<span class="meta-chip">${s}</span>`)
+        .join('');
+      document.getElementById('heroLaunchLabel').textContent = current.allDone
+        ? 'Rejouer le chef-d\'œuvre'
+        : lesson.type === 'diction'
+          ? 'Pratiquer cette diction'
+          : lesson.type === 'breath'
+            ? 'Démarrer le souffle'
+            : 'Lancer la leçon';
+
+      // 4. Parcours évolutif — Échelle des 4 niveaux
+      document.getElementById('globalProgressCount').textContent = `${totalDoneLessons} / ${totalAllLessons} leçons`;
+      const ladderEl = document.getElementById('levelLadder');
+      ladderEl.innerHTML = LEVELS.map(lvl => {
+        const doneCount = countCompletedInLevel(lvl.index);
+        const isDone = doneCount === lvl.lessons.length;
+        const isLocked = lvl.index > state.unlockedLevel;
+        const isViewing = lvl.index === state.viewingLevel;
+        const statusIcon = isDone ? ' ✓' : (isLocked ? ' 🔒' : '');
+        return `
+          <button class="ladder-step ${isViewing ? 'viewing' : ''} ${isDone ? 'completed' : ''} ${isLocked ? 'locked' : ''}"
+                  role="tab"
+                  aria-selected="${isViewing}"
+                  data-view-level="${lvl.index}">
+            <span class="ladder-num">${lvl.short}${statusIcon}</span>
+            <span class="ladder-label">${lvl.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      ladderEl.querySelectorAll('[data-view-level]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.viewingLevel = Number(btn.dataset.viewLevel);
+          render();
+        });
+      });
+
+      // Chapitre consulté + sentier vertical entrelacé
+      const viewLvl = LEVELS[state.viewingLevel];
+      const viewDone = countCompletedInLevel(viewLvl.index);
+      const viewLocked = viewLvl.index > state.unlockedLevel;
+      const viewAllDone = viewDone === viewLvl.lessons.length;
+
+      document.getElementById('chapterBanner').innerHTML = `
+        <div>
+          <h3 class="chapter-banner-title">${viewLvl.short} · ${viewLvl.title}</h3>
+          <p class="chapter-banner-sub">${viewLvl.subtitle}</p>
+        </div>
+        <span class="chapter-state-pill ${viewAllDone ? 'done' : viewLocked ? 'locked' : 'active'}">
+          ${viewAllDone ? 'Validé ✓' : viewLocked ? 'Verrouillé' : `${viewDone}/${viewLvl.lessons.length}`}
+        </span>
+      `;
+
+      const timelineEl = document.getElementById('pathTimeline');
+      timelineEl.innerHTML = viewLvl.lessons.map((item, idx) => {
+        const isDone = state.completedIds.has(item.id);
+        const isCurrent = !viewLocked && !current.allDone && viewLvl.index === activeLvl.index && idx === current.stepIndex;
+        const nodeState = viewLocked ? 'locked' : isDone ? 'done' : isCurrent ? 'current' : 'upcoming';
+        const statusText = viewLocked
+          ? `Requis : ${viewLvl.short}`
+          : isDone
+            ? 'Terminé · Revoir'
+            : isCurrent
+              ? 'À toi maintenant'
+              : 'À suivre';
+
+        const nodeInner = nodeState === 'done'
+          ? checkSvg()
+          : nodeState === 'locked'
+            ? lockSvg()
+            : (idx + 1);
+
+        return `
+          <div class="path-item">
+            <div class="path-rail">
+              <div class="path-node ${nodeState}" aria-hidden="true">${nodeInner}</div>
+              <div class="path-connector ${nodeState === 'done' ? 'done' : nodeState === 'current' ? 'current' : ''}"></div>
+            </div>
+            <button class="step-card ${nodeState}" data-lesson-id="${item.id}" data-lesson-level="${viewLvl.index}">
+              <div class="step-card-top">
+                <span class="type-badge ${item.type}">${typeIconSvg(item.type)} ${item.typeLabel}</span>
+                <span class="step-status ${nodeState}">${statusText}</span>
+              </div>
+              <h4 class="step-title">${item.title}</h4>
+              <p class="step-meta">${item.meta}</p>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      timelineEl.querySelectorAll('[data-lesson-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lvlIdx = Number(btn.dataset.lessonLevel);
+          const item = LEVELS[lvlIdx].lessons.find(l => l.id === btn.dataset.lessonId);
+          if (lvlIdx > state.unlockedLevel) {
+            openChallengeSheet(lvlIdx);
+          } else {
+            openLessonSheet(item, lvlIdx);
+          }
+        });
+      });
+
+      // Encart Défi de niveau
+      const challengeWrap = document.getElementById('challengeContainer');
+      if (viewLocked) {
+        const missing = remainingLessonsForLevel(viewLvl.index);
+        challengeWrap.innerHTML = `
+          <div class="challenge-card">
+            <div class="challenge-head">
+              <div class="challenge-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+              </div>
+              <h3 class="challenge-title">Défi de niveau · ${viewLvl.short}</h3>
+            </div>
+            <p class="challenge-desc">
+              Déblocage progressif dans <strong>${missing} ${missing > 1 ? 'leçons' : 'leçon'}</strong> — ou passe le défi express pour prouver ton aisance et ouvrir tout le palier ${viewLvl.name} (${viewLvl.totalSpeechesInLevel} discours).
+            </p>
+            <button class="btn-challenge" data-open-challenge="${viewLvl.index}">
+              Tenter le défi ${viewLvl.short} · ${viewLvl.name}
+            </button>
+          </div>
+        `;
+      } else if (state.unlockedLevel < LEVELS.length - 1 && viewLvl.index === state.unlockedLevel) {
+        const nextLvl = LEVELS[state.unlockedLevel + 1];
+        challengeWrap.innerHTML = `
+          <div class="challenge-card">
+            <div class="challenge-head">
+              <div class="challenge-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+              </div>
+              <h3 class="challenge-title">Déjà à l'aise ? Défi ${nextLvl.short}</h3>
+            </div>
+            <p class="challenge-desc">
+              Tu peux suivre le parcours étape par étape, ou tenter le défi express pour débloquer dès maintenant le palier <strong>${nextLvl.name}</strong> et ses ${nextLvl.totalSpeechesInLevel} discours.
+            </p>
+            <button class="btn-challenge" data-open-challenge="${nextLvl.index}">
+              Passer le défi ${nextLvl.short} (${nextLvl.name})
+            </button>
+          </div>
+        `;
+      } else {
+        challengeWrap.innerHTML = '';
+      }
+
+      challengeWrap.querySelectorAll('[data-open-challenge]').forEach(btn => {
+        btn.addEventListener('click', () => openChallengeSheet(Number(btn.dataset.openChallenge)));
+      });
+
+      // 5. Section Entraînement libre sur les discours
+      const lockedSpeechesCount = 63 - unlockedSpeeches;
+      const filterEl = document.getElementById('speechFilterPills');
+      filterEl.innerHTML = `
+        <button class="filter-pill ${state.speechFilter === 'unlocked' ? 'active' : ''}" data-sfilter="unlocked">
+          Accessibles (${unlockedSpeeches})
+        </button>
+        <button class="filter-pill ${state.speechFilter === 'locked' ? 'active' : ''}" data-sfilter="locked">
+          À débloquer (${lockedSpeechesCount})
+        </button>
+        <button class="filter-pill ${state.speechFilter === 'studio' ? 'active' : ''}" data-sfilter="studio">
+          Mon Studio (${STUDIO_SPEECHES.length})
+        </button>
+      `;
+      filterEl.querySelectorAll('[data-sfilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.speechFilter = btn.dataset.sfilter;
+          render();
+        });
+      });
+
+      const listEl = document.getElementById('speechList');
+      const teaserWrap = document.getElementById('unlockTeaserWrap');
+
+      if (state.speechFilter === 'studio') {
+        listEl.innerHTML = STUDIO_SPEECHES.map(sp => `
+          <button class="speech-card" data-studio-title="${sp.title}">
+            <div class="speech-icon-box studio" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <div class="speech-info">
+              <div class="speech-row-top">
+                <h3 class="speech-title">${sp.title}</h3>
+              </div>
+              <p class="speech-author">${sp.meta}</p>
+              <div class="speech-tags">
+                ${sp.skills.map(sk => `<span class="tag-mini">${sk}</span>`).join('')}
+              </div>
+            </div>
+          </button>
+        `).join('');
+        teaserWrap.innerHTML = `
+          <div class="unlock-teaser">
+            <p><strong>Écris ou importe ton discours</strong> pour l'entraîner au téléprompteur avec repères automatiques.</p>
+            <button class="teaser-btn" id="newStudioBtn">+ Nouveau</button>
+          </div>
+        `;
+        listEl.querySelectorAll('[data-studio-title]').forEach(b =>
+          b.addEventListener('click', () => showToast(`Ouverture du Studio : ${b.dataset.studioTitle}`))
+        );
+        document.getElementById('newStudioBtn').addEventListener('click', () => showToast('Création d\'un nouveau discours personnel'));
+      } else {
+        const isLockedTab = state.speechFilter === 'locked';
+        const filtered = SPEECH_LIBRARY.filter(sp =>
+          isLockedTab ? sp.level > state.unlockedLevel : sp.level <= state.unlockedLevel
+        );
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="chapter-banner">
+              <div>
+                <h3 class="chapter-banner-title">Tous les grands discours sont débloqués !</h3>
+                <p class="chapter-banner-sub">Tu as accès à l'intégralité des 63 discours, y compris Victor Hugo, Olympe de Gouges et Jean Jaurès.</p>
+              </div>
+            </div>
+          `;
+          teaserWrap.innerHTML = '';
+        } else {
+          // Afficher en priorité les discours du niveau courant + classiques
+          const ordered = isLockedTab ? filtered : [...filtered].reverse().slice(0, 4);
+          listEl.innerHTML = ordered.map(sp => {
+            const lvl = LEVELS[sp.level];
+            const isNewUnlocked = state.recentlyUnlockedLevel === sp.level;
+            const locked = sp.level > state.unlockedLevel;
+            const missing = remainingLessonsForLevel(sp.level);
+            return `
+              <button class="speech-card ${locked ? 'locked' : ''}" data-speech-id="${sp.id}">
+                <div class="speech-icon-box ${locked ? 'locked' : ''}" aria-hidden="true">
+                  ${locked ? lockSvg() : typeIconSvg('speech')}
+                </div>
+                <div class="speech-info">
+                  <div class="speech-row-top">
+                    <h3 class="speech-title">${sp.title}</h3>
+                  </div>
+                  <p class="speech-author">${sp.author} · ${sp.duration}</p>
+                  <div class="speech-tags">
+                    ${locked
+                      ? `<span class="tag-mini level-lock">${lvl.short} · ${lvl.name}</span>
+                         <span class="tag-mini">Encore ${missing} ${missing > 1 ? 'étapes' : 'étape'}</span>`
+                      : `${isNewUnlocked ? '<span class="tag-mini unlocked-new">Nouveau débloqué ✓</span>' : `<span class="tag-mini">${lvl.short}</span>`}
+                         ${sp.skills.map(sk => `<span class="tag-mini">${sk}</span>`).join('')}`
+                    }
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('[data-speech-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const sp = SPEECH_LIBRARY.find(x => x.id === btn.dataset.speechId);
+              if (sp.level > state.unlockedLevel) {
+                openLockedSpeechSheet(sp);
+              } else {
+                openFreeSpeechSheet(sp);
+              }
+            });
+          });
+
+          if (!isLockedTab && lockedSpeechesCount > 0) {
+            const nextLocked = SPEECH_LIBRARY.find(sp => sp.level > state.unlockedLevel);
+            teaserWrap.innerHTML = `
+              <div class="unlock-teaser">
+                <p><strong>${lockedSpeechesCount} discours prestige</strong> à débloquer (dont <em>${nextLocked.title}</em> — ${nextLocked.author}).</p>
+                <button class="teaser-btn" id="peekLockedBtn">Voir</button>
+              </div>
+            `;
+            document.getElementById('peekLockedBtn').addEventListener('click', () => {
+              state.speechFilter = 'locked';
+              render();
+            });
+          } else {
+            teaserWrap.innerHTML = '';
+          }
+        }
+      }
+
+      // Mise à jour du panneau latéral simulateur et du sélecteur de palier
+      document.querySelectorAll('[data-preset]').forEach(b =>
+        b.classList.toggle('active', Number(b.dataset.preset) === state.unlockedLevel)
+      );
+      document.getElementById('simLevelStat').textContent = activeLvl.short;
+      document.getElementById('simLevelName').textContent = activeLvl.name;
+      document.getElementById('simSpeechesStat').textContent = `${unlockedSpeeches} / 63`;
+      document.getElementById('simChallengeBtn').disabled = state.unlockedLevel >= LEVELS.length - 1;
+      document.getElementById('simChallengeBtn').style.opacity = state.unlockedLevel >= LEVELS.length - 1 ? '0.45' : '1';
+    }
+
+    /* =========================================================================
+       Logique d'évolution (Terminer une leçon / Réussir un défi de niveau)
+       ========================================================================= */
+    function completeLesson(lessonId, levelIdx) {
+      const wasDone = state.completedIds.has(lessonId);
+      state.completedIds.add(lessonId);
+      if (!wasDone) {
+        state.streakDays = Math.max(state.streakDays, 1);
+      }
+
+      // Vérifie si le palier courant est maintenant complet -> débloque le palier suivant
+      let unlockedNew = null;
+      if (levelIdx === state.unlockedLevel && countCompletedInLevel(levelIdx) === LEVELS[levelIdx].lessons.length) {
+        if (state.unlockedLevel < LEVELS.length - 1) {
+          state.unlockedLevel += 1;
+          state.viewingLevel = state.unlockedLevel;
+          state.recentlyUnlockedLevel = state.unlockedLevel;
+          unlockedNew = LEVELS[state.unlockedLevel];
+        }
+      }
+
+      closeSheet();
+      render();
+
+      // Micro-rebond d'Élo
+      const mascot = document.getElementById('heroMascot');
+      mascot.classList.remove('celebrate');
+      void mascot.offsetWidth;
+      mascot.classList.add('celebrate');
+
+      if (unlockedNew) {
+        openUnlockCelebration(unlockedNew, 'Parcours complété');
+      } else {
+        const nextInfo = getCurrentLessonInfo();
+        showToast(`Leçon validée ! Suivante : ${nextInfo.lesson.typeLabel} · ${nextInfo.lesson.title}`);
+      }
+    }
+
+    function passLevelChallenge(targetLevelIdx) {
+      // Marque les étapes des niveaux précédents comme acquises pour garder une évolution cohérente
+      for (let i = 0; i < targetLevelIdx; i++) {
+        LEVELS[i].lessons.forEach(l => state.completedIds.add(l.id));
+      }
+      state.unlockedLevel = Math.max(state.unlockedLevel, targetLevelIdx);
+      state.viewingLevel = targetLevelIdx;
+      state.recentlyUnlockedLevel = targetLevelIdx;
+      closeSheet();
+      render();
+      openUnlockCelebration(LEVELS[targetLevelIdx], 'Défi de niveau réussi');
+    }
+
+    /* =========================================================================
+       Feuilles modales internes au téléphone
+       ========================================================================= */
+    function openSheet(html) {
+      document.getElementById('sheetContent').innerHTML = `<div class="sheet-handle" aria-hidden="true"></div>${html}`;
+      const overlay = document.getElementById('sheetOverlay');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeSheet() {
+      const overlay = document.getElementById('sheetOverlay');
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function openLessonSheet(lesson, levelIdx) {
+      const alreadyDone = state.completedIds.has(lesson.id);
+      openSheet(`
+        <div class="sheet-header">
+          <div>
+            <span class="type-badge ${lesson.type}">${typeIconSvg(lesson.type)} ${lesson.typeLabel}</span>
+            <h3 class="sheet-title">${lesson.title}</h3>
+          </div>
+          <button class="sheet-close" id="closeSheetBtn" aria-label="Fermer">✕</button>
+        </div>
+        <p class="hero-desc" style="margin-bottom:4px">${lesson.desc}</p>
+        <div class="sheet-preview-box">${lesson.preview}</div>
+        <div class="sheet-actions">
+          <button class="btn-primary" id="finishLessonBtn">
+            ${alreadyDone ? 'Rejouer et valider à nouveau' : 'Simuler la fin de la leçon (+1 étape)'}
+          </button>
+          <button class="btn-secondary" id="cancelSheetBtn">Plus tard</button>
+        </div>
+      `);
+      document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('cancelSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('finishLessonBtn').addEventListener('click', () => completeLesson(lesson.id, levelIdx));
+    }
+
+    function openChallengeSheet(targetLevelIdx) {
+      const target = LEVELS[targetLevelIdx];
+      const missing = remainingLessonsForLevel(targetLevelIdx);
+      openSheet(`
+        <div class="sheet-header">
+          <div>
+            <span class="type-badge diction">Défi de niveau · ${target.short}</span>
+            <h3 class="sheet-title">Débloquer ${target.name}</h3>
+          </div>
+          <button class="sheet-close" id="closeSheetBtn" aria-label="Fermer">✕</button>
+        </div>
+        <p class="hero-desc">${target.challengeDesc}</p>
+        <div class="sheet-checklist">
+          <div class="sheet-check-row">
+            <span class="sheet-check-num">1</span>
+            <span>Épreuve Diction : 1 virelangue de précision sans accrocs</span>
+          </div>
+          <div class="sheet-check-row">
+            <span class="sheet-check-num">2</span>
+            <span>Épreuve Discours : 45 s au téléprompteur en mode minimal</span>
+          </div>
+        </div>
+        <p class="step-meta" style="margin-bottom:10px">Ou continue ton parcours normalement (encore ${missing} ${missing > 1 ? 'étapes' : 'étape'}).</p>
+        <div class="sheet-actions">
+          <button class="btn-primary" id="winChallengeBtn">Simuler la réussite du défi → Débloquer ${target.short}</button>
+          <button class="btn-secondary" id="cancelSheetBtn">Continuer le parcours</button>
+        </div>
+      `);
+      document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('cancelSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('winChallengeBtn').addEventListener('click', () => passLevelChallenge(targetLevelIdx));
+    }
+
+    function openLockedSpeechSheet(speech) {
+      const lvl = LEVELS[speech.level];
+      const missing = remainingLessonsForLevel(speech.level);
+      openSheet(`
+        <div class="sheet-header">
+          <div>
+            <span class="type-badge diction">Verrouillé · ${lvl.short} ${lvl.name}</span>
+            <h3 class="sheet-title">${speech.title}</h3>
+          </div>
+          <button class="sheet-close" id="closeSheetBtn" aria-label="Fermer">✕</button>
+        </div>
+        <p class="speech-author" style="margin-bottom:8px">${speech.author} · ${speech.duration}</p>
+        <div class="sheet-preview-box">« ${speech.excerpt} »</div>
+        <p class="hero-desc">
+          Ce discours se débloque progressivement en atteignant le <strong>${lvl.short} · ${lvl.name}</strong> (encore ${missing} ${missing > 1 ? 'étapes' : 'étape'}). Tu peux aussi tenter le défi de niveau pour y accéder dès aujourd'hui.
+        </p>
+        <div class="sheet-actions">
+          <button class="btn-primary" id="challengeFromSpeechBtn">Tenter le défi ${lvl.short} · ${lvl.name}</button>
+          <button class="btn-secondary" id="cancelSheetBtn">Retour au parcours</button>
+        </div>
+      `);
+      document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('cancelSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('challengeFromSpeechBtn').addEventListener('click', () => openChallengeSheet(speech.level));
+    }
+
+    function openFreeSpeechSheet(speech) {
+      const lvl = LEVELS[speech.level];
+      openSheet(`
+        <div class="sheet-header">
+          <div>
+            <span class="type-badge speech">${typeIconSvg('speech')} Entraînement libre · ${lvl.short}</span>
+            <h3 class="sheet-title">${speech.title}</h3>
+          </div>
+          <button class="sheet-close" id="closeSheetBtn" aria-label="Fermer">✕</button>
+        </div>
+        <p class="speech-author" style="margin-bottom:8px">${speech.author} · ${speech.duration}</p>
+        <div class="sheet-preview-box">« ${speech.excerpt} »</div>
+        <div class="sheet-actions">
+          <button class="btn-primary" id="launchFreeSpeechBtn">Ouvrir dans le téléprompteur</button>
+          <button class="btn-secondary" id="cancelSheetBtn">Fermer</button>
+        </div>
+      `);
+      document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('cancelSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('launchFreeSpeechBtn').addEventListener('click', () => {
+        closeSheet();
+        showToast(`Téléprompteur lancé : ${speech.title}`);
+      });
+    }
+
+    function openUnlockCelebration(unlockedLevel, badgeLabel) {
+      const sampleSpeeches = SPEECH_LIBRARY.filter(s => s.level === unlockedLevel.index).slice(0, 2);
+      openSheet(`
+        <div style="text-align:center;padding-top:4px">
+          <svg width="86" height="86" aria-hidden="true" style="margin-bottom:6px"><use href="#elo-happy"/></svg>
+          <div><span class="type-badge breath">${badgeLabel}</span></div>
+          <h3 class="sheet-title" style="margin-top:8px">${unlockedLevel.short} · ${unlockedLevel.name} débloqué !</h3>
+          <p class="hero-desc" style="margin-top:6px">
+            Bravo ! Tu accèdes maintenant au chapitre <strong>« ${unlockedLevel.title} »</strong> et à <strong>${unlockedLevel.totalSpeechesInLevel} nouveaux discours</strong>.
+          </p>
+        </div>
+        <div class="sheet-checklist">
+          ${sampleSpeeches.map(s => `
+            <div class="sheet-check-row">
+              <span class="sheet-check-num">✓</span>
+              <span><strong>${s.title}</strong> — ${s.author}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="sheet-actions">
+          <button class="btn-primary" id="continueAfterUnlockBtn">Découvrir mon nouveau palier</button>
+        </div>
+      `);
+      document.getElementById('continueAfterUnlockBtn').addEventListener('click', () => {
+        closeSheet();
+        showToast(`${unlockedLevel.short} · ${unlockedLevel.name} actif !`);
+      });
+    }
+
+    /* =========================================================================
+       Événements globaux & contrôles de démonstration
+       ========================================================================= */
+    document.getElementById('heroLaunchBtn').addEventListener('click', () => {
+      const info = getCurrentLessonInfo();
+      openLessonSheet(info.lesson, info.level.index);
+    });
+
+    document.getElementById('sheetOverlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeSheet();
+    });
+
+    document.getElementById('streakBtn').addEventListener('click', () => {
+      showToast(`${state.streakDays} jours pratiqués cette semaine — continue à ton rythme !`);
+    });
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      showToast('Recherche rapide : 63 discours, 24 virelangues, 51 orateurs');
+    });
+    document.getElementById('openCatalogBtn').addEventListener('click', () => {
+      showToast('Ouverture de l\'onglet Discours (catalogue complet)');
+    });
+
+    // Navigation basse (4 onglets)
+    document.querySelectorAll('#floatingNav .nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.nav;
+        document.querySelectorAll('#floatingNav .nav-item').forEach(b => {
+          const active = b.dataset.nav === target;
+          b.classList.toggle('active', active);
+          if (active) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        });
+        if (target === 'parcours') {
+          document.getElementById('appScroll').scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const labels = {
+            discours: 'Onglet Discours · Bibliothèque complète & filtres',
+            ateliers: 'Onglet Ateliers · Diction, Souffle, Impro & Studio',
+            progres: 'Onglet Progrès · Compétences, prises audio & réglages'
+          };
+          showToast(labels[target]);
+        }
+      });
+    });
+
+    // Contrôles du studio (Scénarios, Largeur, Thème)
+    function applyPreset(index) {
+      const p = PRESETS[index];
+      state.unlockedLevel = p.unlockedLevel;
+      state.viewingLevel = p.viewingLevel;
+      state.streakDays = p.streakDays;
+      state.completedIds = new Set(p.completed);
+      state.recentlyUnlockedLevel = null;
+      document.querySelectorAll('[data-preset]').forEach(b =>
+        b.classList.toggle('active', Number(b.dataset.preset) === index)
+      );
+      closeSheet();
+      render();
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(Number(btn.dataset.preset)));
+    });
+
+    document.querySelectorAll('[data-width]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isNarrow = btn.dataset.width === 'narrow';
+        document.getElementById('deviceFrame').classList.toggle('narrow', isNarrow);
+        document.querySelectorAll('[data-width]').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.themeBtn;
+        document.getElementById('appViewport').setAttribute('data-theme', theme);
+        document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    // Boutons du panneau simulateur
+    document.getElementById('simCompleteBtn').addEventListener('click', () => {
+      const info = getCurrentLessonInfo();
+      if (info.allDone) {
+        showToast('Toutes les leçons du parcours sont déjà validées !');
+        return;
+      }
+      completeLesson(info.lesson.id, info.level.index);
+    });
+
+    document.getElementById('simChallengeBtn').addEventListener('click', () => {
+      if (state.unlockedLevel < LEVELS.length - 1) {
+        openChallengeSheet(state.unlockedLevel + 1);
+      }
+    });
+
+    document.getElementById('simResetBtn').addEventListener('click', () => {
+      applyPreset(1);
+      showToast('Maquette réinitialisée sur le scénario Intermédiaire');
+    });
+
+    // Premier rendu
+    render();
+  </script>
+</body>
+</html>

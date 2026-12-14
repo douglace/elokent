@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/data/local_providers.dart';
 import '../../../core/domain/models.dart';
@@ -12,10 +13,13 @@ import '../../../core/widgets/elokent_surface_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../diction/data/diction_providers.dart';
 import '../../diction/presentation/take_screen.dart';
+import '../../pedagogy/domain/daily_coach.dart';
+import '../../pedagogy/domain/pedagogy_models.dart';
 import '../../speeches/data/catalog_providers.dart';
 import '../../speeches/domain/catalog.dart';
 import '../../speeches/presentation/speech_labels.dart';
 import '../../speeches/presentation/speech_widgets.dart';
+import '../../studio/data/studio_providers.dart';
 import '../../teleprompter/domain/eloquence_markup_parser.dart';
 import '../../teleprompter/presentation/eloquence_text.dart';
 
@@ -97,9 +101,13 @@ class _MeScreenState extends ConsumerState<MeScreen> {
         ref.watch(workedSlugsProvider).valueOrNull ?? const <String>{};
     final favorites =
         ref.watch(favoritesProvider).valueOrNull ?? const <String>{};
-    final seconds = (ref.watch(sessionsProvider).valueOrNull ?? const [])
+    final sessions = ref.watch(sessionsProvider).valueOrNull ?? const [];
+    final userSpeeches =
+        ref.watch(userSpeechesProvider).valueOrNull ?? const <UserSpeech>[];
+    final seconds = sessions
         .where((session) => session.status == SessionStatus.completed)
         .fold(0, (total, session) => total + session.activeSeconds);
+    final skillCounts = computeSkillCounts(sessions, catalog: catalog);
     final speeches = catalog?.speeches ?? const <Speech>[];
     final shown = speeches
         .where(
@@ -170,6 +178,70 @@ class _MeScreenState extends ConsumerState<MeScreen> {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: SpeechCard(speech: speech, catalog: catalog!),
                     ),
+                const SectionHeader(
+                  icon: Icons.insights_rounded,
+                  title: 'Mes 6 compétences',
+                ),
+                _SkillProgressCard(counts: skillCounts),
+                const SizedBox(height: 12),
+                ElokentSurfaceCard(
+                  padding: const EdgeInsets.all(14),
+                  borderRadius: 18,
+                  onTap: () => context.push('/studio'),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: palette.brandSoft,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(
+                          Icons.edit_note_rounded,
+                          color: palette.brand,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Studio · Mes discours',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            Text(
+                              userSpeeches.isEmpty
+                                  ? 'Écris, importe et répète tes propres textes'
+                                  : userSpeeches.length == 1
+                                  ? '1 discours personnel sur cet appareil'
+                                  : '${userSpeeches.length} discours personnels sur cet appareil',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: palette.textSecondary,
+                      ),
+                    ],
+                  ),
+                ),
+                if (sessions.any(
+                  (s) =>
+                      s.status == SessionStatus.completed &&
+                      (s.kind == SessionKind.lesson ||
+                          s.kind == SessionKind.studio),
+                )) ...[
+                  const SizedBox(height: 12),
+                  _RepetitionJournalCard(
+                    sessions: sessions,
+                    catalog: catalog,
+                    userSpeeches: userSpeeches,
+                  ),
+                ],
                 SectionHeader(
                   title: l10n.meTeleprompterTitle,
                   trailing: Text(
@@ -624,6 +696,209 @@ class _SizeButton extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Carte sobre présentant la pratique répartie sur les 6 compétences d'Elokent.
+class _SkillProgressCard extends StatelessWidget {
+  const _SkillProgressCard({required this.counts});
+
+  final Map<Skill, int> counts;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final palette = context.elokentColors;
+    final maxCount = counts.values.fold<int>(
+      1,
+      (best, value) => value > best ? value : best,
+    );
+    final least = Skill.values.reduce(
+      (a, b) => (counts[a] ?? 0) <= (counts[b] ?? 0) ? a : b,
+    );
+    final total = counts.values.fold<int>(0, (sum, v) => sum + v);
+
+    return ElokentSurfaceCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < Skill.values.length; i++) ...[
+            if (i > 0) const SizedBox(height: 10),
+            Builder(
+              builder: (context) {
+                final skill = Skill.values[i];
+                final count = counts[skill] ?? 0;
+                final ratio = count == 0
+                    ? 0.0
+                    : (count / maxCount).clamp(0.08, 1.0);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(skillIcon(skill), size: 16, color: palette.brand),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            skillLabel(skill),
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          count == 0
+                              ? 'À découvrir'
+                              : count == 1
+                              ? '1 séance'
+                              : '$count séances',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: count == 0
+                                ? palette.textSecondary
+                                : palette.brand,
+                            fontWeight: FontWeight.w700,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 5),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(999),
+                      child: LinearProgressIndicator(
+                        value: ratio,
+                        minHeight: 6,
+                        color: palette.brand,
+                        backgroundColor: palette.border.withValues(alpha: 0.55),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ],
+          const SizedBox(height: 12),
+          Text(
+            total == 0
+                ? 'Tes lectures et ateliers feront évoluer chacune de ces 6 compétences.'
+                : 'Prochain terrain à explorer : ${skillLabel(least)}.',
+            style: theme.textTheme.bodySmall,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Journal sobre valorisant la répétition délibérée sur un même discours.
+class _RepetitionJournalCard extends StatelessWidget {
+  const _RepetitionJournalCard({
+    required this.sessions,
+    required this.catalog,
+    required this.userSpeeches,
+  });
+
+  final List<PracticeSession> sessions;
+  final Catalog? catalog;
+  final List<UserSpeech> userSpeeches;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final palette = context.elokentColors;
+
+    final grouped = <String, List<PracticeSession>>{};
+    for (final s in sessions) {
+      if (s.status != SessionStatus.completed) continue;
+      if (s.kind != SessionKind.lesson && s.kind != SessionKind.studio) {
+        continue;
+      }
+      grouped.putIfAbsent(s.sourceId, () => []).add(s);
+    }
+
+    final entries = grouped.entries.toList()
+      ..sort((a, b) => b.value.length.compareTo(a.value.length));
+    final top = entries.take(4).toList();
+    if (top.isEmpty) return const SizedBox.shrink();
+
+    String resolveTitle(String sourceId) {
+      if (sourceId.startsWith('user:')) {
+        final id = sourceId.substring('user:'.length);
+        return userSpeeches.where((s) => s.id == id).firstOrNull?.title ??
+            'Mon discours';
+      }
+      return catalog?.speech(sourceId)?.title ?? sourceId;
+    }
+
+    String? ratingLabel(int? rating) => switch (rating) {
+      1 => 'À retravailler',
+      2 => 'En progrès',
+      3 => 'À l’aise',
+      _ => null,
+    };
+
+    return ElokentSurfaceCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.history_rounded, size: 18, color: palette.brand),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Journal de répétitions',
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          for (var i = 0; i < top.length; i++) ...[
+            if (i > 0) Divider(height: 14, color: palette.border),
+            Builder(
+              builder: (context) {
+                final list = [...top[i].value]
+                  ..sort((a, b) => a.startedAt.compareTo(b.startedAt));
+                final latestRating = ratingLabel(list.last.optionalRating);
+                return Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            resolveTitle(top[i].key),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleSmall,
+                          ),
+                          Text(
+                            [
+                              list.length == 1
+                                  ? '1 répétition'
+                                  : '${list.length} répétitions',
+                              ?latestRating,
+                            ].join(' · '),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: palette.textSecondary,
+                    ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ],
       ),
     );
   }
